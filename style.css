@@ -132,7 +132,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- DPLUS KIA window ---------- */
 .portrait{
-  width:104px;height:104px;margin:2px auto 8px;padding:0;
+  width:109px;height:109px;margin:2px auto 8px;padding:0;
   background:var(--soft);
   border:2px solid var(--white);
   box-shadow:0 0 0 2px var(--mid);
@@ -140,7 +140,7 @@ button{font:inherit;color:inherit}
 }
 .portrait:hover{background:var(--white)}
 .portrait:active{transform:translate(1px,1px)}
-.portrait img{height:86px;width:auto;filter:drop-shadow(0 2px 0 rgba(27,46,51,.10))}
+.portrait img{width:105px;height:105px;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 2px 0 rgba(27,46,51,.10))}
 .portrait img.pop{animation:pop .45s steps(4)}
 @keyframes pop{
   0%{transform:scale(.6) translateY(6px)}
@@ -171,12 +171,12 @@ button{font:inherit;color:inherit}
   background-image:radial-gradient(circle at 1px 1px, rgba(237,255,255,.85) 1px, transparent 1.2px);
   background-size:5px 5px;
 }
-.lineup{display:flex;align-items:flex-end;justify-content:space-between;gap:2px;padding:14px 0 0;min-height:90px}
+.lineup{--chip:60px;display:flex;align-items:flex-end;justify-content:space-between;gap:2px;padding:14px 0 0;min-height:90px}
 .char{
   position:relative;background:none;border:0;padding:2px 0 0;cursor:pointer;
   touch-action:manipulation;flex:0 1 auto;
 }
-.char img{display:block;height:clamp(46px,15vw,68px);width:auto;transition:transform .1s steps(2)}
+.char img{display:block;width:var(--chip,60px);height:var(--chip,60px);image-rendering:pixelated;image-rendering:crisp-edges;transition:transform .1s steps(2)}
 .char:hover img{transform:translateY(-2px)}
 .char.hop img{animation:hop .5s steps(4)}
 .char.active img{animation:hop .5s steps(4) 2}
@@ -428,12 +428,9 @@ button{font:inherit;color:inherit}
   #win-gallery{--x:250px;--y:60px;--w:580px;z-index:30}
   #win-gallery[hidden]{display:none}
 
-  #win-lineup .lineup{padding-top:8px;min-height:0;gap:0}
-  #win-lineup .char img{height:52px}
+  #win-lineup .lineup{padding-top:8px;min-height:0;gap:0;--chip:50px}
 
   .msgs{max-height:238px;min-height:196px}
-  .char img{height:66px}
-  .portrait{width:110px;height:110px}
   .foot{position:absolute;left:40px;bottom:6px;right:40px;font-size:7px}
   .bg .sp1{left:72%;top:8%}
   .bg .sp4{right:auto;left:78%;bottom:16%}
@@ -466,10 +463,10 @@ button{font:inherit;color:inherit}
 .pcard{padding:12px 10px 10px}
 .pcard-top{display:flex;align-items:center;gap:12px}
 .pava{
-  flex:none;width:88px;height:92px;display:grid;place-items:center;
+  flex:none;width:109px;height:109px;display:grid;place-items:center;
   background:var(--soft);border:2px solid var(--white);box-shadow:0 0 0 2px var(--mid);
 }
-.pava img{height:76px;width:auto}
+.pava img{width:105px;height:105px;image-rendering:pixelated;image-rendering:crisp-edges}
 .pcard-nick{font-family:var(--px);font-size:10px;line-height:1.5;margin:0 0 6px;letter-spacing:.3px}
 .pcard-pos{margin:0;font-size:13px;color:var(--deep)}
 .prows{margin:11px 0 0;padding:0;display:flex;flex-direction:column}
