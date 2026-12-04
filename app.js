@@ -212,7 +212,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=36', chip: 'assets/roster_doran.png?v=36',
+    big: 'assets/big_doran.png?v=37', chip: 'assets/roster_doran.png?v=37',
     quotes: [
       '오늘도 탑처럼 든든하게 버텨줘',
       '천천히 가도 괜찮아, 네 페이스대로',
@@ -235,7 +235,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=36', chip: 'assets/roster_kanavi.png?v=36',
+    big: 'assets/big_kanavi.png?v=37', chip: 'assets/roster_kanavi.png?v=37',
     quotes: [
       '정글처럼 넓은 마음으로 힘내',
       '네가 가는 곳마다 길이 열릴 거야',
@@ -258,7 +258,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=36', chip: 'assets/roster_showmaker.png?v=36',
+    big: 'assets/big_showmaker.png?v=37', chip: 'assets/roster_showmaker.png?v=37',
     quotes: [
       '한가운데서 오늘도 빛나줘',
       '무대 위에서처럼 당당하게!',
@@ -281,7 +281,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=36', chip: 'assets/roster_smash.png?v=36',
+    big: 'assets/big_smash.png?v=37', chip: 'assets/roster_smash.png?v=37',
     quotes: [
       '너의 한 발이 오늘을 바꿀 거야',
       '젊음이 최고의 무기야, 힘내!',
@@ -304,7 +304,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=36', chip: 'assets/roster_delight.png?v=36',
+    big: 'assets/big_delight.png?v=37', chip: 'assets/roster_delight.png?v=37',
     quotes: [
       '기분 좋은 일만 가득하길!',
       '네 곁엔 언제나 응원이 있어',
@@ -1208,18 +1208,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=36';
-const PAUSE_ICON = 'assets/icon_pause.png?v=36';
+const PLAY_ICON = 'assets/icon_play.png?v=37';
+const PAUSE_ICON = 'assets/icon_pause.png?v=37';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=36',
-  2: 'assets/icon_repeat_one.png?v=36',
-  0: 'assets/icon_repeat_off.png?v=36',
+  1: 'assets/icon_repeat_all.png?v=37',
+  2: 'assets/icon_repeat_one.png?v=37',
+  0: 'assets/icon_repeat_off.png?v=37',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=36', on: 'assets/icon_shuffle_on.png?v=36' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=36',    on: 'assets/icon_prev_on.png?v=36' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=36',    on: 'assets/icon_next_on.png?v=36' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=37', on: 'assets/icon_shuffle_on.png?v=37' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=37',    on: 'assets/icon_prev_on.png?v=37' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=37',    on: 'assets/icon_next_on.png?v=37' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
@@ -1574,6 +1574,7 @@ $('#sm-reset').addEventListener('click', () => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (!gachaModal.hidden) closeGacha();
+    else if (!ddayModal.hidden) closeDday();
     else if (!photoModal.hidden) closePhoto();
     else if (!modal.hidden) closeCard();
     else if (!sm.hidden) closeSM();
@@ -1582,24 +1583,22 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* =====================================================================
-   📅 D-DAY
-   The team's 10th anniversary, every player's next birthday and the
-   D-Days the user adds herself (kept in localStorage). Every count is
-   measured on the Asia/Seoul calendar date, so D-DAY / D-1 / D+1 flip at
-   Korean midnight wherever the app is opened.
+   ★ D-DAY ★  —  birthdays & debut anniversaries
+   Opened from the taskbar D-DAY button or the Start Menu. Every count is
+   measured on the Asia/Seoul calendar date, so D-DAY / D-1 flip at Korean
+   midnight wherever the app is opened.
    ===================================================================== */
-const DD_KEY = 'khyooo-dday-v1';
-const DD_TEAM = { title: 'Dplus Kia 창단 10주년', date: '2027-05-28', founded: '2017-05-28' };
-const ddFeatBox = $('#dd-feat');
-const ddListBox = $('#dd-list');
-const ddAddBtn = $('#dd-add');
-const ddFormBox = $('#dd-form');
-const ddTitleIn = $('#dd-title');
-const ddDateIn = $('#dd-date');
-const ddErrBox = $('#dd-err');
+const ddayModal = $('#dday-modal');
+const btnDday = $('#btn-dday');
+const ddTabs = { bday: $('#dd-tab-bday'), debut: $('#dd-tab-debut') };
+const ddPanels = { bday: $('#dd-panel-bday'), debut: $('#dd-panel-debut') };
+const ddRowBox = { bday: $('#dd-bday-rows'), debut: $('#dd-debut-rows') };
+const ddFoot = $('#dd-foot');
 const pad2 = (n) => String(n).padStart(2, '0');
+const ddNum = (n) => n.toLocaleString('en-US');
 
 let ddToday = ddSeoulToday();
+let ddayBackFocus = null;
 
 /* today's date in Seoul, as a UTC midnight stamp so day maths is exact */
 function ddSeoulToday() {
@@ -1616,211 +1615,182 @@ function ddSeoulToday() {
 }
 
 const ddParse = (s) => {
-  const p = s.split('-').map(Number);
+  const p = s.split('.').map(Number);
   return Date.UTC(p[0], p[1] - 1, p[2]);
 };
 const ddStamp = (ms) => {
   const d = new Date(ms);
   return d.getUTCFullYear() + '.' + pad2(d.getUTCMonth() + 1) + '.' + pad2(d.getUTCDate());
 };
-const ddIso = (ms) => {
-  const d = new Date(ms);
-  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
-};
-const ddLabel = (n) => (n === 0 ? 'D-DAY' : n > 0 ? 'D-' + n : 'D+' + -n);
 const ddDays = (ms) => Math.round((ms - ddToday) / 86400000);
+const ddLabel = (n) => (n === 0 ? 'D-DAY' : n > 0 ? 'D-' + ddNum(n) : 'D+' + ddNum(-n));
 
-/* 2000.07.22 → the next 07.22 that is today or later */
-function ddNextBirthday(bday) {
-  const m = Number(bday.split('.')[1]);
-  const d = Number(bday.split('.')[2]);
+/* the next time this month/day comes around; today itself counts */
+function ddNextMmdd(ms) {
+  const d = new Date(ms);
   const y = new Date(ddToday).getUTCFullYear();
-  let ms = Date.UTC(y, m - 1, d);
-  if (ms < ddToday) ms = Date.UTC(y + 1, m - 1, d);
-  return ms;
+  let next = Date.UTC(y, d.getUTCMonth(), d.getUTCDate());
+  if (next < ddToday) next = Date.UTC(y + 1, d.getUTCMonth(), d.getUTCDate());
+  return next;
 }
 
-function ddLoad() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(DD_KEY));
-    if (Array.isArray(raw)) {
-      return raw
-        .filter((x) => x && typeof x.t === 'string' && typeof x.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.d))
-        .map((x) => ({ id: String(x.id || x.d + x.t), t: x.t.slice(0, 18), d: x.d }));
-    }
-  } catch (_) { /* nothing saved yet, or storage is blocked */ }
-  return [];
-}
-function ddSave(list) {
-  try { localStorage.setItem(DD_KEY, JSON.stringify(list)); } catch (_) {}
+/* 5 birthdays, nearest first (a same-day pair keeps the roster order) */
+function ddBirthdayItems() {
+  return PLAYERS.map((p, i) => {
+    const ms = ddNextMmdd(ddParse(p.bday));
+    return { p: p, i: i, ms: ms, diff: ddDays(ms) };
+  }).sort((a, b) => (a.diff - b.diff) || (a.i - b.i));
 }
 
-/* every D-Day the window knows about, with its day difference */
-function ddItems() {
-  const out = [];
-  ddLoad().forEach((c) => {
-    out.push({ key: c.id, kind: 'custom', id: c.id, title: c.t, date: c.d, ms: ddParse(c.d) });
-  });
-  out.push({ key: 'team10', kind: 'team', title: DD_TEAM.title, date: DD_TEAM.date, ms: ddParse(DD_TEAM.date) });
-  PLAYERS.forEach((p) => {
-    const ms = ddNextBirthday(p.bday);
-    out.push({ key: 'bday-' + p.id, kind: 'bday', title: p.id + ' 생일', date: ddIso(ms), ms: ms });
-  });
-  out.forEach((it) => { it.diff = ddDays(it.ms); });
-  return out;
+/* 5 debut dates: the next N-th anniversary, plus the days since debut */
+function ddDebutItems() {
+  return PLAYERS.map((p, i) => {
+    const born = ddParse(p.debut);
+    const ms = ddNextMmdd(born);
+    return {
+      p: p, i: i, ms: ms, diff: ddDays(ms),
+      years: new Date(ms).getUTCFullYear() - new Date(born).getUTCFullYear(),
+      since: -ddDays(born),
+    };
+  }).sort((a, b) => (a.diff - b.diff) || (a.i - b.i));
 }
 
-function ddDelBtn(it) {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'dd-x';
-  b.dataset.del = it.id;
-  b.setAttribute('aria-label', it.title + ' 삭제');
-  b.title = '삭제';
-  b.textContent = '×';
-  return b;
-}
-
-function ddFeatNode(it) {
-  ddFeatBox.textContent = '';
-
-  const dn = document.createElement('p');
-  dn.className = 'dd-dn' + (it.diff === 0 ? ' today' : '');
-  dn.textContent = ddLabel(it.diff);
-
-  const nm = document.createElement('p');
-  nm.className = 'dd-nm';
-  nm.textContent = it.title;
-
-  const sub = document.createElement('p');
-  sub.className = 'dd-sub';
-  sub.textContent = it.kind === 'team'
-    ? '창단일 ' + ddStamp(ddParse(DD_TEAM.founded)) + ' · ' + ddLabel(ddDays(ddParse(DD_TEAM.founded)))
-    : ddStamp(it.ms);
-
-  ddFeatBox.appendChild(dn);
-  ddFeatBox.appendChild(nm);
-  ddFeatBox.appendChild(sub);
-  if (it.kind === 'custom') ddFeatBox.appendChild(ddDelBtn(it));
-}
-
-function ddRowNode(it) {
+function ddRowNode(o) {
   const row = document.createElement('div');
-  row.className = 'dd-row ' + it.kind;
+  row.className = 'ddr' + (o.today ? ' today' : '');
 
-  const info = document.createElement('div');
-  info.className = 'dd-info';
+  const av = document.createElement('div');
+  av.className = 'ddr-av';
+  const im = document.createElement('img');
+  im.src = o.p.chip; im.alt = ''; im.width = 28; im.height = 28;
+  im.loading = 'lazy'; im.decoding = 'async';
+  av.appendChild(im);
+
+  const tx = document.createElement('div');
+  tx.className = 'ddr-tx';
   const nm = document.createElement('p');
-  nm.className = 'dd-n';
-  nm.textContent = it.title;
-  const dt = document.createElement('p');
-  dt.className = 'dd-d';
-  dt.textContent = ddStamp(it.ms);
-  info.appendChild(nm);
-  info.appendChild(dt);
+  nm.className = 'ddr-nm';
+  nm.textContent = o.p.id;
+  const sb = document.createElement('p');
+  sb.className = 'ddr-sb';
+  sb.textContent = o.sub;
+  tx.appendChild(nm);
+  tx.appendChild(sb);
 
-  const cnt = document.createElement('span');
-  cnt.className = 'dd-cnt' + (it.diff === 0 ? ' today' : '');
-  cnt.textContent = ddLabel(it.diff);
+  const cnt = document.createElement('div');
+  cnt.className = 'ddr-cnt';
+  const badge = document.createElement('span');
+  badge.className = 'ddr-badge' + (o.today ? ' today' : '');
+  badge.textContent = o.badge;
+  cnt.appendChild(badge);
+  if (o.plus) {
+    const plus = document.createElement('span');
+    plus.className = 'ddr-plus';
+    plus.textContent = o.plus;
+    cnt.appendChild(plus);
+  }
 
-  row.appendChild(info);
+  row.appendChild(av);
+  row.appendChild(tx);
   row.appendChild(cnt);
-  if (it.kind === 'custom') row.appendChild(ddDelBtn(it));
   return row;
 }
 
 function ddRender() {
   ddToday = ddSeoulToday();
-  const items = ddItems();
-  const byUp = (a, b) => (a.diff - b.diff) || a.title.localeCompare(b.title);
 
-  /* featured: the closest custom D-Day the user added, otherwise the
-     team's 10th anniversary */
-  const customUp = items.filter((i) => i.kind === 'custom' && i.diff >= 0).sort(byUp)[0];
-  const feat = customUp || items.find((i) => i.kind === 'team');
-  ddFeatNode(feat);
-
-  /* the rest: today & upcoming first, then the ones already passed */
-  const rest = items.filter((i) => i.key !== feat.key).sort((a, b) => {
-    if (a.diff >= 0 && b.diff >= 0) return a.diff - b.diff || a.title.localeCompare(b.title);
-    if (a.diff < 0 && b.diff < 0) return b.diff - a.diff;
-    return a.diff >= 0 ? -1 : 1;
+  ddRowBox.bday.textContent = '';
+  ddBirthdayItems().forEach((it) => {
+    const parts = it.p.bday.split('.');
+    ddRowBox.bday.appendChild(ddRowNode({
+      p: it.p,
+      sub: parts[1] + '.' + parts[2] + ' · ' + (it.diff === 0 ? '오늘 생일!' : '생일'),
+      badge: ddLabel(it.diff),
+      today: it.diff === 0,
+    }));
   });
-  ddListBox.textContent = '';
-  rest.forEach((it) => ddListBox.appendChild(ddRowNode(it)));
+
+  ddRowBox.debut.textContent = '';
+  ddDebutItems().forEach((it) => {
+    ddRowBox.debut.appendChild(ddRowNode({
+      p: it.p,
+      sub: it.p.debut + ' · ' + it.years + '주년',
+      badge: ddLabel(it.diff),
+      plus: 'D+' + ddNum(it.since) + '일',
+      today: it.diff === 0,
+    }));
+  });
+
+  ddFoot.textContent = ddStamp(ddToday) + ' 기준 · Asia/Seoul';
 }
 
-/* ---- the inline add form (it takes the list's place, so the window
-   never grows past its slot) ---- */
-function ddFormOpen(open) {
-  ddFormBox.hidden = !open;
-  ddListBox.hidden = open;
-  ddAddBtn.hidden = open;
-  ddAddBtn.setAttribute('aria-expanded', String(open));
-  if (open) {
-    ddTitleIn.value = '';
-    ddDateIn.value = ddIso(ddSeoulToday());
-    ddClearWarn();
+/* ---- tabs ---- */
+function ddSetTab(key) {
+  Object.keys(ddTabs).forEach((k) => {
+    const on = k === key;
+    ddTabs[k].classList.toggle('on', on);
+    ddTabs[k].setAttribute('aria-selected', String(on));
+    ddTabs[k].tabIndex = on ? 0 : -1;
+    ddPanels[k].hidden = !on;
+  });
+}
+Object.keys(ddTabs).forEach((k) => {
+  ddTabs[k].addEventListener('click', () => {
+    ddSetTab(k);
+    blip(k === 'bday' ? 988 : 784, 0.05, 'square', 0.06);
+  });
+});
+$('.dd-tabs').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault();
+  const keys = Object.keys(ddTabs);
+  const now = keys.findIndex((k) => ddTabs[k].classList.contains('on'));
+  const next = keys[(now + (e.key === 'ArrowRight' ? 1 : keys.length - 1)) % keys.length];
+  ddSetTab(next);
+  ddTabs[next].focus({ preventScroll: true });
+});
+
+/* ---- open / close (taskbar toggle · × · Esc · backdrop) ---- */
+function openDday() {
+  ddRender();
+  ddayBackFocus = document.activeElement;
+  ddayModal.hidden = false;
+  requestAnimationFrame(() => ddayModal.classList.add('on'));
+  btnDday.setAttribute('aria-pressed', 'true');
+  try { $('#dday-close').focus({ preventScroll: true }); } catch (_) {}
+  blip(740, 0.05, 'square', 0.07);
+}
+
+function closeDday() {
+  if (ddayModal.hidden) return;
+  ddayModal.classList.remove('on');
+  ddayModal.hidden = true;
+  btnDday.setAttribute('aria-pressed', 'false');
+  const back = ddayBackFocus;
+  ddayBackFocus = null;
+  if (back && back.focus && back !== document.body) {
+    try { back.focus({ preventScroll: true }); } catch (_) {}
   }
 }
 
-/* a short line under the form when something is missing */
-function ddWarn(msg, which) {
-  ddErrBox.textContent = msg;
-  ddErrBox.hidden = false;
-  ddTitleIn.classList.toggle('bad', which === 'title');
-  ddDateIn.classList.toggle('bad', which === 'date');
-}
-function ddClearWarn() {
-  ddErrBox.hidden = true;
-  ddTitleIn.classList.remove('bad');
-  ddDateIn.classList.remove('bad');
-}
-ddTitleIn.addEventListener('input', ddClearWarn);
-ddDateIn.addEventListener('input', ddClearWarn);
-
-ddAddBtn.addEventListener('click', () => {
-  ddFormOpen(true);
-  try { ddTitleIn.focus({ preventScroll: true }); } catch (_) {}
-  blip(880, 0.05, 'square', 0.07);
+btnDday.addEventListener('click', () => {
+  if (ddayModal.hidden) openDday(); else closeDday();
 });
-
-$('#dd-cancel').addEventListener('click', () => {
-  ddFormOpen(false);
-  ddTitleIn.blur();
-  ddDateIn.blur();
+$('#sm-dday').addEventListener('click', () => {
+  closeSM();
+  openDday();
 });
-
-ddFormBox.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const title = ddTitleIn.value.trim().slice(0, 18);
-  const date = ddDateIn.value;
-  if (!title) { ddWarn('일정 이름을 적어줘', 'title'); try { ddTitleIn.focus({ preventScroll: true }); } catch (_) {} return; }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { ddWarn('날짜를 골라줘', 'date'); try { ddDateIn.focus({ preventScroll: true }); } catch (_) {} return; }
-  const list = ddLoad();
-  list.push({ id: 'c' + Date.now().toString(36), t: title, d: date });
-  ddSave(list);
-  ddFormOpen(false);
-  ddTitleIn.blur();
-  ddDateIn.blur();
-  ddRender();
-  blip(1046, 0.06, 'square', 0.09);
-});
-
-$('#win-dday').addEventListener('click', (e) => {
-  const x = e.target.closest('[data-del]');
-  if (!x) return;
-  const id = x.dataset.del;
-  ddSave(ddLoad().filter((it) => it.id !== id));
-  ddRender();
-  blip(620, 0.06, 'square', 0.08);
+$('#dday-close').addEventListener('click', closeDday);
+ddayModal.addEventListener('click', (e) => {
+  if (e.target === ddayModal) closeDday();
 });
 
 /* a new day may have begun while the app was in the background */
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) ddRender();
+  if (!document.hidden) { ddToday = ddSeoulToday(); if (!ddayModal.hidden) ddRender(); }
 });
 
+ddSetTab('bday');
 ddRender();
 
 showPlayer(0);
