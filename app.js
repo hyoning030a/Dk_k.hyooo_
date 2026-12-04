@@ -211,35 +211,35 @@ const PLAYERS = [
     nick: 'Doran', real: '최현준', id: 'Doran',
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=23', chip: 'assets/roster_doran.png?v=23',
+    big: 'assets/big_doran.png?v=24', chip: 'assets/roster_doran.png?v=24',
     cheer: 'FIGHTING!',
   },
   {
     nick: 'Kanavi', real: '서진혁', id: 'Kanavi',
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=23', chip: 'assets/roster_kanavi.png?v=23',
+    big: 'assets/big_kanavi.png?v=24', chip: 'assets/roster_kanavi.png?v=24',
     cheer: 'HI!',
   },
   {
     nick: 'ShowMaker', real: '허수', id: 'ShowMaker',
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=23', chip: 'assets/roster_showmaker.png?v=23',
+    big: 'assets/big_showmaker.png?v=24', chip: 'assets/roster_showmaker.png?v=24',
     cheer: 'DKSSD',
   },
   {
     nick: 'Smash', real: '신금재', id: 'Smash',
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=23', chip: 'assets/roster_smash.png?v=23',
+    big: 'assets/big_smash.png?v=24', chip: 'assets/roster_smash.png?v=24',
     cheer: '♥ ♥ ♥',
   },
   {
     nick: 'Delight', real: '유환중', id: 'Delight',
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=23', chip: 'assets/roster_delight.png?v=23',
+    big: 'assets/big_delight.png?v=24', chip: 'assets/roster_delight.png?v=24',
     cheer: 'MINT!',
   },
 ];
@@ -372,31 +372,40 @@ modal.addEventListener('click', (e) => {
 /* =====================================================================
    GUESTBOOK (CHAT)
    ===================================================================== */
-const GB_KEY = 'khyooo-guestbook-v2';
+const GB_KEY = 'khyooo-guestbook-v3';
 const NAME_KEY = 'khyooo-guestbook-name';
-const OLD_KEY = 'khyooo-chat-v1';
+const OLD_KEYS = ['khyooo-guestbook-v2', 'khyooo-chat-v1'];
 const SEED = [
-  { n: 'DK', t: 'DKSSD', ts: null, me: false },
-  { n: '', t: 'HI!', ts: null, me: true },
-  { n: '', t: 'FIGHTING', ts: null, me: true },
+  { n: 'DK', t: 'DKSSD FIGHTING !', ts: null, me: false },
 ];
 const msgsBox = $('#msgs');
 const form = $('#chat-form');
 const nameInput = $('#name-input');
 const textInput = $('#chat-input');
+const validBook = (arr) => Array.isArray(arr) && arr.length && arr.every((m) => m && typeof m.t === 'string');
+
 let messages = loadBook();
 
 function loadBook() {
   try {
     const raw = JSON.parse(localStorage.getItem(GB_KEY));
-    if (Array.isArray(raw) && raw.length && raw.every((m) => m && typeof m.t === 'string')) return raw;
+    if (validBook(raw)) return raw;
   } catch (_) {}
-  try {
-    const old = JSON.parse(localStorage.getItem(OLD_KEY));
-    if (Array.isArray(old) && old.length && old.every((m) => m && typeof m.t === 'string')) {
-      return old.map((m) => ({ n: m.me ? '' : 'DK', t: m.t, ts: null, me: !!m.me }));
-    }
-  } catch (_) {}
+
+  /* older keys: keep only what people actually wrote (the old 3 default
+     bubbles had no timestamp), then put the single DK seed on top */
+  for (const key of OLD_KEYS) {
+    try {
+      const old = JSON.parse(localStorage.getItem(key));
+      if (!validBook(old)) continue;
+      const mine = old
+        .filter((m) => typeof m.ts === 'number')
+        .map((m) => ({ n: m.n || '', t: m.t, ts: m.ts, me: true }));
+      const book = SEED.concat(mine).slice(-60);
+      try { localStorage.setItem(GB_KEY, JSON.stringify(book)); } catch (_) {}
+      return book;
+    } catch (_) {}
+  }
   return SEED.slice();
 }
 
@@ -528,12 +537,28 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=23';
-const PAUSE_ICON = 'assets/icon_pause.png?v=23';
+const PLAY_ICON = 'assets/icon_play.png?v=24';
+const PAUSE_ICON = 'assets/icon_pause.png?v=24';
+/* repeat: three 21×21 images, no badge, no box */
+const REPEAT_ICON = {
+  1: 'assets/icon_repeat_all.png?v=24',
+  2: 'assets/icon_repeat_one.png?v=24',
+  0: 'assets/icon_repeat_off.png?v=24',
+};
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
+const repImg = $('#rep-img');
+const shuffleBtn = $('#btn-shuffle');
+const prevBtn = $('#btn-prev');
+const nextBtn = $('#btn-next');
 const tbName = $('#tb-name');
 const eq = $('#eq');
+
+/* preload the swapped icons so the first click never waits */
+[PLAY_ICON, PAUSE_ICON, REPEAT_ICON[0], REPEAT_ICON[1], REPEAT_ICON[2]].forEach((src) => {
+  const im = new Image();
+  im.src = src;
+});
 
 let ti = 0;
 let playing = false;
@@ -544,6 +569,7 @@ let stepIdx = 0;
 let timer = null;
 let rafId = null;
 let repeatMode = 1;     // 1 = all, 2 = one, 0 = off
+let shuffleOn = false;
 
 const stepDur = () => 60 / TRACKS[ti].bpm / 2;          // one eighth note
 const loopLen = () => TRACKS[ti].mel.length * stepDur();
@@ -572,7 +598,7 @@ function advancePass() {
   }
   if (repeatMode === 1) {             // 전체 반복
     passStart += len;
-    ti = (ti + 1) % TRACKS.length;
+    ti = shuffleOn ? randomOther(ti) : (ti + 1) % TRACKS.length;
     stepIdx = 0;
     uiMusic();
     return true;
@@ -720,18 +746,47 @@ function uiRepeat() {
   repeatBtn.setAttribute('aria-pressed', String(repeatMode !== 0));
   repeatBtn.setAttribute('aria-label', '반복재생: ' + REPEAT_LABEL[repeatMode]);
   repeatBtn.title = REPEAT_LABEL[repeatMode];
+  const src = REPEAT_ICON[repeatMode];
+  if (repImg && repImg.getAttribute('src') !== src) repImg.setAttribute('src', src);
 }
+
+function randomOther(i) {
+  let n = i;
+  if (TRACKS.length < 2) return n;
+  while (n === i) n = Math.floor(Math.random() * TRACKS.length);
+  return n;
+}
+
+function uiShuffle() {
+  shuffleBtn.setAttribute('aria-pressed', String(shuffleOn));
+  shuffleBtn.setAttribute('aria-label', shuffleOn ? '셔플 켬' : '셔플 끔');
+  shuffleBtn.title = shuffleOn ? '셔플 켬' : '셔플 끔';
+}
+
+/* brief ~180ms colour flash so a tap feels like a tap */
+function tapFlash(btn) {
+  btn.classList.remove('tap');
+  void btn.offsetWidth;
+  btn.classList.add('tap');
+  clearTimeout(btn._tapT);
+  btn._tapT = setTimeout(() => btn.classList.remove('tap'), 180);
+}
+[[prevBtn], [nextBtn], [shuffleBtn], [repeatBtn]].forEach(([b]) => {
+  if (!b) return;
+  b.addEventListener('pointerdown', () => tapFlash(b));
+  b.addEventListener('click', (e) => { if (e.detail === 0) tapFlash(b); });
+});
 
 playBtn.addEventListener('click', toggleMusic);
 noteBtn.addEventListener('click', toggleMusic);
 $('#tb-now').addEventListener('click', toggleMusic);
 $('#btn-next').addEventListener('click', () => setTrack(ti + 1, playing));
 $('#btn-prev').addEventListener('click', () => setTrack(ti - 1, playing));
-$('#btn-shuffle').addEventListener('click', () => {
-  let n = ti;
-  while (n === ti && TRACKS.length > 1) n = Math.floor(Math.random() * TRACKS.length);
-  setTrack(n, playing);
-  blip(880, 0.05, 'square', 0.08);
+shuffleBtn.addEventListener('click', () => {
+  shuffleOn = !shuffleOn;
+  uiShuffle();
+  if (shuffleOn) setTrack(randomOther(ti), playing);
+  blip(shuffleOn ? 988 : 660, 0.06, 'square', 0.08);
 });
 repeatBtn.addEventListener('click', () => {
   repeatMode = repeatMode === 1 ? 2 : repeatMode === 2 ? 0 : 1;
@@ -741,6 +796,7 @@ repeatBtn.addEventListener('click', () => {
 
 uiMusic();
 uiRepeat();
+uiShuffle();
 
 /* =====================================================================
    COMING BACK FROM ANOTHER APP

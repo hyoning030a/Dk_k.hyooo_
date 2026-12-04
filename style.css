@@ -281,11 +281,10 @@ button{font:inherit;color:inherit}
 .player{display:flex;flex-direction:column;gap:10px}
 .row-top{display:flex;align-items:center;gap:9px}
 .note{
-  flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;
-  background:var(--body);border:2px solid var(--white);
-  box-shadow:0 0 0 2px var(--mid);cursor:pointer;touch-action:manipulation;
+  flex:none;display:grid;place-items:center;padding:0;
+  background:none;border:0;box-shadow:none;cursor:pointer;touch-action:manipulation;
 }
-.note img{width:38px;height:38px;opacity:.9}
+.note img{width:36px;height:36px;opacity:.9;image-rendering:pixelated;image-rendering:crisp-edges}
 .note.on img{animation:notepulse .9s steps(2) infinite}
 @keyframes notepulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .track{flex:1;min-width:0}
@@ -297,39 +296,34 @@ button{font:inherit;color:inherit}
 }
 .tname .tnum{color:var(--deep)}
 .row-ctrl{display:flex;align-items:center;justify-content:space-between;gap:2px}
+/* every music control: no box, no border, no outline — colour is the feedback */
 .ico{
-  background:none;border:2px solid transparent;padding:7px;cursor:pointer;
+  background:none;border:0;box-shadow:none;padding:9px;cursor:pointer;
   display:grid;place-items:center;touch-action:manipulation;border-radius:0;
+  -webkit-appearance:none;appearance:none;
 }
-.ico img{display:block;opacity:.92}
-.ico:hover{background:rgba(237,255,255,.45);border-color:var(--mid)}
-.ico.play{
-  background:var(--body);border:2px solid var(--ink);
-  box-shadow:inset 0 0 0 1px var(--white);
-  padding:7px 10px;
+.ico img{
+  display:block;opacity:1;image-rendering:pixelated;image-rendering:crisp-edges;
+  transition:transform .08s steps(2);
 }
-.ico.play:hover{background:var(--soft)}
-.ico.play:active{transform:translate(1px,1px)}
+.ico:hover,.ico:focus{background:none}
+.ico:focus-visible{outline:none}
+.ico:focus-visible img{transform:translateY(-2px)}
+.ico:active img{transform:translateY(1px)}
+/* ~180ms tint flash on press (prev / next / shuffle) */
+.ico.tap img{filter:brightness(.3) saturate(0)}
+.ico.play{padding:9px 13px}
 .ico.play img{width:21px;height:21px}
-.ico.off{opacity:.45}
+.ico.play:active img{transform:translateY(0)}
+.ico.play.tap img{filter:none}
+/* shuffle: muted teal when off, crisp + glowing when on */
+.ico.shuf img{filter:brightness(.62) saturate(.3)}
+.ico.shuf[aria-pressed="true"] img{filter:drop-shadow(0 0 2px rgba(237,255,255,.95))}
+.ico.shuf.tap img{filter:brightness(.3) saturate(0)}
 
-/* repeat (rightmost) */
-.ico.rep{position:relative}
+/* repeat (rightmost) — image only, three states */
 .ico.rep img{display:block;width:21px;height:21px}
-.ico.rep[aria-pressed="true"]{
-  background:var(--soft);border-color:var(--ink);
-  box-shadow:inset 0 0 0 1px var(--white);
-}
-.ico.rep[aria-pressed="false"]{
-  background:none;border-color:transparent;box-shadow:none;
-}
-.ico.rep[aria-pressed="false"] img{opacity:.5}
-.rep1{
-  display:none;position:absolute;right:0;bottom:-1px;
-  font-family:var(--px);font-size:6px;line-height:1;letter-spacing:0;
-  padding:1px 2px;background:var(--title);color:var(--white);border:1px solid var(--ink);
-}
-.ico.rep[data-mode="2"] .rep1{display:block}
+.ico.rep.tap img{filter:brightness(.55)}
 
 /* ---------- gallery ---------- */
 .xbtn{
