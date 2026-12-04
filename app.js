@@ -212,7 +212,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=31', chip: 'assets/roster_doran.png?v=31',
+    big: 'assets/big_doran.png?v=32', chip: 'assets/roster_doran.png?v=32',
     quotes: [
       '오늘 하루도 행운이 가득하길! 🍀',
       '탑처럼 든든한 하루 보내!',
@@ -227,7 +227,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=31', chip: 'assets/roster_kanavi.png?v=31',
+    big: 'assets/big_kanavi.png?v=32', chip: 'assets/roster_kanavi.png?v=32',
     quotes: [
       '정글처럼 넓은 마음으로 힘내!',
       '오늘 하루도 행운이 가득하길! 🍀',
@@ -242,7 +242,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=31', chip: 'assets/roster_showmaker.png?v=31',
+    big: 'assets/big_showmaker.png?v=32', chip: 'assets/roster_showmaker.png?v=32',
     quotes: [
       '한가운데서 오늘도 빛나줘!',
       '오늘 하루도 행운이 가득하길! 🍀',
@@ -257,7 +257,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=31', chip: 'assets/roster_smash.png?v=31',
+    big: 'assets/big_smash.png?v=32', chip: 'assets/roster_smash.png?v=32',
     quotes: [
       '오늘 하루도 행운이 가득하길! 🍀',
       '너의 한 발이 오늘을 바꿀 거야',
@@ -272,7 +272,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=31', chip: 'assets/roster_delight.png?v=31',
+    big: 'assets/big_delight.png?v=32', chip: 'assets/roster_delight.png?v=32',
     quotes: [
       '오늘 하루도 행운이 가득하길! 🍀',
       '기분 좋은 일만 가득하길!',
@@ -303,6 +303,8 @@ const pickIdx = (n, avoid) => {
   return k;
 };
 const lastPick = PLAYERS.map(() => ({ name: -1, quote: -1 }));
+/* what the ★ Dplus Kia ★ window is showing right now — the photocard copies it */
+const shown = { i: 0, name: '', quote: '' };
 
 function showPlayer(i, opts) {
   const o = opts || {};
@@ -326,6 +328,9 @@ function showPlayer(i, opts) {
 
   /* a random cheer + luck line for that player, never the one just shown */
   last.quote = pickIdx(p.quotes.length, last.quote);
+  shown.i = active;
+  shown.name = shownName;
+  shown.quote = p.quotes[last.quote];
   cheer.textContent = '';
   const line = document.createElement('span');
   line.className = 'cq';
@@ -445,6 +450,263 @@ $('#portrait-btn').addEventListener('click', () => {
 $('#profile-close').addEventListener('click', closeCard);
 modal.addEventListener('click', (e) => {
   if (e.target === modal) closeCard();
+});
+
+/* =====================================================================
+   ★ LUCKY PHOTOCARD ★  —  720×1000 canvas card
+   Everything is drawn on whole pixels and the 105×105 portrait lands at
+   3× (315×315) with imageSmoothingEnabled = false, so the face stays
+   razor sharp in the saved PNG.
+   ===================================================================== */
+const PC_W = 720;
+const PC_H = 1000;
+const PAL = {
+  paper: '#E2FFFD', body: '#B3E7E5', mid: '#AAD8D6', title: '#71B5B4',
+  white: '#EDFFFF', ink: '#1B2E33', deep: '#4E8C8B', soft: '#C9EFED',
+  pink: '#D2768F', pinkSoft: '#F4B8CB', green: '#9ADB96', yellow: '#F1D888', red: '#E59393',
+};
+const F_X = '"Press Start 2P", "Galmuri11", monospace';
+const F_K = '"Galmuri11", monospace';
+
+const cardImg = PLAYERS.map((p) => {
+  const im = new Image();
+  im.src = p.big;
+  return im;
+});
+
+function imgReady(im) {
+  if (im.complete && im.naturalWidth) return Promise.resolve();
+  return new Promise((res) => { im.onload = res; im.onerror = res; });
+}
+
+function fontsReady() {
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  return Promise.all([
+    document.fonts.load('20px "Press Start 2P"', 'LUCKY PHOTOCARD 0123 ★'),
+    document.fonts.load('26px "Galmuri11"', '오늘 하루도 행운이 가득하길 도란 최현준'),
+  ]).then(() => document.fonts.ready).catch(() => {});
+}
+
+function box(c, col, x, y, w, h) { c.fillStyle = col; c.fillRect(x, y, w, h); }
+
+/* pixel text: alphabetic baseline on a whole pixel keeps the font crisp */
+function txt(c, text, font, col, x, cy, align) {
+  const size = parseFloat(font) || 16;
+  c.font = font;
+  c.fillStyle = col;
+  c.textAlign = align || 'center';
+  c.textBaseline = 'alphabetic';
+  c.fillText(text, x, Math.round(cy + size * 0.36));
+}
+
+function wrapText(c, text, maxW) {
+  const out = [];
+  let line = '';
+  for (const ch of Array.from(text)) {
+    const t = line + ch;
+    if (line && c.measureText(t).width > maxW) {
+      out.push(line.trim());
+      line = ch === ' ' ? '' : ch;
+    } else {
+      line = t;
+    }
+  }
+  if (line.trim()) out.push(line.trim());
+  return out;
+}
+
+/* the little pixel heart from the footer, 7×6 blocks */
+const HEART = ['.XX.XX.', 'XXXXXXX', 'XXXXXXX', '.XXXXX.', '..XXX..', '...X...'];
+function pixelHeart(c, x, y, u, col) {
+  c.fillStyle = col;
+  HEART.forEach((row, ry) => {
+    for (let rx = 0; rx < row.length; rx++) {
+      if (row[rx] === 'X') c.fillRect(x + rx * u, y + ry * u, u, u);
+    }
+  });
+}
+
+function dateStamp(d) {
+  const t = d || new Date();
+  return t.getFullYear() + '.' + String(t.getMonth() + 1).padStart(2, '0') + '.' + String(t.getDate()).padStart(2, '0');
+}
+
+function drawPhotocard(p, im, korName, quote) {
+  const cv = document.createElement('canvas');
+  cv.width = PC_W;
+  cv.height = PC_H;
+  const c = cv.getContext('2d');
+  c.imageSmoothingEnabled = false;
+
+  /* ---- mint paper with a fine dot grid ---- */
+  box(c, PAL.paper, 0, 0, PC_W, PC_H);
+  c.fillStyle = '#CFEFEE';
+  for (let y = 10; y < PC_H; y += 20) {
+    for (let x = 10; x < PC_W; x += 20) c.fillRect(x, y, 2, 2);
+  }
+
+  /* ---- retro OS window: shadow, then ink → white → mid rings ---- */
+  box(c, 'rgba(27,46,51,0.10)', 36, 36, 672, 952);
+  box(c, PAL.ink, 24, 24, 672, 952);
+  box(c, PAL.white, 32, 32, 656, 936);
+  box(c, PAL.mid, 40, 40, 640, 920);
+  box(c, PAL.body, 48, 48, 624, 904);
+
+  /* ---- title bar ---- */
+  box(c, PAL.ink, 68, 72, 584, 96);
+  box(c, PAL.title, 72, 76, 576, 88);
+  box(c, '#8ACBC9', 72, 156, 576, 8);
+  txt(c, '★ LUCKY PHOTOCARD ★', '20px ' + F_X, PAL.ink, 88, 120, 'left');
+
+  /* three window dots, right aligned */
+  [PAL.green, PAL.yellow, PAL.red].forEach((col, i) => {
+    const x = 554 + i * 30;
+    box(c, PAL.ink, x, 109, 22, 22);
+    box(c, PAL.body, x + 4, 113, 14, 14);
+    box(c, col, x + 8, 117, 6, 6);
+  });
+
+  /* ---- portrait frame: 358² = 22 + 315 + 21, so the face sits on 3× ---- */
+  box(c, PAL.ink, 181, 196, 358, 358);
+  box(c, PAL.white, 187, 202, 346, 346);
+  box(c, PAL.mid, 195, 210, 330, 330);
+  box(c, PAL.soft, 203, 218, 315, 315);
+  if (im && im.naturalWidth) c.drawImage(im, 203, 218, 315, 315);
+
+  /* ---- ★ ENGLISH ID ★ ---- */
+  txt(c, '★ ' + p.id + ' ★', '36px ' + F_X, PAL.ink, 360, 600);
+
+  /* ---- Korean name ---- */
+  const kor = korName && korName !== p.real ? korName + ' · ' + p.real : p.real;
+  txt(c, kor, '30px ' + F_K, PAL.pink, 360, 646);
+
+  /* ---- today's cheer / luck quote in a white pixel box ---- */
+  box(c, PAL.ink, 72, 690, 576, 100);
+  box(c, PAL.mid, 76, 694, 568, 92);
+  box(c, PAL.white, 82, 700, 556, 80);
+  const qFont = '26px ' + F_K;
+  c.font = qFont;
+  let lines = wrapText(c, quote, 508);
+  let qFont2 = qFont;
+  if (lines.length > 2) {
+    qFont2 = '22px ' + F_K;
+    c.font = qFont2;
+    lines = wrapText(c, quote, 508);
+  }
+  lines = lines.slice(0, 2);
+  const lh = lines.length > 1 ? 34 : 0;
+  const qMid = 740 - (lines.length - 1) * (lh / 2);
+  lines.forEach((ln, i) => {
+    txt(c, ln, qFont2, PAL.ink, 360, qMid + i * lh);
+  });
+
+  /* ---- perforated edge, like a real photocard ---- */
+  c.fillStyle = PAL.mid;
+  for (let x = 96; x <= 618; x += 16) c.fillRect(x, 806, 6, 4);
+
+  /* ---- date · team · made for ---- */
+  txt(c, dateStamp(), '20px ' + F_X, PAL.ink, 360, 838);
+  txt(c, 'DKSSD · DPLUS KIA', '14px ' + F_X, PAL.deep, 360, 876);
+
+  const madeFont = '12px ' + F_X;
+  c.font = madeFont;
+  const wA = c.measureText('made with').width;
+  const wB = c.measureText('for @K.hyooo_').width;
+  const hU = 3;
+  const gap = 8;
+  const total = wA + gap + 7 * hU + gap + wB;
+  const mx = Math.round((PC_W - total) / 2);
+  txt(c, 'made with', madeFont, PAL.deep, mx, 910, 'left');
+  pixelHeart(c, mx + wA + gap, 910 - 9, hU, PAL.pinkSoft);
+  txt(c, 'for @K.hyooo_', madeFont, PAL.deep, mx + wA + gap + 7 * hU + gap, 910, 'left');
+
+  return cv;
+}
+
+/* ---------------------------------------------------- modal + save/share */
+const photoModal = $('#photo-modal');
+const photoImg = $('#photo-img');
+const photoSave = $('#photo-save');
+const photoShare = $('#photo-share');
+let photoBlob = null;
+let photoFile = 'DKSSD_LUCKY.png';
+let photoFocus = null;
+let photoBusy = false;
+
+function canSharePhoto(b) {
+  try {
+    if (!navigator.canShare || !window.File) return false;
+    return navigator.canShare({ files: [new File([b], photoFile, { type: 'image/png' })] });
+  } catch (_) { return false; }
+}
+
+function openPhoto() {
+  if (photoBusy) return;
+  photoBusy = true;
+  const p = PLAYERS[shown.i];
+  const korName = shown.name || p.names[0];
+  const quote = shown.quote || p.quotes[0];
+  photoFocus = document.activeElement;
+
+  Promise.all([fontsReady(), imgReady(cardImg[shown.i])]).then(() => {
+    const cv = drawPhotocard(p, cardImg[shown.i], korName, quote);
+    photoFile = 'DKSSD_LUCKY_' + p.id + '_' + dateStamp() + '.png';
+    photoBlob = null;
+    photoShare.hidden = true;
+
+    cv.toBlob((b) => {
+      photoBlob = b;
+      photoShare.hidden = !canSharePhoto(b);
+    }, 'image/png');
+
+    photoImg.src = cv.toDataURL('image/png');
+    photoImg.alt = '오늘의 럭키 포토카드 — ' + p.id;
+
+    photoModal.hidden = false;
+    requestAnimationFrame(() => photoModal.classList.add('on'));
+    try { $('#photo-close').focus({ preventScroll: true }); } catch (_) {}
+    photoBusy = false;
+
+    blip(988, 0.07, 'square', 0.08);
+    setTimeout(() => blip(1319, 0.09, 'square', 0.07), 80);
+  });
+}
+
+function closePhoto() {
+  if (photoModal.hidden) return;
+  photoModal.classList.remove('on');
+  photoModal.hidden = true;
+  if (photoFocus && photoFocus.focus) { try { photoFocus.focus({ preventScroll: true }); } catch (_) {} }
+}
+
+$('#poca-btn').addEventListener('click', () => {
+  burst($('#poca-btn'));
+  openPhoto();
+});
+$('#photo-close').addEventListener('click', closePhoto);
+photoModal.addEventListener('click', (e) => {
+  if (e.target === photoModal) closePhoto();
+});
+
+photoSave.addEventListener('click', () => {
+  if (!photoBlob) return;
+  const url = URL.createObjectURL(photoBlob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = photoFile;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  blip(1046, 0.06, 'square', 0.09);
+});
+
+photoShare.addEventListener('click', () => {
+  if (!photoBlob) return;
+  try {
+    const file = new File([photoBlob], photoFile, { type: 'image/png' });
+    navigator.share({ files: [file], title: '★ LUCKY PHOTOCARD ★', text: 'DKSSD 오늘의 럭키 포토카드' }).catch(() => {});
+  } catch (_) { /* no share sheet — the save button still works */ }
 });
 
 /* =====================================================================
@@ -615,18 +877,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=31';
-const PAUSE_ICON = 'assets/icon_pause.png?v=31';
+const PLAY_ICON = 'assets/icon_play.png?v=32';
+const PAUSE_ICON = 'assets/icon_pause.png?v=32';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=31',
-  2: 'assets/icon_repeat_one.png?v=31',
-  0: 'assets/icon_repeat_off.png?v=31',
+  1: 'assets/icon_repeat_all.png?v=32',
+  2: 'assets/icon_repeat_one.png?v=32',
+  0: 'assets/icon_repeat_off.png?v=32',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=31', on: 'assets/icon_shuffle_on.png?v=31' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=31',    on: 'assets/icon_prev_on.png?v=31' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=31',    on: 'assets/icon_next_on.png?v=31' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=32', on: 'assets/icon_shuffle_on.png?v=32' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=32',    on: 'assets/icon_prev_on.png?v=32' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=32',    on: 'assets/icon_next_on.png?v=32' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
@@ -980,7 +1242,8 @@ $('#sm-reset').addEventListener('click', () => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (!modal.hidden) closeCard();
+    if (!photoModal.hidden) closePhoto();
+    else if (!modal.hidden) closeCard();
     else if (!sm.hidden) closeSM();
     else if (!gallery.hidden && mqDesktop.matches) gallery.hidden = true;
   }

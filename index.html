@@ -14,18 +14,18 @@
 <link rel="icon" href="assets/folder.png">
 <link rel="preload" href="fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/icon_play.png?v=31" as="image" type="image/png">
-<link rel="preload" href="assets/icon_pause.png?v=31" as="image" type="image/png">
-<link rel="preload" href="assets/icon_repeat_all.png?v=31" as="image" type="image/png">
-<link rel="preload" href="assets/icon_repeat_one.png?v=31" as="image" type="image/png">
-<link rel="preload" href="assets/icon_repeat_off.png?v=31" as="image" type="image/png">
-<link rel="preload" href="assets/icon_shuffle.png?v=31" as="image" type="image/png">
-<link rel="preload" href="assets/icon_shuffle_on.png?v=31" as="image" type="image/png">
-<link rel="preload" href="assets/icon_prev.png?v=31" as="image" type="image/png">
-<link rel="preload" href="assets/icon_prev_on.png?v=31" as="image" type="image/png">
-<link rel="preload" href="assets/icon_next.png?v=31" as="image" type="image/png">
-<link rel="preload" href="assets/icon_next_on.png?v=31" as="image" type="image/png">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="preload" href="assets/icon_play.png?v=32" as="image" type="image/png">
+<link rel="preload" href="assets/icon_pause.png?v=32" as="image" type="image/png">
+<link rel="preload" href="assets/icon_repeat_all.png?v=32" as="image" type="image/png">
+<link rel="preload" href="assets/icon_repeat_one.png?v=32" as="image" type="image/png">
+<link rel="preload" href="assets/icon_repeat_off.png?v=32" as="image" type="image/png">
+<link rel="preload" href="assets/icon_shuffle.png?v=32" as="image" type="image/png">
+<link rel="preload" href="assets/icon_shuffle_on.png?v=32" as="image" type="image/png">
+<link rel="preload" href="assets/icon_prev.png?v=32" as="image" type="image/png">
+<link rel="preload" href="assets/icon_prev_on.png?v=32" as="image" type="image/png">
+<link rel="preload" href="assets/icon_next.png?v=32" as="image" type="image/png">
+<link rel="preload" href="assets/icon_next_on.png?v=32" as="image" type="image/png">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 
@@ -43,7 +43,7 @@
       <h1>DKSSD</h1>
       <p>DPLUS KIA · MINT OS 1.1</p>
     </div>
-    <img class="dk" src="assets/dk.png?v=31" alt="DK" width="90" height="52">
+    <img class="dk" src="assets/dk.png?v=32" alt="DK" width="90" height="52">
   </header>
 
   <div class="deskicons">
@@ -60,10 +60,13 @@
     </div>
     <div class="wbody">
       <button class="portrait" id="portrait-btn" type="button" aria-label="지금 선택된 선수 프로필 보기">
-        <img id="portrait" src="assets/big_doran.png?v=31" alt="Doran" width="105" height="105">
+        <img id="portrait" src="assets/big_doran.png?v=32" alt="Doran" width="105" height="105">
       </button>
       <p class="big" id="big-name">★ Doran ★</p>
-      <button class="btn start" id="start-btn" type="button">START</button>
+      <div class="start-row">
+        <button class="btn start" id="start-btn" type="button">START</button>
+        <button class="btn poca" id="poca-btn" type="button" aria-label="오늘의 럭키 포토카드 만들기" title="오늘의 럭키 포토카드"><span class="leaf" aria-hidden="true">🍀</span>포카</button>
+      </div>
       <p class="cheer" id="cheer" aria-live="polite"></p>
     </div>
   </section>
@@ -77,19 +80,19 @@
     <div class="wbody">
       <div class="lineup" id="lineup">
         <button class="char" type="button" data-i="0" aria-label="Doran 프로필 보기">
-          <img src="assets/roster_doran.png?v=31" alt="Doran" width="70" height="70">
+          <img src="assets/roster_doran.png?v=32" alt="Doran" width="70" height="70">
         </button>
         <button class="char" type="button" data-i="1" aria-label="Kanavi 프로필 보기">
-          <img src="assets/roster_kanavi.png?v=31" alt="Kanavi" width="70" height="70">
+          <img src="assets/roster_kanavi.png?v=32" alt="Kanavi" width="70" height="70">
         </button>
         <button class="char" type="button" data-i="2" aria-label="ShowMaker 프로필 보기">
-          <img src="assets/roster_showmaker.png?v=31" alt="ShowMaker" width="70" height="70">
+          <img src="assets/roster_showmaker.png?v=32" alt="ShowMaker" width="70" height="70">
         </button>
         <button class="char" type="button" data-i="3" aria-label="Smash 프로필 보기">
-          <img src="assets/roster_smash.png?v=31" alt="Smash" width="70" height="70">
+          <img src="assets/roster_smash.png?v=32" alt="Smash" width="70" height="70">
         </button>
         <button class="char" type="button" data-i="4" aria-label="Delight 프로필 보기">
-          <img src="assets/roster_delight.png?v=31" alt="Delight" width="70" height="70">
+          <img src="assets/roster_delight.png?v=32" alt="Delight" width="70" height="70">
         </button>
       </div>
     </div>
@@ -136,7 +139,7 @@
       <div class="player">
         <div class="row-top">
           <button class="note" id="note-btn" type="button" aria-label="음악 켜기">
-            <img src="assets/icon_note1.png?v=31" alt="" width="36" height="36">
+            <img src="assets/icon_note1.png?v=32" alt="" width="36" height="36">
           </button>
           <div class="track">
             <div class="pbar"><i id="pfill"></i></div>
@@ -145,19 +148,19 @@
         </div>
         <div class="row-ctrl">
           <button class="ico shuf" id="btn-shuffle" type="button" aria-label="셔플" aria-pressed="false" title="셔플 끔">
-            <img id="shuf-img" src="assets/icon_shuffle.png?v=31" alt="" width="24" height="21">
+            <img id="shuf-img" src="assets/icon_shuffle.png?v=32" alt="" width="24" height="21">
           </button>
           <button class="ico" id="btn-prev" type="button" aria-label="이전 곡">
-            <img id="prev-img" src="assets/icon_prev.png?v=31" alt="" width="15" height="15">
+            <img id="prev-img" src="assets/icon_prev.png?v=32" alt="" width="15" height="15">
           </button>
           <button class="ico play" id="btn-play" type="button" aria-label="재생" aria-pressed="false">
-            <img src="assets/icon_play.png?v=31" alt="" width="21" height="21" id="play-img">
+            <img src="assets/icon_play.png?v=32" alt="" width="21" height="21" id="play-img">
           </button>
           <button class="ico" id="btn-next" type="button" aria-label="다음 곡">
-            <img id="next-img" src="assets/icon_next.png?v=31" alt="" width="15" height="15">
+            <img id="next-img" src="assets/icon_next.png?v=32" alt="" width="15" height="15">
           </button>
           <button class="ico rep" id="btn-repeat" type="button" aria-label="반복재생: 전체 반복" aria-pressed="true" data-mode="1" title="전체 반복">
-            <img class="repimg" id="rep-img" src="assets/icon_repeat_all.png?v=31" alt="" width="24" height="21">
+            <img class="repimg" id="rep-img" src="assets/icon_repeat_all.png?v=32" alt="" width="24" height="21">
           </button>
         </div>
       </div>
@@ -173,7 +176,7 @@
     </div>
     <div class="wbody">
       <figure class="gframe">
-        <img src="assets/art.png?v=31" alt="@k.hyooo_ 가 직접 그린 민트색 픽셀 오리지널 아트 — 창문, 다섯 캐릭터, START 버튼과 음악 플레이어" width="800" height="645">
+        <img src="assets/art.png?v=32" alt="@k.hyooo_ 가 직접 그린 민트색 픽셀 오리지널 아트 — 창문, 다섯 캐릭터, START 버튼과 음악 플레이어" width="800" height="645">
       </figure>
       <figcaption>
         <p class="cap">효은님이 직접 그린 오리지널 픽셀 아트</p>
@@ -223,7 +226,7 @@
     </div>
     <div class="wbody pcard">
       <div class="pcard-top">
-        <div class="pava"><img id="pcard-img" src="assets/big_doran.png?v=31" alt="" width="105" height="105"></div>
+        <div class="pava"><img id="pcard-img" src="assets/big_doran.png?v=32" alt="" width="105" height="105"></div>
         <div class="pcard-id">
           <p class="pcard-nick" id="pcard-nick">★ Doran ★</p>
           <p class="pcard-pos" id="pcard-pos">탑 · TOP</p>
@@ -241,6 +244,27 @@
   </div>
 </div>
 
-<script src="app.js?v=31"></script>
+<!-- ===== ★ LUCKY PHOTOCARD ★ ===== -->
+<div class="modal" id="photo-modal" hidden>
+  <div class="pmodal photo" role="dialog" aria-modal="true" aria-labelledby="photo-title">
+    <div class="tb">
+      <span class="tb-t" id="photo-title">★ LUCKY PHOTOCARD ★</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+      <button class="xbtn" id="photo-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="wbody photobody">
+      <div class="pho-frame">
+        <img id="photo-img" src="assets/big_doran.png?v=32" alt="오늘의 럭키 포토카드" width="720" height="1000">
+      </div>
+      <p class="pho-hint" id="photo-hint">카드를 길게 누르면 사진 앱에 저장할 수 있어</p>
+      <div class="pho-acts">
+        <button class="btn" id="photo-save" type="button">💾 저장하기</button>
+        <button class="btn" id="photo-share" type="button" hidden>📤 공유하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=32"></script>
 </body>
 </html>
