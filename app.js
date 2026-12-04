@@ -212,7 +212,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=37', chip: 'assets/roster_doran.png?v=37',
+    big: 'assets/big_doran.png?v=38', chip: 'assets/roster_doran.png?v=38',
     quotes: [
       '오늘도 탑처럼 든든하게 버텨줘',
       '천천히 가도 괜찮아, 네 페이스대로',
@@ -235,7 +235,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=37', chip: 'assets/roster_kanavi.png?v=37',
+    big: 'assets/big_kanavi.png?v=38', chip: 'assets/roster_kanavi.png?v=38',
     quotes: [
       '정글처럼 넓은 마음으로 힘내',
       '네가 가는 곳마다 길이 열릴 거야',
@@ -258,7 +258,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=37', chip: 'assets/roster_showmaker.png?v=37',
+    big: 'assets/big_showmaker.png?v=38', chip: 'assets/roster_showmaker.png?v=38',
     quotes: [
       '한가운데서 오늘도 빛나줘',
       '무대 위에서처럼 당당하게!',
@@ -281,7 +281,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=37', chip: 'assets/roster_smash.png?v=37',
+    big: 'assets/big_smash.png?v=38', chip: 'assets/roster_smash.png?v=38',
     quotes: [
       '너의 한 발이 오늘을 바꿀 거야',
       '젊음이 최고의 무기야, 힘내!',
@@ -304,7 +304,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=37', chip: 'assets/roster_delight.png?v=37',
+    big: 'assets/big_delight.png?v=38', chip: 'assets/roster_delight.png?v=38',
     quotes: [
       '기분 좋은 일만 가득하길!',
       '네 곁엔 언제나 응원이 있어',
@@ -1208,18 +1208,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=37';
-const PAUSE_ICON = 'assets/icon_pause.png?v=37';
+const PLAY_ICON = 'assets/icon_play.png?v=38';
+const PAUSE_ICON = 'assets/icon_pause.png?v=38';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=37',
-  2: 'assets/icon_repeat_one.png?v=37',
-  0: 'assets/icon_repeat_off.png?v=37',
+  1: 'assets/icon_repeat_all.png?v=38',
+  2: 'assets/icon_repeat_one.png?v=38',
+  0: 'assets/icon_repeat_off.png?v=38',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=37', on: 'assets/icon_shuffle_on.png?v=37' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=37',    on: 'assets/icon_prev_on.png?v=37' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=37',    on: 'assets/icon_next_on.png?v=37' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=38', on: 'assets/icon_shuffle_on.png?v=38' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=38',    on: 'assets/icon_prev_on.png?v=38' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=38',    on: 'assets/icon_next_on.png?v=38' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
@@ -1573,7 +1573,8 @@ $('#sm-reset').addEventListener('click', () => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (!gachaModal.hidden) closeGacha();
+    if (!gmModal.hidden) closeGame();
+    else if (!gachaModal.hidden) closeGacha();
     else if (!ddayModal.hidden) closeDday();
     else if (!photoModal.hidden) closePhoto();
     else if (!modal.hidden) closeCard();
@@ -1788,6 +1789,7 @@ ddayModal.addEventListener('click', (e) => {
    START keeps the menu visible by putting the modal away first */
 $('#tb-start').addEventListener('click', () => {
   if (!ddayModal.hidden) closeDday();
+  if (!gmModal.hidden) closeGame();
 });
 
 /* a new day may have begun while the app was in the background */
@@ -1799,3 +1801,670 @@ ddSetTab('bday');
 ddRender();
 
 showPlayer(0);
+
+/* =====================================================================
+   ★ GAME ★  —  ★ CATCH THE STAR ★
+   A 30-second 8-bit catch game on a 320×340 pixel canvas. The character
+   is the roster sprite of whichever player is riding the ★ Dplus Kia ★
+   window; the player drags / arrows the hero under falling pixel items.
+   ===================================================================== */
+const gmModal = $('#game-modal');
+const gmBtn = $('#btn-game');
+const gmCanvas = $('#gm-canvas');
+const gctx = gmCanvas.getContext('2d');
+const GM_W = 320, GM_H = 340, GM_GROUND = 302, GM_SECONDS = 30;
+const GM_BEST_KEY = 'khyooo-game-best-v1';
+const GM_EDGE = 36;               /* how far the hero may walk to either wall */
+const GM_SPRITE = 70;             /* roster_{id}.png at its native 70×70 */
+const GM_CATCH_W = 33;            /* half width of the catch zone */
+const GM_CATCH_TOP = 96;          /* catch zone height above the turf */
+const gmPickBox = $('#gm-pick');
+const gmScoreEl = $('#gm-score');
+const gmTimeEl = $('#gm-time');
+const gmBestEl = $('#gm-best');
+const gmSoundEl = $('#gm-sound');
+const gmStartOv = $('#gm-start-ov');
+const gmEndOv = $('#gm-end-ov');
+const gmFinalEl = $('#gm-final-num');
+const gmNewBestEl = $('#gm-newbest');
+const gmQuoteEl = $('#gm-quote');
+
+const gm = {
+  open: false, state: 'ready', muted: false,
+  score: 0, best: 0, timeLeft: GM_SECONDS,
+  player: 0, dir: 1, x: GM_W / 2, pointerX: GM_W / 2,
+  drag: false, axis: 0, keys: { l: false, r: false },
+  moveT: 0, pop: 0, dizzy: 0, flash: 0,
+  items: [], pops: [], spawn: 0, elapsed: 0, boot: 0,
+  raf: 0, last: 0, paused: false,
+};
+let gmBackFocus = null;
+
+try {
+  const saved = Number(localStorage.getItem(GM_BEST_KEY));
+  if (isFinite(saved) && saved > 0) gm.best = Math.floor(saved);
+} catch (_) { /* private mode: the best just lives for this visit */ }
+
+/* ------------------------------------------------ pixel sprite patterns */
+const GM_PAT = {
+  star: {
+    s: 2, pal: { x: '#F2CE58', o: '#FFF7D6' },
+    rows: [
+      '....xx....',
+      '....xx....',
+      '...xxxx...',
+      'xxxxxxxxxx',
+      '.oxxxxxxx.',
+      '..xxxxxx..',
+      '..xxxxxx..',
+      '.xxx..xxx.',
+      '.xx....xx.',
+      'xx......xx',
+    ],
+  },
+  heart: {
+    s: 2, pal: { x: '#F4B8CB', o: '#FFE9F0' },
+    rows: [
+      '..xx..xx..',
+      '.oxxxxxxx.',
+      'xxxxxxxxxx',
+      'xxxxxxxxxx',
+      'xxxxxxxxxx',
+      '.xxxxxxxx.',
+      '..xxxxxx..',
+      '...xxxx...',
+      '....xx....',
+    ],
+  },
+  clover: {
+    s: 2, pal: { x: '#7FC98F', o: '#E6FFEE', s: '#3E8F5C' },
+    rows: [
+      '..xx..xx..',
+      '.oxxx.xxxx',
+      'xxxxxxxxxx',
+      'xxxxxxxxxx',
+      '.xxxxxxxx.',
+      '..xxxxxx..',
+      '...xxxx...',
+      '....ss....',
+      '....ss....',
+      '....ss....',
+    ],
+  },
+  bomb: {
+    s: 2, pal: { x: '#1B2E33', o: '#5E7B80' },
+    rows: [
+      '...xxxx...',
+      '.xxxxxxxx.',
+      '.oxxxxxxx.',
+      'xxxxxxxxxx',
+      'xxxxxxxxxx',
+      'xxxxxxxxxx',
+      'xxxxxxxxxx',
+      '.xxxxxxxx.',
+      '.xxxxxxxx.',
+      '...xxxx...',
+    ],
+  },
+};
+Object.keys(GM_PAT).forEach((k) => {
+  const p = GM_PAT[k];
+  p.w = p.rows[0].length;
+  p.h = p.rows.length;
+});
+
+/* ------------------------------------------------------- player sprites
+   The roster PNGs are 70×70 — drawn at exactly 70 on the canvas, so every
+   sprite pixel lands on one canvas pixel with no resampling at all. */
+const gmPickImgs = [];
+
+/* ------------------------------------------------------- character picker */
+PLAYERS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'gm-chip';
+  b.dataset.i = String(i);
+  b.setAttribute('aria-label', p.id + ' 캐릭터로 플레이');
+  b.setAttribute('aria-pressed', 'false');
+  b.title = p.id;
+  const im = document.createElement('img');
+  im.src = p.chip;
+  im.alt = '';
+  im.width = 36;
+  im.height = 36;
+  im.loading = 'lazy';
+  im.decoding = 'async';
+  b.appendChild(im);
+  b.addEventListener('click', () => {
+    if (gm.player === i) return;
+    gmSetPlayer(i, true);
+  });
+  gmPickBox.appendChild(b);
+  gmPickImgs.push(im);
+});
+
+function gmSetPlayer(i, audible) {
+  gm.player = i;
+  $$('.gm-chip', gmPickBox).forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  if (gm.state === 'ready') gmDraw();
+  if (audible) gmTone(784, 0.05, 'square', 0.06);
+}
+
+/* ------------------------------------------------------------------ HUD */
+function gmHud() {
+  gmScoreEl.textContent = String(gm.score);
+  gmTimeEl.textContent = String(Math.max(0, Math.ceil(gm.timeLeft)));
+  gmBestEl.textContent = String(gm.best);
+  $('#gm-tstat').classList.toggle('low', gm.state === 'play' && gm.timeLeft <= 5.01);
+}
+
+/* ------------------------------------------------------------------ sfx */
+function gmTone(freq, dur, type, vol, delay) {
+  if (gm.muted) return;
+  const run = () => { if (!gm.muted) blip(freq, dur, type || 'square', vol || 0.07); };
+  if (delay) setTimeout(run, delay); else run();
+}
+const GM_CATCH_NOTES = {
+  star: [[988, 0.05], [1319, 0.06]],
+  heart: [[1175, 0.05], [1568, 0.07]],
+  clover: [[1319, 0.05], [1568, 0.05], [2093, 0.08]],
+};
+function gmCatchSfx(kind) {
+  (GM_CATCH_NOTES[kind] || GM_CATCH_NOTES.star).forEach((n, i) => gmTone(n[0], n[1], 'square', 0.07, i * 45));
+}
+function gmBombSfx() {
+  gmTone(124, 0.16, 'sawtooth', 0.10);
+  gmTone(88, 0.22, 'sawtooth', 0.09, 70);
+}
+function gmStartSfx() {
+  gmTone(659, 0.06, 'square', 0.08);
+  gmTone(988, 0.08, 'square', 0.08, 80);
+}
+function gmEndSfx() {
+  [523, 659, 784, 1046].forEach((f, i) => gmTone(f, 0.12, 'square', 0.08, i * 115));
+  gmTone(1319, 0.24, 'square', 0.07, 500);
+}
+
+/* ---------------------------------------------------------------- scene */
+const GM_SKY_STARS = [
+  { x: 24, y: 26, s: 2 }, { x: 66, y: 44, s: 2 }, { x: 118, y: 20, s: 3 },
+  { x: 162, y: 58, s: 2 }, { x: 214, y: 34, s: 2 }, { x: 268, y: 62, s: 3 },
+  { x: 292, y: 22, s: 2 }, { x: 44, y: 96, s: 2 }, { x: 186, y: 104, s: 2 },
+  { x: 246, y: 118, s: 2 }, { x: 96, y: 128, s: 2 }, { x: 300, y: 104, s: 2 },
+];
+const GM_CLOUDS = [
+  { x: 18, y: 62, v: 5, s: 3 }, { x: 150, y: 128, v: 3.4, s: 2 }, { x: 246, y: 86, v: 4.2, s: 2 },
+];
+const GM_TUFTS = [8, 42, 78, 116, 154, 192, 228, 262, 296];
+
+function gmCloud(c, x, y, s) {
+  c.fillStyle = 'rgba(237,255,255,.92)';
+  c.fillRect(x, y + s * 2, s * 8, s * 2);
+  c.fillRect(x + s * 2, y + s, s * 4, s * 2);
+  c.fillRect(x + s * 4, y, s * 2, s * 2);
+  c.fillStyle = 'rgba(179,231,229,.5)';
+  c.fillRect(x, y + s * 4, s * 8, s);
+}
+
+function gmDrawSky(c) {
+  c.fillStyle = '#E2FFFD';
+  c.fillRect(0, 0, GM_W, GM_GROUND);
+  c.fillStyle = '#D9F7F5';
+  c.fillRect(0, 150, GM_W, 56);
+  c.fillStyle = '#B3E7E5';
+  c.fillRect(0, 206, GM_W, GM_GROUND - 206);
+
+  const t = gm.elapsed + gm.boot;
+  GM_SKY_STARS.forEach((st, i) => {
+    const a = 0.28 + 0.5 * Math.abs(Math.sin(t * 1.5 + i * 0.9));
+    c.fillStyle = 'rgba(113,181,180,' + a.toFixed(2) + ')';
+    c.fillRect(st.x, st.y, st.s, st.s);
+  });
+  GM_CLOUDS.forEach((cl) => {
+    let x = (cl.x + t * cl.v) % (GM_W + 80);
+    if (x < -80) x += GM_W + 80;
+    gmCloud(c, Math.round(x - 40), cl.y, cl.s);
+  });
+
+  /* mint turf */
+  c.fillStyle = '#71B5B4';
+  c.fillRect(0, GM_GROUND, GM_W, GM_H - GM_GROUND);
+  c.fillStyle = '#1B2E33';
+  c.fillRect(0, GM_GROUND, GM_W, 2);
+  c.fillStyle = '#4E8C8B';
+  c.fillRect(0, GM_H - 9, GM_W, 9);
+  c.fillStyle = '#3F7C7B';
+  GM_TUFTS.forEach((x, i) => c.fillRect(x, GM_GROUND + 5 + (i % 2) * 4, 6, 2));
+  c.fillRect(0, GM_GROUND + 14, GM_W, 1);
+}
+
+function gmSprite() {
+  const chip = gmPickImgs[gm.player];
+  if (chip && chip.complete && chip.naturalWidth) return chip;
+  return null;
+}
+
+function gmDrawPlayer(c) {
+  const wave = gm.pop > 0 ? Math.sin((1 - gm.pop) * Math.PI) : 0;
+  const bounce = gm.moveT > 0 ? Math.abs(Math.sin(gm.moveT * 14)) * 2.6 : 0;
+  const lift = Math.round(bounce + wave * 7);
+  const tilt = gm.moveT > 0 ? Math.sin(gm.moveT * 12) * 6 * Math.PI / 180 : 0;
+  const px = Math.round(gm.x);
+
+  /* pixel shadow, tightening as the hero lifts off */
+  const sw = Math.max(10, 22 - Math.round(lift * 0.9));
+  c.fillStyle = 'rgba(27,46,51,.17)';
+  c.fillRect(px - sw, GM_GROUND - 1, sw * 2, 3);
+  c.fillRect(px - sw + 6, GM_GROUND - 3, (sw - 6) * 2, 2);
+
+  const size = GM_SPRITE + Math.round(wave * 3) * 4;
+  const im = gmSprite();
+  c.save();
+  c.translate(px, GM_GROUND - lift);
+  c.rotate(tilt * gm.dir);
+  c.scale(gm.dir, 1);
+  if (im) {
+    c.drawImage(im, -size / 2, -size, size, size);
+  } else {
+    c.fillStyle = '#71B5B4';
+    c.fillRect(-size / 2, -size, size, size);
+    c.fillStyle = '#1B2E33';
+    c.fillRect(-7, -size + 14, 3, 3);
+    c.fillRect(4, -size + 14, 3, 3);
+  }
+  c.restore();
+
+  /* dizzy stars after a bomb */
+  if (gm.dizzy > 0) {
+    const a = Math.min(1, gm.dizzy * 2.2);
+    for (let i = 0; i < 3; i++) {
+      const ang = gm.elapsed * 6 + i * 2.1;
+      const sx = Math.round(px + Math.cos(ang) * 17);
+      const sy = Math.round(GM_GROUND - GM_SPRITE - 12 + Math.sin(ang) * 6);
+      c.fillStyle = 'rgba(242,206,88,' + a.toFixed(2) + ')';
+      c.fillRect(sx - 2, sy, 5, 2);
+      c.fillRect(sx, sy - 2, 2, 5);
+    }
+  }
+}
+
+function gmDrawItem(c, it) {
+  const pat = GM_PAT[it.kind];
+  const w = pat.w * pat.s, h = pat.h * pat.s;
+  const x = Math.round(it.x - w / 2 + Math.sin(it.ph) * 2);
+  const y = Math.round(it.y - h / 2);
+  for (let r = 0; r < pat.rows.length; r++) {
+    const row = pat.rows[r];
+    for (let q = 0; q < row.length; q++) {
+      const ch = row.charAt(q);
+      if (ch === '.') continue;
+      const col = pat.pal[ch];
+      if (!col) continue;
+      c.fillStyle = col;
+      c.fillRect(x + q * pat.s, y + r * pat.s, pat.s, pat.s);
+    }
+  }
+  if (it.kind === 'bomb') {
+    c.fillStyle = '#8A6B4B';
+    c.fillRect(x + w - 7, y - 6, 2, 5);
+    c.fillRect(x + w - 5, y - 8, 2, 3);
+    c.fillStyle = '#F2CE58';
+    c.fillRect(x + w - 4, y - 11, 3, 3);
+    c.fillStyle = '#FFF7D6';
+    c.fillRect(x + w - 4, y - 10, 1, 1);
+  }
+}
+
+function gmDrawTexts(c) {
+  if (!gm.pops.length) return;
+  c.save();
+  c.textAlign = 'center';
+  c.textBaseline = 'alphabetic';
+  c.font = '8px "Press Start 2P", monospace';
+  gm.pops.forEach((p) => {
+    const k = Math.min(1, p.t / p.life);
+    const y = Math.round(p.y - k * 28);
+    const a = k > 0.68 ? (1 - k) / 0.32 : 1;
+    c.globalAlpha = Math.max(0, Math.min(1, a));
+    c.fillStyle = '#1B2E33';
+    c.fillText(p.text, Math.round(p.x) + 1, y + 2);
+    c.fillStyle = p.color;
+    c.fillText(p.text, Math.round(p.x), y);
+  });
+  c.restore();
+  c.globalAlpha = 1;
+}
+
+function gmDraw() {
+  const c = gctx;
+  c.imageSmoothingEnabled = false;
+  c.clearRect(0, 0, GM_W, GM_H);
+  gmDrawSky(c);
+  gm.items.forEach((it) => gmDrawItem(c, it));
+  gmDrawPlayer(c);
+  gmDrawTexts(c);
+  if (gm.flash > 0) {
+    c.fillStyle = 'rgba(194,85,122,' + (0.34 * Math.min(1, gm.flash * 2)).toFixed(3) + ')';
+    c.fillRect(0, 0, GM_W, GM_H);
+  }
+}
+
+/* ------------------------------------------------------------- the items */
+const GM_SCORE = { star: 10, heart: 30, clover: 50, bomb: -20 };
+const GM_LABEL = {
+  star: { text: '+10 ★', color: '#C79B12' },
+  heart: { text: '+30 ♥', color: '#D2768F' },
+  clover: { text: '+50 🍀', color: '#2F8F55' },
+  bomb: { text: '-20 💣', color: '#1B2E33' },
+};
+
+function gmNewItem() {
+  const r = Math.random();
+  let kind = 'star';
+  if (r > 0.52) kind = r > 0.74 ? (r > 0.90 ? 'clover' : 'bomb') : 'heart';
+  const pat = GM_PAT[kind];
+  const span = GM_W - 36 - pat.w * pat.s;
+  const prog = 1 - gm.timeLeft / GM_SECONDS;
+  return {
+    kind: kind,
+    x: 18 + pat.w * pat.s / 2 + Math.random() * span,
+    y: -18,
+    vy: 56 + Math.random() * 34 + prog * 46,
+    ph: Math.random() * Math.PI * 2,
+  };
+}
+
+function gmCatch(it) {
+  const pts = GM_SCORE[it.kind];
+  gm.score = Math.max(0, gm.score + pts);
+  const lab = GM_LABEL[it.kind];
+  gm.pops.push({ text: lab.text, color: lab.color, x: it.x, y: GM_GROUND - 62, t: 0, life: 0.85 });
+  if (it.kind === 'bomb') {
+    gm.dizzy = 0.7;
+    gm.flash = 0.5;
+    gmBombSfx();
+  } else {
+    gm.pop = 1;
+    gmCatchSfx(it.kind);
+  }
+  gmHud();
+}
+
+/* ---------------------------------------------------------------- update */
+function gmUpdate(dt) {
+  gm.elapsed += dt;
+  gm.timeLeft -= dt;
+  gm.pop = Math.max(0, gm.pop - dt * 3.4);
+  gm.dizzy = Math.max(0, gm.dizzy - dt);
+  gm.flash = Math.max(0, gm.flash - dt * 2.2);
+  gm.pops = gm.pops.filter((p) => { p.t += dt; return p.t < p.life; });
+
+  if (gm.timeLeft <= 0) {
+    gm.timeLeft = 0;
+    gmHud();
+    gmEnd();
+    return;
+  }
+
+  /* movement: pointer drag wins, then the hold buttons, then the keyboard */
+  const speed = 215;
+  let target = gm.x;
+  if (gm.drag) target = gm.pointerX;
+  else if (gm.axis) target = gm.x + gm.axis * speed * dt;
+  else if (gm.keys.l !== gm.keys.r) target = gm.x + (gm.keys.l ? -speed : speed) * dt;
+
+  let step = gm.drag ? (target - gm.x) * Math.min(1, dt * 26) : target - gm.x;
+  if (Math.abs(step) > 0.25) {
+    gm.x += step;
+    gm.moveT += dt;
+    gm.dir = step < 0 ? -1 : 1;
+  } else {
+    gm.moveT = Math.max(0, gm.moveT - dt * 3);
+  }
+  gm.x = Math.max(GM_EDGE, Math.min(GM_W - GM_EDGE, gm.x));
+
+  /* spawn & fall */
+  gm.spawn -= dt;
+  if (gm.spawn <= 0) {
+    gm.items.push(gmNewItem());
+    const prog = 1 - gm.timeLeft / GM_SECONDS;
+    gm.spawn = 0.92 - prog * 0.44 + Math.random() * 0.22;
+  }
+  const keep = [];
+  gm.items.forEach((it) => {
+    it.y += it.vy * dt;
+    it.ph += dt * 2.2;
+    const inX = Math.abs(it.x - gm.x) < GM_CATCH_W;
+    const inY = it.y > GM_GROUND - GM_CATCH_TOP && it.y < GM_GROUND - 2;
+    if (inX && inY) { gmCatch(it); return; }
+    if (it.y <= GM_GROUND + 16) keep.push(it);
+  });
+  gm.items = keep;
+
+  /* HUD — cheap string writes only when the second actually turns */
+  const sec = Math.max(0, Math.ceil(gm.timeLeft));
+  if (String(sec) !== gmTimeEl.textContent) {
+    gmTimeEl.textContent = String(sec);
+    $('#gm-tstat').classList.toggle('low', gm.timeLeft <= 5.01);
+  }
+  if (String(gm.score) !== gmScoreEl.textContent) gmScoreEl.textContent = String(gm.score);
+}
+
+/* ----------------------------------------------------------------- loop */
+function gmLoop(ts) {
+  gm.raf = 0;
+  if (gm.state !== 'play' || gmModal.hidden) return;
+  const dt = Math.min(0.05, Math.max(0, (ts - gm.last) / 1000));
+  gm.last = ts;
+  gmUpdate(dt);
+  gmDraw();
+  if (gm.state === 'play' && !gmModal.hidden) gm.raf = requestAnimationFrame(gmLoop);
+}
+
+/* ------------------------------------------------------------ start/end */
+function gmStart() {
+  gm.state = 'play';
+  gm.score = 0;
+  gm.timeLeft = GM_SECONDS;
+  gm.items = [];
+  gm.pops = [];
+  gm.spawn = 0.55;
+  gm.elapsed = 0;
+  gm.pop = 0;
+  gm.dizzy = 0;
+  gm.flash = 0;
+  gm.moveT = 0;
+  gm.drag = false;
+  gm.axis = 0;
+  gm.keys.l = false;
+  gm.keys.r = false;
+  gm.x = GM_W / 2;
+  gm.dir = 1;
+  gm.paused = false;
+  gmStartOv.hidden = true;
+  gmEndOv.hidden = true;
+  gmHud();
+  gmStartSfx();
+  if (gm.raf) cancelAnimationFrame(gm.raf);
+  gm.last = performance.now();
+  gm.raf = requestAnimationFrame(gmLoop);
+}
+
+function gmEnd() {
+  gm.state = 'over';
+  if (gm.raf) cancelAnimationFrame(gm.raf);
+  gm.raf = 0;
+  gm.drag = false;
+  gm.axis = 0;
+  const isBest = gm.score > gm.best;
+  if (isBest) {
+    gm.best = gm.score;
+    try { localStorage.setItem(GM_BEST_KEY, String(gm.best)); } catch (_) { /* ignore */ }
+  }
+  gmFinalEl.textContent = String(gm.score);
+  gmNewBestEl.hidden = !isBest;
+  const quotes = PLAYERS[gm.player].quotes;
+  gmQuoteEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+  gmEndOv.hidden = false;
+  gmHud();
+  gmDraw();
+  gmEndSfx();
+}
+
+/* ---------------------------------------------------------- open / close */
+function openGame() {
+  gmBackFocus = document.activeElement;
+  gm.state = 'ready';
+  gm.score = 0;
+  gm.timeLeft = GM_SECONDS;
+  gm.items = [];
+  gm.pops = [];
+  gm.spawn = 0;
+  gm.elapsed = 0;
+  gm.boot = 0;
+  gm.pop = 0;
+  gm.dizzy = 0;
+  gm.flash = 0;
+  gm.moveT = 0;
+  gm.drag = false;
+  gm.axis = 0;
+  gm.x = GM_W / 2;
+  gm.dir = 1;
+  gmStartOv.hidden = false;
+  gmEndOv.hidden = true;
+  gmSetPlayer(active, false);
+  gmHud();
+  gmModal.hidden = false;
+  gm.open = true;
+  requestAnimationFrame(() => gmModal.classList.add('on'));
+  gmBtn.setAttribute('aria-pressed', 'true');
+  gmDraw();
+  try { $('#gm-start').focus({ preventScroll: true }); } catch (_) {}
+  gmTone(740, 0.05, 'square', 0.07);
+}
+
+function closeGame() {
+  if (gmModal.hidden) return;
+  gm.state = 'ready';
+  if (gm.raf) cancelAnimationFrame(gm.raf);
+  gm.raf = 0;
+  gm.paused = false;
+  gm.drag = false;
+  gm.axis = 0;
+  gm.items = [];
+  gm.pops = [];
+  gmModal.classList.remove('on');
+  gmModal.hidden = true;
+  gm.open = false;
+  gmBtn.setAttribute('aria-pressed', 'false');
+  if (!gmEndOv.hidden) gmEndOv.hidden = true;
+  if (gmStartOv.hidden) gmStartOv.hidden = false;
+  const back = gmBackFocus;
+  gmBackFocus = null;
+  if (back && back.focus && back !== document.body) {
+    try { back.focus({ preventScroll: true }); } catch (_) {}
+  }
+}
+
+/* ------------------------------------------------------------- controls */
+function gmPointX(e) {
+  const r = gmCanvas.getBoundingClientRect();
+  const x = ((e.clientX - r.left) / (r.width || 1)) * GM_W;
+  return Math.max(GM_EDGE, Math.min(GM_W - GM_EDGE, x));
+}
+
+gmCanvas.addEventListener('pointerdown', (e) => {
+  if (gm.state !== 'play') return;
+  gm.drag = true;
+  gm.pointerX = gmPointX(e);
+  try { gmCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+  e.preventDefault();
+});
+gmCanvas.addEventListener('pointermove', (e) => {
+  if (!gm.drag || gm.state !== 'play') return;
+  gm.pointerX = gmPointX(e);
+  e.preventDefault();
+});
+['pointerup', 'pointercancel'].forEach((t) => {
+  gmCanvas.addEventListener(t, () => { gm.drag = false; });
+});
+
+function gmHold(el, axis) {
+  const on = (e) => {
+    if (gm.state !== 'play') return;
+    gm.axis = axis;
+    el.classList.add('on');
+    if (e.cancelable) e.preventDefault();
+  };
+  const off = () => {
+    el.classList.remove('on');
+    if (gm.axis === axis) gm.axis = 0;
+  };
+  el.addEventListener('pointerdown', on);
+  el.addEventListener('pointerup', off);
+  el.addEventListener('pointercancel', off);
+  el.addEventListener('pointerleave', off);
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+gmHold($('#gm-left'), -1);
+gmHold($('#gm-right'), 1);
+
+document.addEventListener('keydown', (e) => {
+  if (gmModal.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+    gm.keys.l = true;
+    e.preventDefault();
+  } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+    gm.keys.r = true;
+    e.preventDefault();
+  }
+});
+document.addEventListener('keyup', (e) => {
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') gm.keys.l = false;
+  if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') gm.keys.r = false;
+});
+window.addEventListener('blur', () => { gm.keys.l = false; gm.keys.r = false; gm.axis = 0; });
+
+/* a phone call or another app must not eat the 30 seconds */
+document.addEventListener('visibilitychange', () => {
+  if (gmModal.hidden || gm.state !== 'play') return;
+  if (document.hidden) {
+    gm.paused = true;
+    gm.drag = false;
+    gm.axis = 0;
+    if (gm.raf) cancelAnimationFrame(gm.raf);
+    gm.raf = 0;
+  } else if (gm.paused) {
+    gm.paused = false;
+    gm.last = performance.now();
+    gm.raf = requestAnimationFrame(gmLoop);
+  }
+});
+
+gmSoundEl.addEventListener('click', () => {
+  gm.muted = !gm.muted;
+  gmSoundEl.setAttribute('aria-pressed', String(!gm.muted));
+  gmSoundEl.textContent = gm.muted ? '🔇' : '🔊';
+  gmSoundEl.title = gm.muted ? '소리 꺼짐' : '소리 켜짐';
+  gmSoundEl.setAttribute('aria-label', gm.muted ? '소리 켜기' : '소리 끄기');
+  if (!gm.muted) gmTone(1046, 0.05, 'square', 0.07);
+});
+
+$('#gm-start').addEventListener('click', gmStart);
+$('#gm-again').addEventListener('click', gmStart);
+$('#sm-game').addEventListener('click', () => {
+  closeSM();
+  openGame();
+});
+gmBtn.addEventListener('click', () => {
+  if (gmModal.hidden) openGame(); else closeGame();
+});
+$('#game-close').addEventListener('click', closeGame);
+gmModal.addEventListener('click', (e) => {
+  if (e.target === gmModal) closeGame();
+});
+
+/* idle frame behind the ready overlay */
+gmHud();
+gmSetPlayer(active, false);
+gmDraw();

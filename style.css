@@ -429,7 +429,7 @@ button{font:inherit;color:inherit}
   box-shadow:0 -3px 0 rgba(27,46,51,.07);
   font-family:var(--px);font-size:8px;letter-spacing:.4px;
 }
-.tb-start,.tb-now,.tb-dday{
+.tb-start,.tb-now,.tb-dday,.tb-game{
   display:flex;align-items:center;gap:6px;
   background:var(--body);border:2px solid var(--ink);
   box-shadow:inset 0 0 0 1px var(--white);
@@ -437,23 +437,33 @@ button{font:inherit;color:inherit}
   font-family:var(--px);font-size:8px;letter-spacing:.4px;color:var(--ink);
   min-width:0;
 }
-.tb-start:active,.tb-now:active,.tb-dday:active{transform:translate(1px,1px)}
-.tb-start .star,.tb-dday .star{color:var(--deep)}
-.tb-dday{
+.tb-start{flex:none;white-space:nowrap}
+.tb-start:active,.tb-now:active,.tb-dday:active,.tb-game:active{transform:translate(1px,1px)}
+.tb-start .star,.tb-dday .star,.tb-game .star{color:var(--deep)}
+.tb-dday,.tb-game{
   flex:none;white-space:nowrap;
   background:var(--soft);
   box-shadow:inset 0 0 0 1px var(--white),2px 2px 0 rgba(27,46,51,.16);
 }
-.tb-dday:hover{background:var(--white)}
-.tb-dday[aria-pressed="true"]{
+.tb-dday:hover,.tb-game:hover{background:var(--white)}
+.tb-dday[aria-pressed="true"],.tb-game[aria-pressed="true"]{
   background:var(--title);color:var(--ink);
   box-shadow:inset 0 0 0 1px var(--white),inset 2px 2px 0 rgba(27,46,51,.22);
   transform:translate(1px,1px);
 }
-.tb-dday[aria-pressed="true"] .star{color:var(--white)}
-@media (max-width:420px){
-  .taskbar{gap:6px;padding-left:8px;padding-right:8px}
-  .tb-dday{padding:7px 7px;letter-spacing:.2px}
+.tb-dday[aria-pressed="true"] .star,.tb-game[aria-pressed="true"] .star{color:var(--white)}
+/* four buttons + music pill + clock must share ONE row on a 390px phone:
+   every box tightens a step, the music pill keeps its equaliser and gives up
+   name width only (ellipsis), never the row */
+@media (max-width:430px){
+  .taskbar{gap:5px;padding-left:6px;padding-right:6px;font-size:7px;letter-spacing:.1px}
+  .tb-start,.tb-dday,.tb-game{font-size:7px;letter-spacing:.1px;padding:7px 6px;gap:5px}
+  .tb-now{padding:7px 7px;gap:5px}
+  .tb-clock{font-size:7px;letter-spacing:0}
+  .tb-start .star,.tb-dday .star,.tb-game .star{font-size:7px}
+}
+@media (max-width:350px){
+  #tb-name{display:none}
 }
 .tb-now{flex:1;justify-content:flex-start;overflow:hidden}
 #tb-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -585,6 +595,117 @@ button{font:inherit;color:inherit}
 @media (max-height:700px){
   #photo-img,#gacha-img{max-height:min(52vh,460px)}
   .pho-hint{margin-top:7px}
+}
+
+/* ---------- ★ GAME ★ — ★ CATCH THE STAR ★ ---------- */
+#game-modal{padding:10px}
+.pmodal.game{
+  width:min(376px,100%);padding:7px;
+  max-height:calc(100vh - 16px);display:flex;flex-direction:column;
+}
+.pmodal.game .wbody{
+  padding:7px 6px 8px;margin-top:7px;flex:1 1 auto;min-height:0;
+  display:flex;flex-direction:column;gap:7px;overflow-y:auto;overscroll-behavior:contain;
+}
+.gamebody::-webkit-scrollbar{width:6px}
+.gamebody::-webkit-scrollbar-track{background:var(--mid)}
+.gamebody::-webkit-scrollbar-thumb{background:var(--deep);border:1px solid var(--ink)}
+
+/* character picker — 5 compact roster chips */
+.gm-pick{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none}
+.gm-chip{
+  flex:0 0 auto;width:44px;height:44px;padding:0;display:grid;place-items:center;
+  background:var(--soft);border:2px solid var(--ink);
+  box-shadow:inset 0 0 0 2px var(--white);cursor:pointer;touch-action:manipulation;
+}
+.gm-chip img{display:block;width:36px;height:36px;image-rendering:pixelated;image-rendering:crisp-edges}
+.gm-chip:hover{background:var(--white)}
+.gm-chip:active{transform:translate(1px,1px)}
+.gm-chip[aria-pressed="true"]{
+  background:var(--pink);
+  box-shadow:inset 0 0 0 2px var(--white),2px 2px 0 var(--ink);
+}
+.gm-chip[aria-pressed="true"] img{transform:translateY(-1px)}
+.gm-chip:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
+
+/* HUD — SCORE · TIME · BEST · sound */
+.gm-hud{
+  flex:none;display:flex;align-items:center;gap:8px;
+  background:var(--white);border:2px solid var(--ink);
+  box-shadow:inset 0 0 0 2px var(--mid);
+  padding:6px 7px;line-height:1;
+  font-family:var(--px);font-size:8px;letter-spacing:.2px;color:#3F7C7B;
+}
+.gm-stat{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.gm-stat b{font-weight:400;color:var(--ink);font-size:10px;font-variant-numeric:tabular-nums}
+#gm-tstat.low b{color:#C2557A}
+#gm-tstat.low{color:#C2557A}
+.gm-sound{
+  flex:none;margin-left:auto;width:26px;height:24px;padding:0;
+  display:grid;place-items:center;font-size:12px;line-height:1;
+  background:var(--soft);border:2px solid var(--ink);color:var(--ink);
+  box-shadow:inset 0 0 0 1px var(--white);cursor:pointer;touch-action:manipulation;
+}
+.gm-sound:active{transform:translate(1px,1px)}
+.gm-sound[aria-pressed="false"]{background:var(--mid);color:#3F7C7B}
+.gm-sound:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
+
+/* the retro canvas keeps its 320×340 pixels */
+.gm-stage{
+  position:relative;flex:none;width:100%;max-width:324px;margin:0 auto;
+  border:2px solid var(--ink);box-shadow:0 0 0 2px var(--mid);
+  background:var(--page);
+}
+#gm-canvas{
+  display:block;width:100%;height:auto;aspect-ratio:320/340;
+  image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-rendering:crisp-edges;
+  touch-action:none;cursor:crosshair;
+}
+
+/* start & game-over overlays sit right on the canvas */
+.gm-ov{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:9px;
+  padding:16px 12px;text-align:center;
+  background:rgba(226,255,253,.94);
+}
+.gm-ov[hidden]{display:none}
+.gm-ov-t{font-family:var(--px);font-size:12px;line-height:1.6;letter-spacing:.5px;margin:0;color:var(--ink)}
+.gm-ov-s{margin:0;max-width:252px;font-size:11.5px;line-height:1.55;color:#3F7C7B;word-break:keep-all}
+.gm-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0;font-size:11.5px;line-height:1.3;color:var(--ink)}
+.gm-legend span{background:var(--white);border:2px solid var(--mid);padding:2px 5px 3px}
+.gm-start{font-size:10px;padding:9px 12px;margin-top:2px}
+.gm-ov-k{font-family:var(--px);font-size:10px;line-height:1.4;letter-spacing:1px;margin:0;color:#3F7C7B}
+.gm-final{margin:0;font-family:var(--px);font-size:26px;line-height:1.2;letter-spacing:1px;color:var(--ink)}
+.gm-best-badge{
+  margin:0;font-family:var(--px);font-size:8px;line-height:1.4;letter-spacing:.5px;color:#C2557A;
+  animation:gmbest .7s steps(2) infinite;
+}
+.gm-best-badge[hidden]{display:none}
+@keyframes gmbest{0%,100%{opacity:1}50%{opacity:.45}}
+.gm-quote{margin:0;max-width:252px;font-size:11.5px;line-height:1.55;color:#3F7C7B;word-break:keep-all}
+
+/* ◀ ▶ backup buttons */
+.gm-ctrl{flex:none;display:flex;align-items:center;gap:8px}
+.gm-arrow{
+  flex:1 1 0;height:38px;display:grid;place-items:center;padding:0;
+  background:var(--body);border:2px solid var(--ink);
+  box-shadow:inset 0 0 0 2px var(--white),3px 3px 0 var(--ink);
+  font-family:var(--px);font-size:12px;line-height:1;cursor:pointer;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.gm-arrow:active,.gm-arrow.on{
+  background:var(--title);transform:translate(2px,2px);
+  box-shadow:inset 0 0 0 2px var(--white),1px 1px 0 var(--ink);
+}
+.gm-hint{
+  flex:0 0 66px;margin:0;text-align:center;
+  font-family:var(--px);font-size:6px;line-height:1.7;letter-spacing:.2px;color:#6EA5A4;
+}
+@media (max-height:720px){
+  .pmodal.game .wbody{gap:6px;padding:6px 6px 7px}
+  .gm-chip{width:38px;height:38px}
+  .gm-chip img{width:31px;height:31px}
 }
 
 /* ---------- desktop decoration ---------- */

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>v38 harness · 1440×900</title>
+<style>
+  html,body{margin:0;background:#20262a}
+  iframe{display:block;border:0;width:1440px;height:900px;background:#fff}
+  #panel{position:fixed;left:1452px;top:0;width:460px;height:100vh;overflow:auto;box-sizing:border-box;
+    background:#0d1215;color:#a8f0c8;font:12px/1.55 ui-monospace,monospace;padding:10px;white-space:pre-wrap}
+  #panel b{color:#ffd479}
+</style>
+</head>
+<body>
+<iframe id="f" src="./index.html"></iframe>
+<div id="panel">booting…</div>
+<script>
+const lines = [];
+const panel = document.getElementById('panel');
+const f = document.getElementById('f');
+function paint() { panel.textContent = lines.join('\n'); }
+function say(s) { lines.push(s); paint(); }
+
+f.addEventListener('load', () => {
+  const w = f.contentWindow;
+  const d = w.document;
+  w.addEventListener('error', (e) => say('JS ERROR: ' + (e.message || '') + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno));
+  w.addEventListener('unhandledrejection', (e) => say('REJECT: ' + ((e.reason && e.reason.message) || e.reason)));
+  const oldErr = w.console.error.bind(w.console);
+  w.console.error = (...a) => { say('CONSOLE.ERROR: ' + a.join(' ')); oldErr(...a); };
+  setTimeout(() => check(w, d), 600);
+});
+
+function check(w, d) {
+  const box = (el) => { const r = el.getBoundingClientRect(); return { l: +r.left.toFixed(1), t: +r.top.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1) }; };
+  const tb = d.querySelector('.taskbar');
+  const kids = [...tb.children].map((el) => ({
+    id: el.id || el.className,
+    text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 14),
+    ...box(el),
+  }));
+  const tops = new Set(kids.map((k) => Math.round(k.t)));
+  const right = Math.max(...kids.map((k) => k.l + k.w));
+  say('VIEWPORT ' + w.innerWidth + '×' + w.innerHeight + '  dpr=' + w.devicePixelRatio);
+  say('doc.scrollWidth=' + d.documentElement.scrollWidth + '  body.scrollWidth=' + d.body.scrollWidth + '  clientWidth=' + d.documentElement.clientWidth);
+  say('taskbar rows (distinct tops) = ' + tops.size + '  last right edge = ' + right.toFixed(1) + ' / ' + w.innerWidth);
+  kids.forEach((k) => say('  [' + k.id + '] "' + k.text + '" x=' + k.l + ' w=' + k.w + ' t=' + k.t + ' h=' + k.h));
+  say('game chips = ' + d.querySelectorAll('.gm-chip').length + '  canvas = ' + !!d.querySelector('#gm-canvas') + '  best="' + d.querySelector('#gm-best').textContent + '"');
+  say('gm modal hidden = ' + d.querySelector('#game-modal').hidden);
+  say('btn-game pressed = ' + d.querySelector('#btn-game').getAttribute('aria-pressed'));
+  say('responsive width of canvas css = ' + d.querySelector('#gm-canvas').getBoundingClientRect().width);
+  const bad = [...d.querySelectorAll('img')].filter((im) => im.complete && im.naturalWidth === 0).map((im) => im.src);
+  say('broken images = ' + (bad.length ? bad.join(', ') : 'none'));
+  say('— ready —');
+}
+</script>
+</body>
+</html>
