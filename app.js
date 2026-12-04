@@ -212,7 +212,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=32', chip: 'assets/roster_doran.png?v=32',
+    big: 'assets/big_doran.png?v=33', chip: 'assets/roster_doran.png?v=33',
     quotes: [
       '오늘 하루도 행운이 가득하길! 🍀',
       '탑처럼 든든한 하루 보내!',
@@ -227,7 +227,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=32', chip: 'assets/roster_kanavi.png?v=32',
+    big: 'assets/big_kanavi.png?v=33', chip: 'assets/roster_kanavi.png?v=33',
     quotes: [
       '정글처럼 넓은 마음으로 힘내!',
       '오늘 하루도 행운이 가득하길! 🍀',
@@ -242,7 +242,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=32', chip: 'assets/roster_showmaker.png?v=32',
+    big: 'assets/big_showmaker.png?v=33', chip: 'assets/roster_showmaker.png?v=33',
     quotes: [
       '한가운데서 오늘도 빛나줘!',
       '오늘 하루도 행운이 가득하길! 🍀',
@@ -257,7 +257,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=32', chip: 'assets/roster_smash.png?v=32',
+    big: 'assets/big_smash.png?v=33', chip: 'assets/roster_smash.png?v=33',
     quotes: [
       '오늘 하루도 행운이 가득하길! 🍀',
       '너의 한 발이 오늘을 바꿀 거야',
@@ -272,7 +272,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=32', chip: 'assets/roster_delight.png?v=32',
+    big: 'assets/big_delight.png?v=33', chip: 'assets/roster_delight.png?v=33',
     quotes: [
       '오늘 하루도 행운이 가득하길! 🍀',
       '기분 좋은 일만 가득하길!',
@@ -679,10 +679,6 @@ function closePhoto() {
   if (photoFocus && photoFocus.focus) { try { photoFocus.focus({ preventScroll: true }); } catch (_) {} }
 }
 
-$('#poca-btn').addEventListener('click', () => {
-  burst($('#poca-btn'));
-  openPhoto();
-});
 $('#photo-close').addEventListener('click', closePhoto);
 photoModal.addEventListener('click', (e) => {
   if (e.target === photoModal) closePhoto();
@@ -706,6 +702,253 @@ photoShare.addEventListener('click', () => {
   try {
     const file = new File([photoBlob], photoFile, { type: 'image/png' });
     navigator.share({ files: [file], title: '★ LUCKY PHOTOCARD ★', text: 'DKSSD 오늘의 럭키 포토카드' }).catch(() => {});
+  } catch (_) { /* no share sheet — the save button still works */ }
+});
+
+/* =====================================================================
+   ★ LUCKY CHARM ★  —  인형뽑기 · 행운 부적 포카 (720×1000 canvas)
+   The claw machine icon rolls one fresh card every time: a random player,
+   a luck index, a lucky item, a lucky colour and a luck line. Everything
+   is drawn on whole pixels, and the 105×105 portrait lands at 3× (315×315)
+   with imageSmoothingEnabled = false, so the saved PNG stays razor sharp.
+   ===================================================================== */
+const CHARM_ITEMS = ['민트 키링', '네잎클로버', '딸기우유', '아이스 아메리카노', '별 스티커', '민트 마카롱', '포켓 쉐이커', '이어폰'];
+const CHARM_COLORS = [
+  { name: '민트', hex: '#B3E7E5' },
+  { name: '파스텔 핑크', hex: '#F4B8CB' },
+  { name: '스카이 블루', hex: '#BFE3F5' },
+  { name: '레몬 옐로우', hex: '#F1D888' },
+  { name: '크림 화이트', hex: '#EDFFFF' },
+];
+const CHARM_LINES = [
+  '오늘은 민트색 행운이 네 곁에 머물러',
+  '작은 용기가 큰 기쁨을 데려올 거야',
+  '네가 웃는 순간 행운도 같이 웃어',
+  '오늘 하루, 좋은 일이 콕콕 박혀 있을 거야',
+  '따뜻한 마음이 오늘의 행운을 불러왔어',
+  '한 번 더 웃으면 기쁨도 두 배가 될 거야',
+  '지금 네 곁에 작은 기적이 숨어 있어',
+  '민트향처럼 산뜻한 하루가 펼쳐질 거야',
+];
+const charmLast = { p: -1, item: -1, color: -1, line: -1 };
+let charmPick = null;
+
+function rollCharm() {
+  charmLast.p = pickIdx(PLAYERS.length, charmLast.p);
+  charmLast.item = pickIdx(CHARM_ITEMS.length, charmLast.item);
+  charmLast.color = pickIdx(CHARM_COLORS.length, charmLast.color);
+  charmLast.line = pickIdx(CHARM_LINES.length, charmLast.line);
+  const col = CHARM_COLORS[charmLast.color];
+  charmPick = {
+    i: charmLast.p,
+    id: PLAYERS[charmLast.p].id,
+    pct: 85 + Math.floor(Math.random() * 16),   /* 85 ~ 100 */
+    item: CHARM_ITEMS[charmLast.item],
+    color: col.name,
+    hex: col.hex,
+    msg: CHARM_LINES[charmLast.line],
+  };
+  return charmPick;
+}
+
+function drawCharm(p, im, k) {
+  const cv = document.createElement('canvas');
+  cv.width = PC_W;
+  cv.height = PC_H;
+  const c = cv.getContext('2d');
+  c.imageSmoothingEnabled = false;
+
+  /* ---- mint paper with a fine dot grid ---- */
+  box(c, PAL.paper, 0, 0, PC_W, PC_H);
+  c.fillStyle = '#CFEFEE';
+  for (let y = 10; y < PC_H; y += 20) {
+    for (let x = 10; x < PC_W; x += 20) c.fillRect(x, y, 2, 2);
+  }
+
+  /* ---- retro OS window ---- */
+  box(c, 'rgba(27,46,51,0.10)', 36, 36, 672, 952);
+  box(c, PAL.ink, 24, 24, 672, 952);
+  box(c, PAL.white, 32, 32, 656, 936);
+  box(c, PAL.mid, 40, 40, 640, 920);
+  box(c, PAL.body, 48, 48, 624, 904);
+
+  /* ---- title bar ---- */
+  box(c, PAL.ink, 68, 72, 584, 96);
+  box(c, PAL.title, 72, 76, 576, 88);
+  box(c, '#8ACBC9', 72, 156, 576, 8);
+  txt(c, '★ LUCKY CHARM ★', '20px ' + F_X, PAL.ink, 88, 120, 'left');
+  [PAL.green, PAL.yellow, PAL.red].forEach((col, i) => {
+    const x = 554 + i * 30;
+    box(c, PAL.ink, x, 109, 22, 22);
+    box(c, PAL.body, x + 4, 113, 14, 14);
+    box(c, col, x + 8, 117, 6, 6);
+  });
+
+  /* ---- portrait frame: 358² = 21 + 315 + 22, so the face sits on 3× ---- */
+  box(c, PAL.ink, 181, 182, 358, 358);
+  box(c, PAL.white, 187, 188, 346, 346);
+  box(c, PAL.mid, 195, 196, 330, 330);
+  box(c, PAL.soft, 203, 204, 315, 315);
+  if (im && im.naturalWidth) c.drawImage(im, 203, 204, 315, 315);
+
+  /* ---- ★ ENGLISH ID ★ ---- */
+  txt(c, '★ ' + p.id + ' ★', '30px ' + F_X, PAL.ink, 360, 566);
+
+  /* ---- luck index: label, percentage, pixel stat bar ---- */
+  txt(c, '행운 지수', '23px ' + F_K, PAL.deep, 88, 604, 'left');
+  txt(c, k.pct + '%', '26px ' + F_X, PAL.ink, 632, 604, 'right');
+  box(c, PAL.ink, 88, 620, 544, 32);
+  box(c, PAL.white, 94, 626, 532, 20);
+  const fillW = Math.round(532 * k.pct / 100);
+  box(c, PAL.title, 94, 626, fillW, 20);
+  for (let x = 94 + 14; x < 624; x += 14) {
+    box(c, x < 94 + fillW ? PAL.white : PAL.mid, x, 626, 2, 20);
+  }
+
+  /* ---- lucky item ---- */
+  txt(c, 'LUCKY ITEM', '12px ' + F_X, PAL.deep, 88, 690, 'left');
+  txt(c, k.item, '24px ' + F_K, PAL.ink, 632, 690, 'right');
+
+  /* ---- lucky colour (+ a real colour chip) ---- */
+  txt(c, 'LUCKY COLOR', '12px ' + F_X, PAL.deep, 88, 728, 'left');
+  const kFont = '24px ' + F_K;
+  c.font = kFont;
+  const cw = Math.round(c.measureText(k.color).width);
+  box(c, PAL.ink, 632 - cw - 24, 720, 16, 16);
+  box(c, k.hex, 632 - cw - 21, 723, 10, 10);
+  txt(c, k.color, kFont, PAL.ink, 632, 728, 'right');
+
+  /* ---- luck line in a white pixel box ---- */
+  box(c, PAL.ink, 72, 752, 576, 100);
+  box(c, PAL.mid, 76, 756, 568, 92);
+  box(c, PAL.white, 82, 762, 556, 80);
+  let qFont = '26px ' + F_K;
+  c.font = qFont;
+  let lines = wrapText(c, k.msg, 508);
+  if (lines.length > 2) {
+    qFont = '22px ' + F_K;
+    c.font = qFont;
+    lines = wrapText(c, k.msg, 508);
+  }
+  lines = lines.slice(0, 2);
+  const lh = 34;
+  const qMid = 802 - (lines.length - 1) * (lh / 2);
+  lines.forEach((ln, i) => txt(c, ln, qFont, PAL.ink, 360, qMid + i * lh));
+
+  /* ---- perforated edge, date · DKSSD · made for ---- */
+  c.fillStyle = PAL.mid;
+  for (let x = 96; x <= 618; x += 16) c.fillRect(x, 862, 6, 4);
+  txt(c, dateStamp(), '20px ' + F_X, PAL.ink, 360, 886);
+  txt(c, 'DKSSD · LUCKY CHARM', '14px ' + F_X, PAL.deep, 360, 912);
+
+  const madeFont = '12px ' + F_X;
+  c.font = madeFont;
+  const wA = c.measureText('made with').width;
+  const wB = c.measureText('for @K.hyooo_').width;
+  const hU = 3;
+  const gap = 8;
+  const total = wA + gap + 7 * hU + gap + wB;
+  const mx = Math.round((PC_W - total) / 2);
+  txt(c, 'made with', madeFont, PAL.deep, mx, 936, 'left');
+  pixelHeart(c, mx + wA + gap, 936 - 9, hU, PAL.pinkSoft);
+  txt(c, 'for @K.hyooo_', madeFont, PAL.deep, mx + wA + gap + 7 * hU + gap, 936, 'left');
+
+  return cv;
+}
+
+/* ---------------------------------------------------- modal + save/share */
+const gachaModal = $('#gacha-modal');
+const gachaImg = $('#gacha-img');
+const gachaRoll = $('#gacha-roll');
+const gachaSave = $('#gacha-save');
+const gachaShare = $('#gacha-share');
+let charmBlob = null;
+let charmFile = 'DKSSD_LUCKY_CHARM.png';
+let charmFocus = null;
+
+function canShareCharm(b) {
+  try {
+    if (!navigator.canShare || !window.File) return false;
+    return navigator.canShare({ files: [new File([b], charmFile, { type: 'image/png' })] });
+  } catch (_) { return false; }
+}
+
+function paintCharm() {
+  const k = charmPick;
+  const p = PLAYERS[k.i];
+  return Promise.all([fontsReady(), imgReady(cardImg[k.i])]).then(() => {
+    const cv = drawCharm(p, cardImg[k.i], k);
+    charmFile = 'DKSSD_CHARM_' + p.id + '_' + dateStamp() + '.png';
+    charmBlob = null;
+    gachaShare.hidden = true;
+    cv.toBlob((b) => {
+      charmBlob = b;
+      gachaShare.hidden = !canShareCharm(b);
+    }, 'image/png');
+    gachaImg.src = cv.toDataURL('image/png');
+    gachaImg.alt = '오늘의 럭키 부적 포카 — ' + p.id + ' · 행운 지수 ' + k.pct + '%';
+  });
+}
+
+function openGacha() {
+  rollCharm();
+  charmFocus = document.activeElement;
+  paintCharm().then(() => {
+    gachaModal.hidden = false;
+    requestAnimationFrame(() => gachaModal.classList.add('on'));
+    try { $('#gacha-close').focus({ preventScroll: true }); } catch (_) {}
+    blip(988, 0.07, 'square', 0.08);
+    setTimeout(() => blip(1319, 0.09, 'square', 0.07), 80);
+  });
+}
+
+function closeGacha() {
+  if (gachaModal.hidden) return;
+  gachaModal.classList.remove('on');
+  gachaModal.hidden = true;
+  if (charmFocus && charmFocus.focus) { try { charmFocus.focus({ preventScroll: true }); } catch (_) {} }
+}
+
+$('#btn-gacha').addEventListener('click', () => {
+  burst($('#btn-gacha'));
+  openGacha();
+});
+$('#sm-gacha').addEventListener('click', () => {
+  closeSM();
+  openGacha();
+});
+$('#gacha-close').addEventListener('click', closeGacha);
+gachaModal.addEventListener('click', (e) => {
+  if (e.target === gachaModal) closeGacha();
+});
+
+/* 🎲 다시 뽑기 — a brand new card, drawn right away */
+gachaRoll.addEventListener('click', () => {
+  rollCharm();
+  paintCharm();
+  burst(gachaRoll);
+  blip(784, 0.06, 'square', 0.08);
+  setTimeout(() => blip(1175, 0.07, 'square', 0.06), 70);
+});
+
+gachaSave.addEventListener('click', () => {
+  if (!charmBlob) return;
+  const url = URL.createObjectURL(charmBlob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = charmFile;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  blip(1046, 0.06, 'square', 0.09);
+});
+
+gachaShare.addEventListener('click', () => {
+  if (!charmBlob) return;
+  try {
+    const file = new File([charmBlob], charmFile, { type: 'image/png' });
+    navigator.share({ files: [file], title: '★ LUCKY CHARM ★', text: 'DKSSD 오늘의 럭키 부적 포카' }).catch(() => {});
   } catch (_) { /* no share sheet — the save button still works */ }
 });
 
@@ -877,18 +1120,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=32';
-const PAUSE_ICON = 'assets/icon_pause.png?v=32';
+const PLAY_ICON = 'assets/icon_play.png?v=33';
+const PAUSE_ICON = 'assets/icon_pause.png?v=33';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=32',
-  2: 'assets/icon_repeat_one.png?v=32',
-  0: 'assets/icon_repeat_off.png?v=32',
+  1: 'assets/icon_repeat_all.png?v=33',
+  2: 'assets/icon_repeat_one.png?v=33',
+  0: 'assets/icon_repeat_off.png?v=33',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=32', on: 'assets/icon_shuffle_on.png?v=32' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=32',    on: 'assets/icon_prev_on.png?v=32' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=32',    on: 'assets/icon_next_on.png?v=32' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=33', on: 'assets/icon_shuffle_on.png?v=33' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=33',    on: 'assets/icon_prev_on.png?v=33' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=33',    on: 'assets/icon_next_on.png?v=33' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
@@ -1242,7 +1485,8 @@ $('#sm-reset').addEventListener('click', () => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (!photoModal.hidden) closePhoto();
+    if (!gachaModal.hidden) closeGacha();
+    else if (!photoModal.hidden) closePhoto();
     else if (!modal.hidden) closeCard();
     else if (!sm.hidden) closeSM();
     else if (!gallery.hidden && mqDesktop.matches) gallery.hidden = true;

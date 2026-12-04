@@ -88,6 +88,23 @@ button{font:inherit;color:inherit}
 .dicon img{display:block;height:33px;width:auto;transition:transform .12s steps(3)}
 .dicon:hover img,.dicon:active img{transform:translateY(-3px)}
 
+/* ---------- claw machine icon (인형뽑기) ----------
+   mobile: in the header, left of DK;  desktop: right under the GALLERY
+   folder, 72×84 at exactly 1:1 */
+#btn-gacha{
+  position:absolute;top:6px;right:74px;z-index:5;
+  width:48px;height:56px;padding:0;border:0;background:none;
+  cursor:pointer;touch-action:manipulation;
+  filter:drop-shadow(0 2px 0 rgba(27,46,51,.10));
+}
+#btn-gacha img{
+  display:block;width:48px;height:56px;
+  image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-rendering:crisp-edges;
+  transition:transform .12s steps(3);
+}
+#btn-gacha:hover img,#btn-gacha:active img{transform:translateY(-3px)}
+#btn-gacha:active{transform:translate(1px,1px)}
+
 /* ---------- window chrome ---------- */
 .win{
   position:relative;
@@ -147,12 +164,9 @@ button{font:inherit;color:inherit}
   100%{transform:scale(1) translateY(0)}
 }
 .big{font-family:var(--px);font-size:14px;letter-spacing:1px;text-align:center;margin:0 0 10px}
-/* START + 🍀 포카 on one centered pixel row — same height, no wrap, no overflow */
-.start-row{display:flex;align-items:stretch;justify-content:center;gap:10px}
+/* START sits alone, centered in the window */
+.start-row{display:flex;align-items:stretch;justify-content:center}
 .start-row .btn{flex:0 0 auto;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-.btn.poca{background:var(--white);font-size:11px;letter-spacing:.5px;padding:9px 12px;gap:5px}
-.btn.poca .leaf{font-family:var(--kr);font-size:13px;line-height:1;letter-spacing:0;display:inline-block;transform:translateY(-1px)}
-.btn.poca:hover{background:var(--soft)}
 
 .btn{
   font-family:var(--px);font-size:11px;line-height:16px;letter-spacing:1px;
@@ -468,6 +482,8 @@ button{font:inherit;color:inherit}
   .dk{width:65px;height:41px}
   .deskicons{position:absolute;right:38px;top:44px;margin:0}
   .dicon img{height:66px}
+  #btn-gacha{top:132px;right:38px;width:72px;height:84px}
+  #btn-gacha img{width:72px;height:84px}
 
   .win{position:absolute;width:var(--w);left:var(--x);top:var(--y);margin:0}
   #win-doran{--x:38px;--y:96px;--w:300px}
@@ -533,7 +549,7 @@ button{font:inherit;color:inherit}
   border:2px solid var(--ink);box-shadow:0 0 0 2px var(--mid);
   display:grid;place-items:center;
 }
-#photo-img{
+#photo-img,#gacha-img{
   display:block;width:100%;height:auto;
   max-height:min(58vh,560px);
   object-fit:contain;
@@ -550,7 +566,7 @@ button{font:inherit;color:inherit}
 .pho-acts{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:10px 0 2px}
 .pho-acts .btn{font-size:10px;padding:8px 12px}
 @media (max-height:700px){
-  #photo-img{max-height:min(52vh,460px)}
+  #photo-img,#gacha-img{max-height:min(52vh,460px)}
   .pho-hint{margin-top:7px}
 }
 
