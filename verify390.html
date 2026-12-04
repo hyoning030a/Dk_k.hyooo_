@@ -2,10 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>390×844 check</title>
-<style>html,body{margin:0;padding:0;background:#888}iframe{display:block;width:390px;height:844px;border:0;background:#fff}</style>
+<title>v36 viewport check — 1440×900 / 390×844</title>
+<style>
+  html,body{margin:0;padding:0;background:#8a8a8a}
+  body{width:1900px;height:1880px;position:relative}
+  iframe{border:0;display:block;position:absolute;top:0;background:#fff}
+  #desk{left:0;width:1440px;height:900px}
+  #mob{left:1460px;width:390px;height:1880px}
+</style>
 </head>
 <body>
-<iframe src="./?mv=1" title="mobile check"></iframe>
+<iframe id="desk" src="./?mv=desk" title="1440x900"></iframe>
+<iframe id="mob" src="./?mv=mob" title="390x844"></iframe>
 </body>
 </html>
