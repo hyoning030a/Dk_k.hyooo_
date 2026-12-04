@@ -598,13 +598,13 @@ button{font:inherit;color:inherit}
 }
 
 /* ---------- ★ GAME ★ — ★ CATCH THE STAR ★ ---------- */
-#game-modal{padding:10px}
+#game-modal{padding:8px}
 .pmodal.game{
-  width:min(376px,100%);padding:7px;
+  width:min(376px,100%);padding:6px;
   max-height:calc(100vh - 16px);display:flex;flex-direction:column;
 }
 .pmodal.game .wbody{
-  padding:7px 6px 8px;margin-top:7px;flex:1 1 auto;min-height:0;
+  padding:6px 4px 7px;margin-top:6px;flex:1 1 auto;min-height:0;
   display:flex;flex-direction:column;gap:7px;overflow-y:auto;overscroll-behavior:contain;
 }
 .gamebody::-webkit-scrollbar{width:6px}

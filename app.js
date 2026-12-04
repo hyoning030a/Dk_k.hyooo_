@@ -1753,6 +1753,7 @@ $('.dd-tabs').addEventListener('keydown', (e) => {
 
 /* ---- open / close (taskbar toggle · × · Esc · backdrop) ---- */
 function openDday() {
+  if (!gmModal.hidden) closeGame();
   ddRender();
   ddayBackFocus = document.activeElement;
   ddayModal.hidden = false;
@@ -1881,12 +1882,11 @@ const GM_PAT = {
     rows: [
       '..xx..xx..',
       '.oxxx.xxxx',
+      '.xxxx.xxxx',
       'xxxxxxxxxx',
       'xxxxxxxxxx',
-      '.xxxxxxxx.',
-      '..xxxxxx..',
-      '...xxxx...',
-      '....ss....',
+      '.xxx..xxx.',
+      '..xx..xx..',
       '....ss....',
       '....ss....',
     ],
@@ -2007,12 +2007,13 @@ function gmCloud(c, x, y, s) {
 }
 
 function gmDrawSky(c) {
-  c.fillStyle = '#E2FFFD';
-  c.fillRect(0, 0, GM_W, GM_GROUND);
-  c.fillStyle = '#D9F7F5';
-  c.fillRect(0, 150, GM_W, 56);
-  c.fillStyle = '#B3E7E5';
-  c.fillRect(0, 206, GM_W, GM_GROUND - 206);
+  /* six thin bands instead of a smooth gradient — a pixel sky */
+  const bands = ['#E2FFFD', '#D9FAF8', '#D0F5F3', '#C7F0EE', '#BEECEA', '#B3E7E5'];
+  const cuts = [0, 62, 112, 162, 214, 260, GM_GROUND];
+  bands.forEach((col, i) => {
+    c.fillStyle = col;
+    c.fillRect(0, cuts[i], GM_W, cuts[i + 1] - cuts[i]);
+  });
 
   const t = gm.elapsed + gm.boot;
   GM_SKY_STARS.forEach((st, i) => {
@@ -2313,6 +2314,7 @@ function gmEnd() {
 
 /* ---------------------------------------------------------- open / close */
 function openGame() {
+  if (!ddayModal.hidden) closeDday();
   gmBackFocus = document.activeElement;
   gm.state = 'ready';
   gm.score = 0;
