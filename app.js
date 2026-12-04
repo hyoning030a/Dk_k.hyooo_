@@ -1784,6 +1784,11 @@ $('#dday-close').addEventListener('click', closeDday);
 ddayModal.addEventListener('click', (e) => {
   if (e.target === ddayModal) closeDday();
 });
+/* the taskbar stays above the backdrop so D-DAY works as a real toggle;
+   START keeps the menu visible by putting the modal away first */
+$('#tb-start').addEventListener('click', () => {
+  if (!ddayModal.hidden) closeDday();
+});
 
 /* a new day may have begun while the app was in the background */
 document.addEventListener('visibilitychange', () => {

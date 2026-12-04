@@ -421,7 +421,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- taskbar ---------- */
 .taskbar{
-  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  position:fixed;left:0;right:0;bottom:0;z-index:130;
   display:flex;align-items:center;gap:8px;
   padding:7px 10px calc(7px + env(safe-area-inset-bottom));
   background:var(--mid);
@@ -647,13 +647,13 @@ button{font:inherit;color:inherit}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .ddr-sb{
-  margin:2px 0 0;font-family:var(--px);font-size:6px;line-height:1.5;letter-spacing:.2px;
+  margin:2px 0 0;font-family:var(--px);font-size:7px;line-height:1.45;letter-spacing:.1px;
   color:#3F7C7B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .ddr-cnt{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
 .ddr-badge{font-family:var(--px);font-size:8.5px;line-height:1.2;letter-spacing:.2px;white-space:nowrap}
 .ddr-badge.today{color:#C2557A}
-.ddr-plus{font-family:var(--px);font-size:6px;line-height:1.4;letter-spacing:.2px;color:#3F7C7B;white-space:nowrap}
+.ddr-plus{font-family:var(--px);font-size:6.5px;line-height:1.4;letter-spacing:.1px;color:#3F7C7B;white-space:nowrap}
 .dd-foot{
   flex:none;margin:0;text-align:center;
   font-family:var(--px);font-size:6px;line-height:1.6;letter-spacing:.2px;color:#6EA5A4;
