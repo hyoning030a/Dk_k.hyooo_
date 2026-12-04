@@ -212,7 +212,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=38', chip: 'assets/roster_doran.png?v=38',
+    big: 'assets/big_doran.png?v=39', chip: 'assets/roster_doran.png?v=39',
     quotes: [
       '오늘도 탑처럼 든든하게 버텨줘',
       '천천히 가도 괜찮아, 네 페이스대로',
@@ -235,7 +235,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=38', chip: 'assets/roster_kanavi.png?v=38',
+    big: 'assets/big_kanavi.png?v=39', chip: 'assets/roster_kanavi.png?v=39',
     quotes: [
       '정글처럼 넓은 마음으로 힘내',
       '네가 가는 곳마다 길이 열릴 거야',
@@ -258,7 +258,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=38', chip: 'assets/roster_showmaker.png?v=38',
+    big: 'assets/big_showmaker.png?v=39', chip: 'assets/roster_showmaker.png?v=39',
     quotes: [
       '한가운데서 오늘도 빛나줘',
       '무대 위에서처럼 당당하게!',
@@ -281,7 +281,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=38', chip: 'assets/roster_smash.png?v=38',
+    big: 'assets/big_smash.png?v=39', chip: 'assets/roster_smash.png?v=39',
     quotes: [
       '너의 한 발이 오늘을 바꿀 거야',
       '젊음이 최고의 무기야, 힘내!',
@@ -304,7 +304,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=38', chip: 'assets/roster_delight.png?v=38',
+    big: 'assets/big_delight.png?v=39', chip: 'assets/roster_delight.png?v=39',
     quotes: [
       '기분 좋은 일만 가득하길!',
       '네 곁엔 언제나 응원이 있어',
@@ -1208,18 +1208,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=38';
-const PAUSE_ICON = 'assets/icon_pause.png?v=38';
+const PLAY_ICON = 'assets/icon_play.png?v=39';
+const PAUSE_ICON = 'assets/icon_pause.png?v=39';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=38',
-  2: 'assets/icon_repeat_one.png?v=38',
-  0: 'assets/icon_repeat_off.png?v=38',
+  1: 'assets/icon_repeat_all.png?v=39',
+  2: 'assets/icon_repeat_one.png?v=39',
+  0: 'assets/icon_repeat_off.png?v=39',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=38', on: 'assets/icon_shuffle_on.png?v=38' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=38',    on: 'assets/icon_prev_on.png?v=38' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=38',    on: 'assets/icon_next_on.png?v=38' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=39', on: 'assets/icon_shuffle_on.png?v=39' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=39',    on: 'assets/icon_prev_on.png?v=39' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=39',    on: 'assets/icon_next_on.png?v=39' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
@@ -2411,6 +2411,15 @@ function gmHold(el, axis) {
 gmHold($('#gm-left'), -1);
 gmHold($('#gm-right'), 1);
 
+/* iOS: a drag across the board or a long press on ◀ ▶ must never start a text
+   selection or pop the copy / lookup callout over the game. (The arrows read
+   pointer events, so cancelling the touch default does not cost them a tap.) */
+[gmCanvas, $('.gm-ctrl'), $('#gm-left'), $('#gm-right')].forEach((el) => {
+  if (!el) return;
+  el.addEventListener('touchstart', (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+});
+
 document.addEventListener('keydown', (e) => {
   if (gmModal.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
@@ -2443,10 +2452,46 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
+/* ------------------------------------------------------ sound button art
+   A two-tone pixel speaker instead of the 3D system emoji: horn in the OS ink
+   #1B2E33, waves in the deep teal. Drawn on a 20×16 grid of 1 CSS px steps, so
+   every step stays a square pixel on a retina phone. */
+function gmHornRects() {
+  const r = [[1, 6, 6, 4]];                        /* horn body, box on the left */
+  for (let i = 0; i < 6; i++) {
+    r.push([11 - i, 1 + i, 1 + i, 1]);             /* upper flare, mouth face at x11 */
+    r.push([6 + i, 9 + i, 6 - i, 1]);              /* lower flare */
+  }
+  r.push([6, 7, 6, 2]);                            /* straight middle rows y7·y8 */
+  return r;
+}
+const GM_SND_WAVES = [
+  [15, 4, 1, 1], [16, 5, 1, 6], [15, 11, 1, 1],    /* inner wave */
+  [18, 2, 1, 1], [19, 3, 1, 8], [18, 12, 1, 1],    /* outer wave */
+];
+const GM_SND_CROSS = (() => {
+  const r = [];
+  for (let i = 0; i < 7; i++) {
+    r.push([14 + i, 5 + i, 1, 1]);
+    r.push([18 - i, 5 + i, 1, 1]);
+  }
+  return r;
+})();
+function gmRectsPath(rects) {
+  return rects.map((r) => 'M' + r[0] + ' ' + r[1] + 'h' + r[2] + 'v' + r[3] + 'h-' + r[2] + 'z').join('');
+}
+function gmSoundSVG(muted) {
+  return '<svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true" focusable="false">'
+    + '<path fill="#1B2E33" d="' + gmRectsPath(gmHornRects()) + '"/>'
+    + '<path fill="#2F6F6E" d="' + gmRectsPath(muted ? GM_SND_CROSS : GM_SND_WAVES) + '"/>'
+    + '</svg>';
+}
+gmSoundEl.innerHTML = gmSoundSVG(gm.muted);
+
 gmSoundEl.addEventListener('click', () => {
   gm.muted = !gm.muted;
   gmSoundEl.setAttribute('aria-pressed', String(!gm.muted));
-  gmSoundEl.textContent = gm.muted ? '🔇' : '🔊';
+  gmSoundEl.innerHTML = gmSoundSVG(gm.muted);
   gmSoundEl.title = gm.muted ? '소리 꺼짐' : '소리 켜짐';
   gmSoundEl.setAttribute('aria-label', gm.muted ? '소리 켜기' : '소리 끄기');
   if (!gm.muted) gmTone(1046, 0.05, 'square', 0.07);
