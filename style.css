@@ -303,26 +303,21 @@ button{font:inherit;color:inherit}
   -webkit-appearance:none;appearance:none;
 }
 .ico img{
-  display:block;opacity:1;image-rendering:pixelated;image-rendering:crisp-edges;
+  display:block;image-rendering:pixelated;image-rendering:crisp-edges;
   transition:transform .08s steps(2);
 }
 .ico:hover,.ico:focus{background:none}
 .ico:focus-visible{outline:none}
 .ico:focus-visible img{transform:translateY(-2px)}
 .ico:active img{transform:translateY(1px)}
-/* ~180ms tint flash on press (prev / next / shuffle) */
-.ico.tap img{filter:brightness(.3) saturate(0)}
+/* shuffle / prev / next: the *_on.png image IS the ON & pressed state —
+   no filter, opacity or drop-shadow, so the raw PNGs render exactly as drawn */
 .ico.play{padding:9px 13px}
 .ico.play img{width:21px;height:21px}
 .ico.play:active img{transform:translateY(0)}
-.ico.play.tap img{filter:none}
-/* shuffle: muted teal when off, crisp + glowing when on */
-.ico.shuf img{filter:brightness(.62) saturate(.3)}
-.ico.shuf[aria-pressed="true"] img{filter:drop-shadow(0 0 2px rgba(237,255,255,.95))}
-.ico.shuf.tap img{filter:brightness(.3) saturate(0)}
 
-/* repeat (rightmost) — image only, three states */
-.ico.rep img{display:block;width:21px;height:21px}
+/* repeat (rightmost) — image only, three states; 24×21 kept at native ratio */
+.ico.rep img{display:block;width:24px;height:21px}
 .ico.rep.tap img{filter:brightness(.55)}
 
 /* ---------- gallery ---------- */

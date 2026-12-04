@@ -211,35 +211,35 @@ const PLAYERS = [
     nick: 'Doran', real: '최현준', id: 'Doran',
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=24', chip: 'assets/roster_doran.png?v=24',
+    big: 'assets/big_doran.png?v=25', chip: 'assets/roster_doran.png?v=25',
     cheer: 'FIGHTING!',
   },
   {
     nick: 'Kanavi', real: '서진혁', id: 'Kanavi',
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=24', chip: 'assets/roster_kanavi.png?v=24',
+    big: 'assets/big_kanavi.png?v=25', chip: 'assets/roster_kanavi.png?v=25',
     cheer: 'HI!',
   },
   {
     nick: 'ShowMaker', real: '허수', id: 'ShowMaker',
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=24', chip: 'assets/roster_showmaker.png?v=24',
+    big: 'assets/big_showmaker.png?v=25', chip: 'assets/roster_showmaker.png?v=25',
     cheer: 'DKSSD',
   },
   {
     nick: 'Smash', real: '신금재', id: 'Smash',
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=24', chip: 'assets/roster_smash.png?v=24',
+    big: 'assets/big_smash.png?v=25', chip: 'assets/roster_smash.png?v=25',
     cheer: '♥ ♥ ♥',
   },
   {
     nick: 'Delight', real: '유환중', id: 'Delight',
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=24', chip: 'assets/roster_delight.png?v=24',
+    big: 'assets/big_delight.png?v=25', chip: 'assets/roster_delight.png?v=25',
     cheer: 'MINT!',
   },
 ];
@@ -537,25 +537,35 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=24';
-const PAUSE_ICON = 'assets/icon_pause.png?v=24';
+const PLAY_ICON = 'assets/icon_play.png?v=25';
+const PAUSE_ICON = 'assets/icon_pause.png?v=25';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=24',
-  2: 'assets/icon_repeat_one.png?v=24',
-  0: 'assets/icon_repeat_off.png?v=24',
+  1: 'assets/icon_repeat_all.png?v=25',
+  2: 'assets/icon_repeat_one.png?v=25',
+  0: 'assets/icon_repeat_off.png?v=25',
 };
+/* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=25', on: 'assets/icon_shuffle_on.png?v=25' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=25',    on: 'assets/icon_prev_on.png?v=25' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=25',    on: 'assets/icon_next_on.png?v=25' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
 const shuffleBtn = $('#btn-shuffle');
 const prevBtn = $('#btn-prev');
 const nextBtn = $('#btn-next');
+const shufImg = $('#shuf-img');
+const prevImg = $('#prev-img');
+const nextImg = $('#next-img');
 const tbName = $('#tb-name');
 const eq = $('#eq');
 
 /* preload the swapped icons so the first click never waits */
-[PLAY_ICON, PAUSE_ICON, REPEAT_ICON[0], REPEAT_ICON[1], REPEAT_ICON[2]].forEach((src) => {
+[PLAY_ICON, PAUSE_ICON, REPEAT_ICON[0], REPEAT_ICON[1], REPEAT_ICON[2],
+ SHUFFLE_ICON.off, SHUFFLE_ICON.on,
+ PREV_ICON.off, PREV_ICON.on,
+ NEXT_ICON.off, NEXT_ICON.on].forEach((src) => {
   const im = new Image();
   im.src = src;
 });
@@ -758,12 +768,13 @@ function randomOther(i) {
 }
 
 function uiShuffle() {
+  if (shufImg) shufImg.src = shuffleOn ? SHUFFLE_ICON.on : SHUFFLE_ICON.off;
   shuffleBtn.setAttribute('aria-pressed', String(shuffleOn));
   shuffleBtn.setAttribute('aria-label', shuffleOn ? '셔플 켬' : '셔플 끔');
   shuffleBtn.title = shuffleOn ? '셔플 켬' : '셔플 끔';
 }
 
-/* brief ~180ms colour flash so a tap feels like a tap */
+/* ~180ms colour flash for the repeat button (still a CSS tint) */
 function tapFlash(btn) {
   btn.classList.remove('tap');
   void btn.offsetWidth;
@@ -771,11 +782,41 @@ function tapFlash(btn) {
   clearTimeout(btn._tapT);
   btn._tapT = setTimeout(() => btn.classList.remove('tap'), 180);
 }
-[[prevBtn], [nextBtn], [shuffleBtn], [repeatBtn]].forEach(([b]) => {
-  if (!b) return;
-  b.addEventListener('pointerdown', () => tapFlash(b));
-  b.addEventListener('click', (e) => { if (e.detail === 0) tapFlash(b); });
-});
+if (repeatBtn) {
+  repeatBtn.addEventListener('pointerdown', () => tapFlash(repeatBtn));
+  repeatBtn.addEventListener('click', (e) => { if (e.detail === 0) tapFlash(repeatBtn); });
+}
+
+/* prev / next: hold shows *_on.png while pressed, and a quick tap keeps it
+   on for at least 180ms so the press is visible, then back to *.png */
+const PRESS_MS = 180;
+function pressSwap(btn, img, pair) {
+  if (!btn || !img) return;
+  let downAt = 0, held = false, timer = null;
+  const showOn = () => {
+    held = true;
+    downAt = performance.now();
+    clearTimeout(timer); timer = null;
+    if (img.getAttribute('src') !== pair.on) img.src = pair.on;
+  };
+  const showOff = () => {
+    if (!held) return;
+    held = false;
+    clearTimeout(timer); timer = null;
+    const rest = PRESS_MS - (performance.now() - downAt);
+    if (rest > 0) timer = setTimeout(() => { timer = null; img.src = pair.off; }, rest);
+    else img.src = pair.off;
+  };
+  btn.addEventListener('pointerdown', showOn);
+  btn.addEventListener('pointerup', showOff);
+  btn.addEventListener('pointercancel', showOff);
+  btn.addEventListener('pointerleave', showOff);
+  btn.addEventListener('blur', showOff);
+  // keyboard activation (Enter / Space) fires a click with detail 0
+  btn.addEventListener('click', (e) => { if (e.detail === 0) { showOn(); showOff(); } });
+}
+pressSwap(prevBtn, prevImg, PREV_ICON);
+pressSwap(nextBtn, nextImg, NEXT_ICON);
 
 playBtn.addEventListener('click', toggleMusic);
 noteBtn.addEventListener('click', toggleMusic);
