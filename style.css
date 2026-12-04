@@ -613,7 +613,11 @@ button{font:inherit;color:inherit}
   display:flex;flex-direction:column;gap:5px;
   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
   padding:1px 1px 1px 0;
+  scrollbar-width:thin;scrollbar-color:var(--deep) var(--mid);
 }
+.dd-list::-webkit-scrollbar{width:6px}
+.dd-list::-webkit-scrollbar-track{background:var(--mid)}
+.dd-list::-webkit-scrollbar-thumb{background:var(--deep);border:1px solid var(--ink)}
 .dd-list[hidden]{display:none}
 .dd-row{
   flex:none;display:flex;align-items:center;gap:4px;min-width:0;
@@ -669,6 +673,12 @@ button{font:inherit;color:inherit}
 .dd-ok{background:var(--title)}
 .dd-cancel{color:#3F7C7B}
 .dd-ok:hover,.dd-cancel:hover{background:var(--white)}
+.dd-err{
+  margin:0;font-family:var(--kr);font-size:10px;line-height:1.3;
+  color:#B4546F;text-align:center;word-break:keep-all;
+}
+.dd-err[hidden]{display:none}
+.dd-in.bad{border-color:#B4546F}
 @media (min-width:900px){
   .dd-in{font-size:11px}
 }

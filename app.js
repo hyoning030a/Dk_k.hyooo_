@@ -1596,6 +1596,7 @@ const ddAddBtn = $('#dd-add');
 const ddFormBox = $('#dd-form');
 const ddTitleIn = $('#dd-title');
 const ddDateIn = $('#dd-date');
+const ddErrBox = $('#dd-err');
 const pad2 = (n) => String(n).padStart(2, '0');
 
 let ddToday = ddSeoulToday();
@@ -1694,7 +1695,7 @@ function ddFeatNode(it) {
   const sub = document.createElement('p');
   sub.className = 'dd-sub';
   sub.textContent = it.kind === 'team'
-    ? '창단일 ' + DD_TEAM.founded + ' · ' + ddLabel(ddDays(ddParse(DD_TEAM.founded)))
+    ? '창단일 ' + ddStamp(ddParse(DD_TEAM.founded)) + ' · ' + ddLabel(ddDays(ddParse(DD_TEAM.founded)))
     : ddStamp(it.ms);
 
   ddFeatBox.appendChild(dn);
@@ -1759,8 +1760,24 @@ function ddFormOpen(open) {
   if (open) {
     ddTitleIn.value = '';
     ddDateIn.value = ddIso(ddSeoulToday());
+    ddClearWarn();
   }
 }
+
+/* a short line under the form when something is missing */
+function ddWarn(msg, which) {
+  ddErrBox.textContent = msg;
+  ddErrBox.hidden = false;
+  ddTitleIn.classList.toggle('bad', which === 'title');
+  ddDateIn.classList.toggle('bad', which === 'date');
+}
+function ddClearWarn() {
+  ddErrBox.hidden = true;
+  ddTitleIn.classList.remove('bad');
+  ddDateIn.classList.remove('bad');
+}
+ddTitleIn.addEventListener('input', ddClearWarn);
+ddDateIn.addEventListener('input', ddClearWarn);
 
 ddAddBtn.addEventListener('click', () => {
   ddFormOpen(true);
@@ -1778,8 +1795,8 @@ ddFormBox.addEventListener('submit', (e) => {
   e.preventDefault();
   const title = ddTitleIn.value.trim().slice(0, 18);
   const date = ddDateIn.value;
-  if (!title) { try { ddTitleIn.focus({ preventScroll: true }); } catch (_) {} return; }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { try { ddDateIn.focus({ preventScroll: true }); } catch (_) {} return; }
+  if (!title) { ddWarn('일정 이름을 적어줘', 'title'); try { ddTitleIn.focus({ preventScroll: true }); } catch (_) {} return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { ddWarn('날짜를 골라줘', 'date'); try { ddDateIn.focus({ preventScroll: true }); } catch (_) {} return; }
   const list = ddLoad();
   list.push({ id: 'c' + Date.now().toString(36), t: title, d: date });
   ddSave(list);
