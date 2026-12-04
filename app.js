@@ -211,35 +211,35 @@ const PLAYERS = [
     nick: 'Doran', real: '최현준', id: 'Doran',
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=26', chip: 'assets/roster_doran.png?v=26',
+    big: 'assets/big_doran.png?v=27', chip: 'assets/roster_doran.png?v=27',
     cheer: 'FIGHTING!',
   },
   {
     nick: 'Kanavi', real: '서진혁', id: 'Kanavi',
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=26', chip: 'assets/roster_kanavi.png?v=26',
+    big: 'assets/big_kanavi.png?v=27', chip: 'assets/roster_kanavi.png?v=27',
     cheer: 'HI!',
   },
   {
     nick: 'ShowMaker', real: '허수', id: 'ShowMaker',
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=26', chip: 'assets/roster_showmaker.png?v=26',
+    big: 'assets/big_showmaker.png?v=27', chip: 'assets/roster_showmaker.png?v=27',
     cheer: 'DKSSD',
   },
   {
     nick: 'Smash', real: '신금재', id: 'Smash',
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=26', chip: 'assets/roster_smash.png?v=26',
+    big: 'assets/big_smash.png?v=27', chip: 'assets/roster_smash.png?v=27',
     cheer: '♥ ♥ ♥',
   },
   {
     nick: 'Delight', real: '유환중', id: 'Delight',
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=26', chip: 'assets/roster_delight.png?v=26',
+    big: 'assets/big_delight.png?v=27', chip: 'assets/roster_delight.png?v=27',
     cheer: 'MINT!',
   },
 ];
@@ -537,18 +537,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=26';
-const PAUSE_ICON = 'assets/icon_pause.png?v=26';
+const PLAY_ICON = 'assets/icon_play.png?v=27';
+const PAUSE_ICON = 'assets/icon_pause.png?v=27';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=26',
-  2: 'assets/icon_repeat_one.png?v=26',
-  0: 'assets/icon_repeat_off.png?v=26',
+  1: 'assets/icon_repeat_all.png?v=27',
+  2: 'assets/icon_repeat_one.png?v=27',
+  0: 'assets/icon_repeat_off.png?v=27',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=26', on: 'assets/icon_shuffle_on.png?v=26' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=26',    on: 'assets/icon_prev_on.png?v=26' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=26',    on: 'assets/icon_next_on.png?v=26' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=27', on: 'assets/icon_shuffle_on.png?v=27' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=27',    on: 'assets/icon_prev_on.png?v=27' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=27',    on: 'assets/icon_next_on.png?v=27' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
