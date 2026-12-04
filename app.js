@@ -212,14 +212,22 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=33', chip: 'assets/roster_doran.png?v=33',
+    big: 'assets/big_doran.png?v=34', chip: 'assets/roster_doran.png?v=34',
     quotes: [
-      '오늘 하루도 행운이 가득하길! 🍀',
-      '탑처럼 든든한 하루 보내!',
-      '좋은 일만 생길 거야!',
-      '오늘도 힘차게 파이팅!',
-      '네가 바라는 대로 다 잘 풀릴 거야',
-      '언제나 응원하고 있어!',
+      '오늘도 탑처럼 든든하게 버텨줘',
+      '천천히 가도 괜찮아, 네 페이스대로',
+      '무거운 하루도 네 힘으론 가벼워',
+      '한 걸음씩 쌓이면 다 이뤄질 거야',
+      '네가 있는 자리가 제일 믿음직해',
+      '지칠 땐 잠깐 쉬어가도 괜찮아',
+      '오늘 하루도 네 편이 되어줄게',
+      '단단한 마음으로 좋은 일 맞이해',
+      '네 자리를 지켜주는 행운이 왔어',
+      '포기하지 않는 너를 응원해',
+      '조용히 잘 해내는 너, 멋져',
+      '오늘은 네가 원하는 대로 풀릴 거야',
+      '망설이던 일, 오늘은 해봐도 좋아',
+      '너의 하루가 튼튼하게 채워지길',
     ],
   },
   {
@@ -227,14 +235,22 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=33', chip: 'assets/roster_kanavi.png?v=33',
+    big: 'assets/big_kanavi.png?v=34', chip: 'assets/roster_kanavi.png?v=34',
     quotes: [
-      '정글처럼 넓은 마음으로 힘내!',
-      '오늘 하루도 행운이 가득하길! 🍀',
-      '네가 가는 곳마다 좋은 일이!',
-      '오늘도 힘차게 파이팅!',
-      '오늘 컨디션 최고일 예감!',
-      '언제나 응원하고 있어!',
+      '정글처럼 넓은 마음으로 힘내',
+      '네가 가는 곳마다 길이 열릴 거야',
+      '먼저 웃으면 좋은 일이 따라와',
+      '기회는 네가 준비된 순간 찾아와',
+      '빠르게 말고, 정확하게 가자',
+      '숨어 있던 행운을 네가 찾아냈어',
+      '오늘 하루, 네 감이 잘 맞을 거야',
+      '누구보다 용감한 하루 보내',
+      '네 선택을 믿어, 다 잘 될 거야',
+      '작은 것도 놓치지 않는 네가 좋아',
+      '한 번의 기회를 잡는 건 네 몫이야',
+      '오늘은 운도 실력처럼 따라와',
+      '숲을 보는 마음으로 하루를 시작해',
+      '네가 움직이면 행운도 따라 움직여',
     ],
   },
   {
@@ -242,14 +258,22 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=33', chip: 'assets/roster_showmaker.png?v=33',
+    big: 'assets/big_showmaker.png?v=34', chip: 'assets/roster_showmaker.png?v=34',
     quotes: [
-      '한가운데서 오늘도 빛나줘!',
-      '오늘 하루도 행운이 가득하길! 🍀',
-      '좋은 일만 생길 거야!',
-      '네가 바라는 대로 다 잘 풀릴 거야',
-      '오늘 컨디션 최고일 예감!',
-      '언제나 응원하고 있어!',
+      '한가운데서 오늘도 빛나줘',
+      '무대 위에서처럼 당당하게!',
+      '네 재능이 오늘 더 빛날 거야',
+      '가운데를 지키는 네가 자랑스러워',
+      '집중하는 너의 하루를 응원해',
+      '오늘은 네가 주인공이야',
+      '멋진 한 판, 멋진 하루가 될 거야',
+      '네가 웃으면 분위기가 밝아져',
+      '어제보다 더 빛나는 오늘 되길',
+      '너만의 색으로 오늘을 채워봐',
+      '중요한 순간엔 네가 해낼 거야',
+      '반짝이는 아이디어가 떠오를 거야',
+      '네 하루엔 좋은 장면만 가득하길',
+      '오늘도 너답게, 멋지게!',
     ],
   },
   {
@@ -257,14 +281,22 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=33', chip: 'assets/roster_smash.png?v=33',
+    big: 'assets/big_smash.png?v=34', chip: 'assets/roster_smash.png?v=34',
     quotes: [
-      '오늘 하루도 행운이 가득하길! 🍀',
       '너의 한 발이 오늘을 바꿀 거야',
-      '좋은 일만 생길 거야!',
-      '오늘도 힘차게 파이팅!',
-      '네가 바라는 대로 다 잘 풀릴 거야',
-      '언제나 응원하고 있어!',
+      '젊음이 최고의 무기야, 힘내!',
+      '과감하게 가면 좋은 일이 와',
+      '네 템포대로 즐겁게 해봐',
+      '한 방에 뒤집는 하루가 될 거야',
+      '씩씩한 너에게 행운이 붙었어',
+      '오늘은 네가 다 이기는 날이야',
+      '패기 넘치는 하루 보내!',
+      '실수해도 괜찮아, 다시 하면 돼',
+      '네 도전을 언제나 응원할게',
+      '빠르게 달려도 네 속도면 충분해',
+      '오늘은 자신 있게 나가봐!',
+      '에너지 가득한 하루가 열릴 거야',
+      '너의 그 열정이 행운을 데려와',
     ],
   },
   {
@@ -272,14 +304,22 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=33', chip: 'assets/roster_delight.png?v=33',
+    big: 'assets/big_delight.png?v=34', chip: 'assets/roster_delight.png?v=34',
     quotes: [
-      '오늘 하루도 행운이 가득하길! 🍀',
       '기분 좋은 일만 가득하길!',
-      '좋은 일만 생길 거야!',
       '네 곁엔 언제나 응원이 있어',
-      '오늘 컨디션 최고일 예감!',
-      '언제나 응원하고 있어!',
+      '누군가의 하루를 밝히는 너, 고마워',
+      '오늘도 누군가의 힘이 되어줄 거야',
+      '작은 기쁨이 하루를 채울 거야',
+      '네가 있어서 다행인 사람이 있어',
+      '따뜻한 말 한마디가 행운을 불러',
+      '오늘도 다정하게, 그리고 웃으며',
+      '네 마음이 편안한 하루 되길',
+      '기쁨을 나누면 더 커질 거야',
+      '조용히 곁을 지켜주는 네가 멋져',
+      '네 하루에도 쉼표가 있길',
+      '행복이 네 쪽으로 걸어오고 있어',
+      '너를 위한 좋은 소식이 곧 들려올 거야',
     ],
   },
 ];
@@ -712,7 +752,11 @@ photoShare.addEventListener('click', () => {
    is drawn on whole pixels, and the 105×105 portrait lands at 3× (315×315)
    with imageSmoothingEnabled = false, so the saved PNG stays razor sharp.
    ===================================================================== */
-const CHARM_ITEMS = ['민트 키링', '네잎클로버', '딸기우유', '아이스 아메리카노', '별 스티커', '민트 마카롱', '포켓 쉐이커', '이어폰'];
+const CHARM_ITEMS = [
+  '민트 키링', '네잎클로버', '딸기우유', '아이스 아메리카노', '별 스티커', '민트 마카롱',
+  '포켓 쉐이커', '이어폰', '복숭아 젤리', '구름 쿠션', '리본 머리핀', '행운의 동전',
+  '진주 머리핀', '하트 스티커',
+];
 const CHARM_COLORS = [
   { name: '민트', hex: '#B3E7E5' },
   { name: '파스텔 핑크', hex: '#F4B8CB' },
@@ -729,6 +773,18 @@ const CHARM_LINES = [
   '한 번 더 웃으면 기쁨도 두 배가 될 거야',
   '지금 네 곁에 작은 기적이 숨어 있어',
   '민트향처럼 산뜻한 하루가 펼쳐질 거야',
+  '네 걸음마다 네잎클로버가 피어날 거야',
+  '오늘의 너에게 복이 콕, 찾아갈 거야',
+  '소소한 즐거움이 하루를 반짝이게 해',
+  '네 하루에 리본처럼 예쁜 일이 묶여와',
+  '별 스티커처럼 반짝이는 하루 보내',
+  '딸기우유처럼 달콤한 하루가 기다려',
+  '마음먹은 일이 술술 풀리는 하루야',
+  '행운이 네 주머니에 쏙 들어왔어',
+  '너도 모르게 미소 짓는 하루가 될 거야',
+  '좋은 사람과 좋은 일이 널 찾아갈 거야',
+  '민트 마카롱처럼 달콤한 행운이 왔어',
+  '오늘 네가 하는 일엔 다 행운이 붙어',
 ];
 const charmLast = { p: -1, item: -1, color: -1, line: -1 };
 let charmPick = null;
@@ -776,13 +832,8 @@ function drawCharm(p, im, k) {
   box(c, PAL.ink, 68, 72, 584, 96);
   box(c, PAL.title, 72, 76, 576, 88);
   box(c, '#8ACBC9', 72, 156, 576, 8);
-  txt(c, '★ LUCKY CHARM ★', '20px ' + F_X, PAL.ink, 88, 120, 'left');
-  [PAL.green, PAL.yellow, PAL.red].forEach((col, i) => {
-    const x = 554 + i * 30;
-    box(c, PAL.ink, x, 109, 22, 22);
-    box(c, PAL.body, x + 4, 113, 14, 14);
-    box(c, col, x + 8, 117, 6, 6);
-  });
+  /* no window buttons on the card's own title bar — just the centred title */
+  txt(c, '★ LUCKY CHARM ★', '20px ' + F_X, PAL.ink, 360, 120);
 
   /* ---- portrait frame: 358² = 21 + 315 + 22, so the face sits on 3× ---- */
   box(c, PAL.ink, 181, 182, 358, 358);
@@ -1120,18 +1171,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=33';
-const PAUSE_ICON = 'assets/icon_pause.png?v=33';
+const PLAY_ICON = 'assets/icon_play.png?v=34';
+const PAUSE_ICON = 'assets/icon_pause.png?v=34';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=33',
-  2: 'assets/icon_repeat_one.png?v=33',
-  0: 'assets/icon_repeat_off.png?v=33',
+  1: 'assets/icon_repeat_all.png?v=34',
+  2: 'assets/icon_repeat_one.png?v=34',
+  0: 'assets/icon_repeat_off.png?v=34',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=33', on: 'assets/icon_shuffle_on.png?v=33' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=33',    on: 'assets/icon_prev_on.png?v=33' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=33',    on: 'assets/icon_next_on.png?v=33' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=34', on: 'assets/icon_shuffle_on.png?v=34' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=34',    on: 'assets/icon_prev_on.png?v=34' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=34',    on: 'assets/icon_next_on.png?v=34' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
