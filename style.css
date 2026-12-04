@@ -316,9 +316,9 @@ button{font:inherit;color:inherit}
 .ico.play img{width:21px;height:21px}
 .ico.play:active img{transform:translateY(0)}
 
-/* repeat (rightmost) — image only, three states; 24×21 kept at native ratio */
+/* repeat (rightmost) — image only, three states; 24×21 kept at native ratio.
+   No filter, tint or opacity on press: the PNG swap alone is the feedback */
 .ico.rep img{display:block;width:24px;height:21px}
-.ico.rep.tap img{filter:brightness(.55)}
 
 /* ---------- gallery ---------- */
 .xbtn{
