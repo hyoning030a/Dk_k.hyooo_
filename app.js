@@ -212,7 +212,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=34', chip: 'assets/roster_doran.png?v=34',
+    big: 'assets/big_doran.png?v=35', chip: 'assets/roster_doran.png?v=35',
     quotes: [
       '오늘도 탑처럼 든든하게 버텨줘',
       '천천히 가도 괜찮아, 네 페이스대로',
@@ -235,7 +235,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=34', chip: 'assets/roster_kanavi.png?v=34',
+    big: 'assets/big_kanavi.png?v=35', chip: 'assets/roster_kanavi.png?v=35',
     quotes: [
       '정글처럼 넓은 마음으로 힘내',
       '네가 가는 곳마다 길이 열릴 거야',
@@ -258,7 +258,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=34', chip: 'assets/roster_showmaker.png?v=34',
+    big: 'assets/big_showmaker.png?v=35', chip: 'assets/roster_showmaker.png?v=35',
     quotes: [
       '한가운데서 오늘도 빛나줘',
       '무대 위에서처럼 당당하게!',
@@ -281,7 +281,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=34', chip: 'assets/roster_smash.png?v=34',
+    big: 'assets/big_smash.png?v=35', chip: 'assets/roster_smash.png?v=35',
     quotes: [
       '너의 한 발이 오늘을 바꿀 거야',
       '젊음이 최고의 무기야, 힘내!',
@@ -304,7 +304,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=34', chip: 'assets/roster_delight.png?v=34',
+    big: 'assets/big_delight.png?v=35', chip: 'assets/roster_delight.png?v=35',
     quotes: [
       '기분 좋은 일만 가득하길!',
       '네 곁엔 언제나 응원이 있어',
@@ -764,7 +764,8 @@ const CHARM_COLORS = [
   { name: '레몬 옐로우', hex: '#F1D888' },
   { name: '크림 화이트', hex: '#EDFFFF' },
 ];
-const CHARM_LINES = [
+/* three luck tiers — the line and the gauge colour both follow the index */
+const CHARM_HIGH = [                                     /* 75 ~ 100% */
   '오늘은 민트색 행운이 네 곁에 머물러',
   '작은 용기가 큰 기쁨을 데려올 거야',
   '네가 웃는 순간 행운도 같이 웃어',
@@ -775,34 +776,60 @@ const CHARM_LINES = [
   '민트향처럼 산뜻한 하루가 펼쳐질 거야',
   '네 걸음마다 네잎클로버가 피어날 거야',
   '오늘의 너에게 복이 콕, 찾아갈 거야',
-  '소소한 즐거움이 하루를 반짝이게 해',
-  '네 하루에 리본처럼 예쁜 일이 묶여와',
-  '별 스티커처럼 반짝이는 하루 보내',
-  '딸기우유처럼 달콤한 하루가 기다려',
   '마음먹은 일이 술술 풀리는 하루야',
   '행운이 네 주머니에 쏙 들어왔어',
-  '너도 모르게 미소 짓는 하루가 될 거야',
+  '별 스티커처럼 반짝이는 하루 보내',
   '좋은 사람과 좋은 일이 널 찾아갈 거야',
-  '민트 마카롱처럼 달콤한 행운이 왔어',
-  '오늘 네가 하는 일엔 다 행운이 붙어',
 ];
-const charmLast = { p: -1, item: -1, color: -1, line: -1 };
+const CHARM_MID = [                                      /* 40 ~ 74% */
+  '무난하고 평온한 하루가 될 거야',
+  '서두르지 않아도 네 페이스면 충분해',
+  '따뜻한 차 한 잔 마시면 딱 좋을 날이야',
+  '평범한 오늘 속에 작은 기쁨이 숨어 있어',
+  '특별한 일 없이도 충분히 괜찮은 하루야',
+  '음악 한 곡 들으면 마음이 놓일 거야',
+  '오늘은 평소처럼만 해도 잘하고 있어',
+  '무리하지 않는 하루가 더 오래 남아',
+  '잠깐 쉬어 가도 오늘은 늦지 않아',
+  '소소하게 웃을 일 하나쯤은 생길 거야',
+];
+const CHARM_LOW = [                                      /* 1 ~ 39% */
+  '오늘은 발밑 조심! 계단 천천히 걷자',
+  '새끼발가락 모서리 주의보 발령 중!',
+  '충동구매 주의보! 결제 전 한 번만 더 보기',
+  '뜨거운 거 호호 불어 먹기! 입천장 조심해',
+  '소지품 확인 필수! 놓고 내리지 않게 조심',
+  '배터리 방전 주의! 보조배터리 꼭 챙기기',
+  '말실수 조심! 한 템포 쉬고 말하기',
+  '밤늦게 야식 유혹이 찾아올지도 몰라...',
+  '오늘은 무리하지 말고 일찍 쉬는 날로 하자',
+  '실수해도 괜찮아, 액땜은 내가 대신 할게',
+  '우산이나 겉옷 한 번 더 챙겨 나가자',
+  '오늘따라 지각 주의! 5분만 일찍 출발하기',
+];
+const CHARM_TIERS = { high: CHARM_HIGH, mid: CHARM_MID, low: CHARM_LOW };
+const charmTier = (pct) => (pct >= 75 ? 'high' : (pct >= 40 ? 'mid' : 'low'));
+const charmLast = { p: -1, item: -1, color: -1, line: { high: -1, mid: -1, low: -1 } };
 let charmPick = null;
 
 function rollCharm() {
   charmLast.p = pickIdx(PLAYERS.length, charmLast.p);
   charmLast.item = pickIdx(CHARM_ITEMS.length, charmLast.item);
   charmLast.color = pickIdx(CHARM_COLORS.length, charmLast.color);
-  charmLast.line = pickIdx(CHARM_LINES.length, charmLast.line);
+  const pct = 1 + Math.floor(Math.random() * 100);   /* 1 ~ 100 */
+  const tier = charmTier(pct);
+  const pool = CHARM_TIERS[tier];
+  charmLast.line[tier] = pickIdx(pool.length, charmLast.line[tier]);
   const col = CHARM_COLORS[charmLast.color];
   charmPick = {
     i: charmLast.p,
     id: PLAYERS[charmLast.p].id,
-    pct: 85 + Math.floor(Math.random() * 16),   /* 85 ~ 100 */
+    pct: pct,
+    tier: tier,
     item: CHARM_ITEMS[charmLast.item],
     color: col.name,
     hex: col.hex,
-    msg: CHARM_LINES[charmLast.line],
+    msg: pool[charmLast.line[tier]],
   };
   return charmPick;
 }
@@ -845,13 +872,23 @@ function drawCharm(p, im, k) {
   /* ---- ★ ENGLISH ID ★ ---- */
   txt(c, '★ ' + p.id + ' ★', '30px ' + F_X, PAL.ink, 360, 566);
 
-  /* ---- luck index: label, percentage, pixel stat bar ---- */
+  /* ---- luck index: label, percentage, pixel stat bar ----
+     < 40% turns the whole gauge coral-pink and adds a 주의 tag, so a
+     caution card reads at a glance; 40% and up keeps the normal mint
+     teal, and the tier shows through the quote itself. */
+  const lowLuck = k.pct < 40;
+  const gaugeCol = lowLuck ? PAL.pink : PAL.title;
   txt(c, '행운 지수', '23px ' + F_K, PAL.deep, 88, 604, 'left');
-  txt(c, k.pct + '%', '26px ' + F_X, PAL.ink, 632, 604, 'right');
+  if (lowLuck) {
+    box(c, PAL.ink, 200, 588, 82, 26);
+    box(c, PAL.pink, 203, 591, 76, 20);
+    txt(c, '주의', '14px ' + F_K, PAL.white, 241, 601);
+  }
+  txt(c, k.pct + '%', '26px ' + F_X, lowLuck ? PAL.pink : PAL.ink, 632, 604, 'right');
   box(c, PAL.ink, 88, 620, 544, 32);
   box(c, PAL.white, 94, 626, 532, 20);
   const fillW = Math.round(532 * k.pct / 100);
-  box(c, PAL.title, 94, 626, fillW, 20);
+  box(c, gaugeCol, 94, 626, fillW, 20);
   for (let x = 94 + 14; x < 624; x += 14) {
     box(c, x < 94 + fillW ? PAL.white : PAL.mid, x, 626, 2, 20);
   }
@@ -1171,18 +1208,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=34';
-const PAUSE_ICON = 'assets/icon_pause.png?v=34';
+const PLAY_ICON = 'assets/icon_play.png?v=35';
+const PAUSE_ICON = 'assets/icon_pause.png?v=35';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=34',
-  2: 'assets/icon_repeat_one.png?v=34',
-  0: 'assets/icon_repeat_off.png?v=34',
+  1: 'assets/icon_repeat_all.png?v=35',
+  2: 'assets/icon_repeat_one.png?v=35',
+  0: 'assets/icon_repeat_off.png?v=35',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=34', on: 'assets/icon_shuffle_on.png?v=34' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=34',    on: 'assets/icon_prev_on.png?v=34' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=34',    on: 'assets/icon_next_on.png?v=34' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=35', on: 'assets/icon_shuffle_on.png?v=35' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=35',    on: 'assets/icon_prev_on.png?v=35' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=35',    on: 'assets/icon_next_on.png?v=35' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
