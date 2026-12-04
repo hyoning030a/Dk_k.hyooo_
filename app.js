@@ -212,7 +212,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=30', chip: 'assets/roster_doran.png?v=30',
+    big: 'assets/big_doran.png?v=31', chip: 'assets/roster_doran.png?v=31',
     quotes: [
       '오늘 하루도 행운이 가득하길! 🍀',
       '탑처럼 든든한 하루 보내!',
@@ -227,7 +227,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=30', chip: 'assets/roster_kanavi.png?v=30',
+    big: 'assets/big_kanavi.png?v=31', chip: 'assets/roster_kanavi.png?v=31',
     quotes: [
       '정글처럼 넓은 마음으로 힘내!',
       '오늘 하루도 행운이 가득하길! 🍀',
@@ -242,7 +242,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=30', chip: 'assets/roster_showmaker.png?v=30',
+    big: 'assets/big_showmaker.png?v=31', chip: 'assets/roster_showmaker.png?v=31',
     quotes: [
       '한가운데서 오늘도 빛나줘!',
       '오늘 하루도 행운이 가득하길! 🍀',
@@ -257,7 +257,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=30', chip: 'assets/roster_smash.png?v=30',
+    big: 'assets/big_smash.png?v=31', chip: 'assets/roster_smash.png?v=31',
     quotes: [
       '오늘 하루도 행운이 가득하길! 🍀',
       '너의 한 발이 오늘을 바꿀 거야',
@@ -272,7 +272,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=30', chip: 'assets/roster_delight.png?v=30',
+    big: 'assets/big_delight.png?v=31', chip: 'assets/roster_delight.png?v=31',
     quotes: [
       '오늘 하루도 행운이 가득하길! 🍀',
       '기분 좋은 일만 가득하길!',
@@ -615,18 +615,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=30';
-const PAUSE_ICON = 'assets/icon_pause.png?v=30';
+const PLAY_ICON = 'assets/icon_play.png?v=31';
+const PAUSE_ICON = 'assets/icon_pause.png?v=31';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=30',
-  2: 'assets/icon_repeat_one.png?v=30',
-  0: 'assets/icon_repeat_off.png?v=30',
+  1: 'assets/icon_repeat_all.png?v=31',
+  2: 'assets/icon_repeat_one.png?v=31',
+  0: 'assets/icon_repeat_off.png?v=31',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=30', on: 'assets/icon_shuffle_on.png?v=30' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=30',    on: 'assets/icon_prev_on.png?v=30' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=30',    on: 'assets/icon_next_on.png?v=30' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=31', on: 'assets/icon_shuffle_on.png?v=31' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=31',    on: 'assets/icon_prev_on.png?v=31' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=31',    on: 'assets/icon_next_on.png?v=31' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
