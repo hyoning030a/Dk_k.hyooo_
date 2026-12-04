@@ -209,77 +209,77 @@ function blip(freq = 880, dur = 0.09, type = 'square', vol = 0.14) {
 const PLAYERS = [
   {
     nick: 'Doran', real: '최현준', id: 'Doran',
-    names: ['Doran', '도란', '최현준'],
+    names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=28', chip: 'assets/roster_doran.png?v=28',
+    big: 'assets/big_doran.png?v=29', chip: 'assets/roster_doran.png?v=29',
     quotes: [
-      '오늘도 탑에서 폭풍 파괴! 🍀',
-      '행운도 도란 편이야! 🍀',
-      '너의 라인은 언제나 승리!',
-      '다람쥐처럼 톡톡 튀는 하루!',
-      '오늘의 행운은 네 거야 ✨',
-      '협곡의 주인공은 바로 너!',
+      '오늘 하루도 행운이 가득하길! 🍀',
+      '탑처럼 든든한 하루 보내!',
+      '좋은 일만 생길 거야!',
+      '오늘도 힘차게 파이팅!',
+      '네가 바라는 대로 다 잘 풀릴 거야',
+      '언제나 응원하고 있어!',
     ],
   },
   {
     nick: 'Kanavi', real: '서진혁', id: 'Kanavi',
-    names: ['Kanavi', '카나비', '서진혁'],
+    names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=28', chip: 'assets/roster_kanavi.png?v=28',
+    big: 'assets/big_kanavi.png?v=29', chip: 'assets/roster_kanavi.png?v=29',
     quotes: [
-      '정글을 활짝 웃게 만드는 하루!',
-      '토끼처럼 가볍게, 승리는 꼭!',
-      '행운이 정글에 가득할 거야 🍀',
-      '오늘도 너의 판이야! 화이팅!',
-      '네가 가는 곳엔 행운이 자라 🌱',
-      '보라빛 행운이 함께해!',
+      '정글처럼 넓은 마음으로 힘내!',
+      '오늘 하루도 행운이 가득하길! 🍀',
+      '네가 가는 곳마다 좋은 일이!',
+      '오늘도 힘차게 파이팅!',
+      '오늘 컨디션 최고일 예감!',
+      '언제나 응원하고 있어!',
     ],
   },
   {
     nick: 'ShowMaker', real: '허수', id: 'ShowMaker',
-    names: ['ShowMaker', '쇼메이커', '허수'],
+    names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=28', chip: 'assets/roster_showmaker.png?v=28',
+    big: 'assets/big_showmaker.png?v=29', chip: 'assets/roster_showmaker.png?v=29',
     quotes: [
-      '미드의 별이 오늘도 빛나 ✨',
-      '쇼타임은 지금부터!',
-      '행운도 너의 손끝에 있어 🍀',
-      '고양이처럼 사뿐한 승리!',
-      '오늘 하루, 다 이뤄질 거야!',
-      '너는 이미 최고야! 파이팅!',
+      '한가운데서 오늘도 빛나줘!',
+      '오늘 하루도 행운이 가득하길! 🍀',
+      '좋은 일만 생길 거야!',
+      '네가 바라는 대로 다 잘 풀릴 거야',
+      '오늘 컨디션 최고일 예감!',
+      '언제나 응원하고 있어!',
     ],
   },
   {
     nick: 'Smash', real: '신금재', id: 'Smash',
-    names: ['Smash', '스매시', '신금재'],
+    names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=28', chip: 'assets/roster_smash.png?v=28',
+    big: 'assets/big_smash.png?v=29', chip: 'assets/roster_smash.png?v=29',
     quotes: [
-      '한 방에 시원하게 날려버려!',
-      '행운도 스매시처럼 쾅! 🍀',
-      '너의 그 한 발이 승리를 불러',
-      '지금 이 순간, 가장 빛나 ✨',
-      '긴장 말고 그냥 즐겨!',
-      '오늘도 너만의 하루야 🍀',
+      '오늘 하루도 행운이 가득하길! 🍀',
+      '너의 한 발이 오늘을 바꿀 거야',
+      '좋은 일만 생길 거야!',
+      '오늘도 힘차게 파이팅!',
+      '네가 바라는 대로 다 잘 풀릴 거야',
+      '언제나 응원하고 있어!',
     ],
   },
   {
     nick: 'Delight', real: '유환중', id: 'Delight',
-    names: ['Delight', '딜라이트', '유환중'],
+    names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=28', chip: 'assets/roster_delight.png?v=28',
+    big: 'assets/big_delight.png?v=29', chip: 'assets/roster_delight.png?v=29',
     quotes: [
-      '딜라이트처럼 기분 좋은 하루!',
-      '행운이 따라다닐 거야 🍀',
-      '너의 손끝에 승리가 있어',
-      '오늘 모두가 너를 응원해!',
-      '기쁨이 가득한 하루 보내 ♥',
-      '네가 있으면 팀은 든든해!',
+      '오늘 하루도 행운이 가득하길! 🍀',
+      '기분 좋은 일만 가득하길!',
+      '좋은 일만 생길 거야!',
+      '네 곁엔 언제나 응원이 있어',
+      '오늘 컨디션 최고일 예감!',
+      '언제나 응원하고 있어!',
     ],
   },
 ];
@@ -292,9 +292,9 @@ const charBtns = $$('.char');
 let active = 0;
 
 /* ------------------------------------------------- player names & quotes
-   Each player answers to three names — ID, Korean nickname, real name — and
-   every visit shows one of them at random, with a random cheer/luck line.
-   Only the text changes, so the window never grows or shifts. */
+   The ★ name ★ under the portrait is ALWAYS the English ID — it never changes.
+   Only the quote line under START alternates the player's Korean nickname /
+   real name (도란 / 최현준 … 스매쉬 …) with a random cheer & luck line. */
 const pickIdx = (n, avoid) => {
   if (n < 1) return 0;
   if (n === 1) return 0;
@@ -316,20 +316,25 @@ function showPlayer(i, opts) {
   void portrait.offsetWidth;
   portrait.classList.add('pop');
 
-  /* a random name from that player's three, never the one just shown */
+  /* the portrait name: fixed English ID, never Korean */
+  bigName.textContent = '★ ' + p.id + ' ★';
+
+  /* a random Korean name from that player's two, never the one just shown */
   if (!o.keepName) last.name = pickIdx(p.names.length, last.name);
   if (last.name < 0) last.name = 0;
   const shownName = p.names[last.name];
-  bigName.textContent = '★ ' + shownName + ' ★';
 
   /* a random cheer + luck line for that player, never the one just shown */
   last.quote = pickIdx(p.quotes.length, last.quote);
   cheer.textContent = '';
+  const line = document.createElement('span');
+  line.className = 'cq';
   const nm = document.createElement('span');
   nm.className = 'cn';
   nm.textContent = shownName;
-  cheer.appendChild(nm);
-  cheer.appendChild(document.createTextNode(' · ' + p.quotes[last.quote]));
+  line.appendChild(nm);
+  line.appendChild(document.createTextNode(' · ' + p.quotes[last.quote]));
+  cheer.appendChild(line);
   cheer.classList.remove('flash');
   void cheer.offsetWidth;
   cheer.classList.add('flash');
@@ -415,9 +420,10 @@ charBtns.forEach((btn) => {
   bub.textContent = 'HI!';
   btn.appendChild(bub);
 
+  /* ROSTER only opens that player's card — the ★ Dplus Kia ★ window
+     (portrait, ★ English name ★, quote) stays exactly as it is. */
   btn.addEventListener('click', () => {
     const i = Number(btn.dataset.i);
-    showPlayer(i, { hop: true });
 
     bub.textContent = BUBS[Math.floor(Math.random() * BUBS.length)];
     bub.classList.remove('on');
@@ -609,18 +615,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=28';
-const PAUSE_ICON = 'assets/icon_pause.png?v=28';
+const PLAY_ICON = 'assets/icon_play.png?v=29';
+const PAUSE_ICON = 'assets/icon_pause.png?v=29';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=28',
-  2: 'assets/icon_repeat_one.png?v=28',
-  0: 'assets/icon_repeat_off.png?v=28',
+  1: 'assets/icon_repeat_all.png?v=29',
+  2: 'assets/icon_repeat_one.png?v=29',
+  0: 'assets/icon_repeat_off.png?v=29',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=28', on: 'assets/icon_shuffle_on.png?v=28' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=28',    on: 'assets/icon_prev_on.png?v=28' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=28',    on: 'assets/icon_next_on.png?v=28' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=29', on: 'assets/icon_shuffle_on.png?v=29' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=29',    on: 'assets/icon_prev_on.png?v=29' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=29',    on: 'assets/icon_next_on.png?v=29' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');

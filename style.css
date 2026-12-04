@@ -72,11 +72,11 @@ button{font:inherit;color:inherit}
 /* ---------- brand ---------- */
 .brand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0}
 .brand h1{
-  font-family:var(--px);font-size:16px;line-height:1.4;margin:0;
+  font-family:var(--px);font-size:16px;line-height:22px;margin:0;
   letter-spacing:.5px;
 }
 .brand p{
-  font-family:var(--px);font-size:7px;letter-spacing:.6px;margin:8px 0 0;color:var(--deep);
+  font-family:var(--px);font-size:7px;line-height:11px;letter-spacing:.6px;margin:8px 0 0;color:var(--deep);
 }
 .dk{height:34px;width:auto;display:block}
 
@@ -85,7 +85,7 @@ button{font:inherit;color:inherit}
 .dicon{
   background:none;border:0;padding:2px;cursor:pointer;touch-action:manipulation;
 }
-.dicon img{height:33px;width:auto;transition:transform .12s steps(3)}
+.dicon img{display:block;height:33px;width:auto;transition:transform .12s steps(3)}
 .dicon:hover img,.dicon:active img{transform:translateY(-3px)}
 
 /* ---------- window chrome ---------- */
@@ -150,7 +150,7 @@ button{font:inherit;color:inherit}
 .wbody .start{display:block;margin:0 auto}
 
 .btn{
-  font-family:var(--px);font-size:11px;letter-spacing:1px;
+  font-family:var(--px);font-size:11px;line-height:16px;letter-spacing:1px;
   color:var(--ink);background:var(--body);
   border:2px solid var(--ink);
   box-shadow:inset 0 0 0 2px var(--white),3px 3px 0 var(--ink);
@@ -161,22 +161,39 @@ button{font:inherit;color:inherit}
 .cheer{
   position:relative;
   display:flex;align-items:center;justify-content:center;
-  height:48px;margin:11px 0 0;padding:5px 8px;
-  text-align:center;word-break:keep-all;overflow:hidden;
-  font-family:var(--kr);font-size:11.5px;line-height:1.4;letter-spacing:-.1px;
+  min-height:54px;margin:13px 0 0;padding:8px 10px;
+  text-align:center;word-break:keep-all;overflow-wrap:break-word;
+  font-family:var(--kr);font-size:11.5px;line-height:17px;letter-spacing:-.1px;
   color:var(--ink);
   background:var(--white);
   border:2px solid var(--ink);
   box-shadow:inset 0 0 0 2px var(--mid);
 }
-/* little pixel tail up toward the ★ name ★ */
+.cheer .cq{display:inline;max-width:100%;text-wrap:balance}
+.cheer .cn{color:#D2768F}
+/* little pixel pointer up toward the ★ name ★ — a white tail with a 2px ink
+    outline, drawn as 2px box-shadow blocks so every pixel lands on the grid.
+    Its mouth is painted white over the top border and the inner mint ring, so
+    the tail opens into the box: no gap, no notch, no stray pixel. */
 .cheer::before{
-  content:"";position:absolute;left:50%;top:-7px;margin-left:-4px;
-  width:8px;height:8px;background:var(--white);
-  border-left:2px solid var(--ink);border-top:2px solid var(--ink);
+  content:"";position:absolute;left:50%;top:-8px;margin-left:-6px;
+  width:2px;height:2px;background:none;
+  box-shadow:
+    /* tip (4px wide) */
+    4px 0 0 0 var(--ink), 6px 0 0 0 var(--ink),
+    /* shoulders */
+    2px 2px 0 0 var(--ink), 8px 2px 0 0 var(--ink),
+    4px 2px 0 0 var(--white), 6px 2px 0 0 var(--white),
+    /* base, on the border line */
+    0 4px 0 0 var(--ink), 10px 4px 0 0 var(--ink),
+    2px 4px 0 0 var(--white), 4px 4px 0 0 var(--white),
+    6px 4px 0 0 var(--white), 8px 4px 0 0 var(--white),
+    /* mouth: open through the ink border and the mint ring */
+    2px 6px 0 0 var(--white), 4px 6px 0 0 var(--white),
+    6px 6px 0 0 var(--white), 8px 6px 0 0 var(--white),
+    2px 8px 0 0 var(--white), 4px 8px 0 0 var(--white),
+    6px 8px 0 0 var(--white), 8px 8px 0 0 var(--white);
 }
-.cheer .cn{color:#D2768F;
-  margin-right:1px}
 .cheer.flash{animation:flash .5s steps(2)}
 @keyframes flash{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
 
