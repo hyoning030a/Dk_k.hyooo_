@@ -99,7 +99,8 @@ button{font:inherit;color:inherit}
 }
 #btn-gacha img{
   display:block;width:48px;height:56px;
-  image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-rendering:crisp-edges;
+  image-rendering:-moz-crisp-edges;image-rendering:crisp-edges;
+  image-rendering:pixelated;
   transition:transform .12s steps(3);
 }
 #btn-gacha:hover img,#btn-gacha:active img{transform:translateY(-3px)}
