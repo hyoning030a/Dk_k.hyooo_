@@ -86,7 +86,6 @@ button{font:inherit;color:inherit}
   background:none;border:0;padding:2px;cursor:pointer;touch-action:manipulation;
 }
 .dicon img{height:33px;width:auto;transition:transform .12s steps(3)}
-.dicon span{font-family:var(--px);font-size:7px;color:var(--ink);letter-spacing:.2px}
 .dicon:hover img,.dicon:active img{transform:translateY(-3px)}
 
 /* ---------- window chrome ---------- */
@@ -160,9 +159,24 @@ button{font:inherit;color:inherit}
 .btn:hover{background:var(--soft)}
 .btn:active{transform:translate(2px,2px);box-shadow:inset 0 0 0 2px var(--white),1px 1px 0 var(--ink)}
 .cheer{
-  min-height:22px;margin:10px 0 0;text-align:center;
-  font-family:var(--px);font-size:8px;letter-spacing:.8px;color:var(--deep);
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  height:48px;margin:11px 0 0;padding:5px 8px;
+  text-align:center;word-break:keep-all;overflow:hidden;
+  font-family:var(--kr);font-size:11.5px;line-height:1.4;letter-spacing:-.1px;
+  color:var(--ink);
+  background:var(--white);
+  border:2px solid var(--ink);
+  box-shadow:inset 0 0 0 2px var(--mid);
 }
+/* little pixel tail up toward the ★ name ★ */
+.cheer::before{
+  content:"";position:absolute;left:50%;top:-7px;margin-left:-4px;
+  width:8px;height:8px;background:var(--white);
+  border-left:2px solid var(--ink);border-top:2px solid var(--ink);
+}
+.cheer .cn{color:#D2768F;
+  margin-right:1px}
 .cheer.flash{animation:flash .5s steps(2)}
 @keyframes flash{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
 
@@ -406,12 +420,11 @@ button{font:inherit;color:inherit}
   .dk{width:65px;height:41px}
   .deskicons{position:absolute;right:38px;top:44px;margin:0}
   .dicon img{height:66px}
-  .dicon span{font-size:7px}
 
   .win{position:absolute;width:var(--w);left:var(--x);top:var(--y);margin:0}
   #win-doran{--x:38px;--y:96px;--w:300px}
   #win-chat{--x:470px;--y:56px;--w:380px}
-  #win-lineup{--x:38px;--y:422px;--w:410px}
+  #win-lineup{--x:38px;--y:452px;--w:410px}
   #win-music{--x:470px;--y:590px;--w:560px}
   #win-gallery{--x:250px;--y:60px;--w:580px;z-index:30}
   #win-gallery[hidden]{display:none}
@@ -468,14 +481,5 @@ button{font:inherit;color:inherit}
 .deco{display:none}
 @media (min-width:900px){
   .deco{display:block;position:absolute;right:64px;top:330px;width:120px;text-align:center}
-  .deco-bubble{
-    display:inline-block;position:relative;
-    background:var(--white);border:2px solid var(--ink);
-    padding:6px 8px;line-height:0;
-  }
-  .deco-bubble::after{
-    content:"";position:absolute;left:8px;bottom:-10px;width:8px;height:8px;
-    background:var(--white);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);
-  }
   .deco-star{display:block;margin-top:26px;font-family:var(--px);font-size:12px;color:var(--title)}
 }
