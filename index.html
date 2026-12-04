@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@K.hyooo_ · MINT RETRO OS</title>
+<meta name="description" content="@K.hyooo_ 의 민트 레트로 픽셀 OS — 디플러스 기아 다섯 선수가 사는 작은 화면.">
+<meta name="theme-color" content="#E2FFFD">
+<meta property="og:title" content="@K.hyooo_ · MINT RETRO OS">
+<meta property="og:description" content="민트색 픽셀 OS. START를 눌러 봐.">
+<meta property="og:image" content="https://hyoning030a.github.io/Dk_k.hyooo_/assets/art.jpg">
+<meta property="og:url" content="https://hyoning030a.github.io/Dk_k.hyooo_/">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/folder.png">
+<link rel="preload" href="fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <span class="sp sp1"></span><span class="sp sp2"></span><span class="sp sp3"></span>
+  <span class="sp sp4"></span><span class="sp sp5"></span><span class="sp sp6"></span>
+  <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+  <span class="dot d4"></span><span class="dot d5"></span>
+</div>
+
+<main class="stage" id="stage">
+
+  <header class="brand">
+    <div class="brand-txt">
+      <h1>@K.hyooo_</h1>
+      <p>DPLUS KIA · MINT OS 1.1</p>
+    </div>
+    <img class="dk" src="assets/dk.png" alt="DK" width="90" height="52">
+  </header>
+
+  <div class="deskicons">
+    <button class="dicon" id="open-folder" type="button">
+      <img src="assets/folder.png" alt="" width="98" height="66">
+      <span>@k.hyooo_</span>
+    </button>
+  </div>
+
+  <!-- ===== DPLUS KIA ===== -->
+  <section class="win" id="win-doran" data-name="★ Dplus Kia ★">
+    <div class="tb">
+      <span class="tb-t">★ Dplus Kia ★</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+    </div>
+    <div class="wbody">
+      <button class="portrait" id="portrait-btn" type="button" aria-label="지금 선택된 선수 프로필 보기">
+        <img id="portrait" src="assets/doran_big.png" alt="Doran" width="85" height="95">
+      </button>
+      <p class="big" id="big-name">★ Doran ★</p>
+      <button class="btn start" id="start-btn" type="button">START</button>
+      <p class="cheer" id="cheer" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ===== ROSTER ===== -->
+  <section class="win" id="win-lineup" data-name="ROSTER">
+    <div class="tb">
+      <span class="tb-t">ROSTER</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+    </div>
+    <div class="wbody">
+      <div class="lineup" id="lineup">
+        <button class="char" type="button" data-i="0" aria-label="Doran 프로필 보기">
+          <img src="assets/char_doran.png" alt="Doran" width="92" height="95">
+        </button>
+        <button class="char" type="button" data-i="1" aria-label="Kanavi 프로필 보기">
+          <img src="assets/char_lilac.png" alt="Kanavi" width="88" height="89">
+        </button>
+        <button class="char" type="button" data-i="2" aria-label="ShowMaker 프로필 보기">
+          <img src="assets/char_kitty.png" alt="ShowMaker" width="93" height="98">
+        </button>
+        <button class="char" type="button" data-i="3" aria-label="Smash 프로필 보기">
+          <img src="assets/char_mocha.png" alt="Smash" width="97" height="89">
+        </button>
+        <button class="char" type="button" data-i="4" aria-label="Delight 프로필 보기">
+          <img src="assets/char_panda.png" alt="Delight" width="83" height="92">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAT / GUESTBOOK ===== -->
+  <section class="win" id="win-chat" data-name="CHAT">
+    <div class="tb">
+      <span class="tb-t">CHAT</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+    </div>
+    <div class="wbody">
+      <div class="chat">
+        <p class="gb-head">
+          <span class="gb-t">★ GUESTBOOK ★</span>
+          <span class="gb-count" id="gb-count">응원 3</span>
+        </p>
+        <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <input class="gb-name" id="name-input" type="text" maxlength="10"
+                 placeholder="닉네임 (선택)" aria-label="닉네임" enterkeyhint="next">
+          <div class="gb-row">
+            <span class="plus" aria-hidden="true">+</span>
+            <input class="gb-text" id="chat-input" type="text" maxlength="80"
+                   placeholder="응원 한마디 남겨줘" aria-label="응원 메시지" enterkeyhint="send">
+            <button class="send" type="submit" aria-label="응원 남기기">
+              <svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true" shape-rendering="crispEdges">
+                <path fill="currentColor" d="M6 1l5 5H8v5H4V6H1z"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MUSIC ===== -->
+  <section class="win" id="win-music" data-name="MUSIC">
+    <div class="tb">
+      <span class="tb-t">MUSIC</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+    </div>
+    <div class="wbody">
+      <div class="player">
+        <div class="row-top">
+          <button class="note" id="note-btn" type="button" aria-label="음악 켜기">
+            <img src="assets/icon_note.png" alt="" width="38" height="38">
+          </button>
+          <div class="track">
+            <div class="pbar"><i id="pfill"></i></div>
+            <p class="tname"><span id="tname">MINT DREAM</span><span class="tnum" id="tnum">01/03</span></p>
+          </div>
+        </div>
+        <div class="row-ctrl">
+          <button class="ico" id="btn-shuffle" type="button" aria-label="셔플">
+            <img src="assets/icon_shuffle.png" alt="" width="26" height="23">
+          </button>
+          <button class="ico" id="btn-prev" type="button" aria-label="이전 곡">
+            <img src="assets/icon_prev.png" alt="" width="17" height="17">
+          </button>
+          <button class="ico play" id="btn-play" type="button" aria-label="재생" aria-pressed="false">
+            <img src="assets/icon_center.png" alt="" width="23" height="23" id="play-img">
+            <svg class="pauseglyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" shape-rendering="crispEdges">
+              <rect x="2" y="1" width="3" height="10" fill="#EDFFFF"/>
+              <rect x="7" y="1" width="3" height="10" fill="#EDFFFF"/>
+            </svg>
+          </button>
+          <button class="ico" id="btn-next" type="button" aria-label="다음 곡">
+            <img src="assets/icon_next.png" alt="" width="17" height="17">
+          </button>
+          <button class="ico rep" id="btn-repeat" type="button" aria-label="반복재생: 전체 반복" aria-pressed="true" data-mode="1">
+            <svg class="repglyph" viewBox="0 0 14 10" width="28" height="20" aria-hidden="true" shape-rendering="crispEdges">
+              <g fill="currentColor">
+                <rect x="2" y="1" width="8" height="2"/>
+                <rect x="9" y="3" width="2" height="3"/>
+                <rect x="4" y="7" width="8" height="2"/>
+                <rect x="3" y="4" width="2" height="3"/>
+                <path d="M10 0L13 2.5L10 5Z"/>
+                <path d="M4 5L1 7.5L4 10Z"/>
+              </g>
+            </svg>
+            <span class="rep1" aria-hidden="true">1</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="win" id="win-gallery" data-name="@k.hyooo_" hidden>
+    <div class="tb">
+      <span class="tb-t">@k.hyooo_</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+      <button class="xbtn" id="close-gallery" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="wbody">
+      <figure class="gframe">
+        <img src="assets/art.jpg" alt="@k.hyooo_ 가 직접 그린 민트색 픽셀 오리지널 아트 — 창문, 다섯 캐릭터, START 버튼과 음악 플레이어" width="800" height="645">
+      </figure>
+      <figcaption>
+        <p class="cap">효은님이 직접 그린 오리지널 픽셀 아트</p>
+        <p class="meta">IMG_0838 · 800×645 · @K.hyooo_ · DPLUS KIA</p>
+      </figcaption>
+    </div>
+  </section>
+
+  <div class="deco" aria-hidden="true">
+    <div class="deco-bubble">
+      <svg viewBox="0 0 9 8" width="18" height="16">
+        <path fill="#71B5B4" d="M1 0h2v1h3V0h2v1h1v3H8v1H7v1H6V5H3v1H2V5H1V4H0V1h1z"/>
+      </svg>
+    </div>
+    <span class="deco-star">★</span>
+  </div>
+
+  <footer class="foot">
+    <span>made with <svg class="heart" viewBox="0 0 7 6" width="7" height="6" aria-hidden="true"><path fill="#F4B8CB" d="M1 0h2v1h2V0h2v1h1v2H7v1H6v1H5v1H4v1H3V5H2V4H1V3H0V2h1z"/></svg> for @K.hyooo_</span>
+    <span>click · tap · drag</span>
+  </footer>
+</main>
+
+<div class="taskbar">
+  <button class="tb-start" id="tb-start" type="button" aria-haspopup="true" aria-expanded="false">
+    <span class="star">★</span> DPLUS KIA
+  </button>
+  <button class="tb-now" id="tb-now" type="button" aria-label="음악 재생/정지">
+    <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="tb-name">MINT DREAM</span>
+  </button>
+  <span class="tb-clock" id="clock">--:--</span>
+</div>
+
+<nav class="startmenu" id="startmenu" hidden aria-label="시작 메뉴">
+  <p class="sm-t">★ START MENU</p>
+  <button data-win="win-doran" type="button">★ DPLUS KIA ★</button>
+  <button data-win="win-lineup" type="button">ROSTER</button>
+  <button data-win="win-chat" type="button">CHAT</button>
+  <button data-win="win-music" type="button">MUSIC</button>
+  <button data-win="win-gallery" type="button">@k.hyooo_</button>
+  <button id="sm-reset" type="button" class="sm-reset">방명록 비우기</button>
+</nav>
+
+<!-- ===== PLAYER PROFILE CARD ===== -->
+<div class="modal" id="profile-modal" hidden>
+  <div class="pmodal" role="dialog" aria-modal="true" aria-labelledby="pcard-title">
+    <div class="tb">
+      <span class="tb-t" id="pcard-title">PLAYER CARD</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+      <button class="xbtn" id="profile-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="wbody pcard">
+      <div class="pcard-top">
+        <div class="pava"><img id="pcard-img" src="assets/doran_big.png" alt="" width="80" height="88"></div>
+        <div class="pcard-id">
+          <p class="pcard-nick" id="pcard-nick">★ Doran ★</p>
+          <p class="pcard-pos" id="pcard-pos">탑 · TOP</p>
+        </div>
+      </div>
+      <dl class="prows">
+        <div class="prow"><dt>이름</dt><dd id="pcard-real">최현준</dd></div>
+        <div class="prow"><dt>ID</dt><dd id="pcard-idv">Doran</dd></div>
+        <div class="prow"><dt>생일</dt><dd id="pcard-bday">2000.07.22</dd></div>
+        <div class="prow"><dt>포지션</dt><dd id="pcard-pos2">탑 (TOP)</dd></div>
+        <div class="prow"><dt>데뷔일</dt><dd id="pcard-debut">2019.07.20</dd></div>
+      </dl>
+      <p class="pcard-foot" id="pcard-foot">DPLUS KIA · 2019 LCK 서머 데뷔</p>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=20"></script>
+</body>
+</html>
