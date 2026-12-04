@@ -211,35 +211,35 @@ const PLAYERS = [
     nick: 'Doran', real: '최현준', id: 'Doran',
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=22', chip: 'assets/roster_doran.png?v=22',
+    big: 'assets/big_doran.png?v=23', chip: 'assets/roster_doran.png?v=23',
     cheer: 'FIGHTING!',
   },
   {
     nick: 'Kanavi', real: '서진혁', id: 'Kanavi',
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=22', chip: 'assets/roster_kanavi.png?v=22',
+    big: 'assets/big_kanavi.png?v=23', chip: 'assets/roster_kanavi.png?v=23',
     cheer: 'HI!',
   },
   {
     nick: 'ShowMaker', real: '허수', id: 'ShowMaker',
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=22', chip: 'assets/roster_showmaker.png?v=22',
+    big: 'assets/big_showmaker.png?v=23', chip: 'assets/roster_showmaker.png?v=23',
     cheer: 'DKSSD',
   },
   {
     nick: 'Smash', real: '신금재', id: 'Smash',
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=22', chip: 'assets/roster_smash.png?v=22',
+    big: 'assets/big_smash.png?v=23', chip: 'assets/roster_smash.png?v=23',
     cheer: '♥ ♥ ♥',
   },
   {
     nick: 'Delight', real: '유환중', id: 'Delight',
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=22', chip: 'assets/roster_delight.png?v=22',
+    big: 'assets/big_delight.png?v=23', chip: 'assets/roster_delight.png?v=23',
     cheer: 'MINT!',
   },
 ];
@@ -527,6 +527,9 @@ const pfill = $('#pfill');
 const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
+const playImg = $('#play-img');
+const PLAY_ICON = 'assets/icon_play.png?v=23';
+const PAUSE_ICON = 'assets/icon_pause.png?v=23';
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const tbName = $('#tb-name');
@@ -645,6 +648,10 @@ function startFrame() {
 function uiMusic() {
   playBtn.setAttribute('aria-pressed', String(playing));
   playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+  if (playImg) {
+    const src = playing ? PAUSE_ICON : PLAY_ICON;
+    if (playImg.getAttribute('src') !== src) playImg.setAttribute('src', src);
+  }
   noteBtn.classList.toggle('on', playing);
   eq.classList.toggle('on', playing);
   if (!playing) {

@@ -85,7 +85,7 @@ button{font:inherit;color:inherit}
 .dicon{
   background:none;border:0;padding:2px;cursor:pointer;touch-action:manipulation;
 }
-.dicon img{height:38px;width:auto;transition:transform .12s steps(3)}
+.dicon img{height:33px;width:auto;transition:transform .12s steps(3)}
 .dicon span{font-family:var(--px);font-size:7px;color:var(--ink);letter-spacing:.2px}
 .dicon:hover img,.dicon:active img{transform:translateY(-3px)}
 
@@ -285,7 +285,7 @@ button{font:inherit;color:inherit}
   background:var(--body);border:2px solid var(--white);
   box-shadow:0 0 0 2px var(--mid);cursor:pointer;touch-action:manipulation;
 }
-.note img{width:30px;height:30px;opacity:.9}
+.note img{width:38px;height:38px;opacity:.9}
 .note.on img{animation:notepulse .9s steps(2) infinite}
 @keyframes notepulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .track{flex:1;min-width:0}
@@ -310,21 +310,17 @@ button{font:inherit;color:inherit}
 }
 .ico.play:hover{background:var(--soft)}
 .ico.play:active{transform:translate(1px,1px)}
-.ico.play img{width:23px;height:23px}
-.ico.play .pauseglyph{display:none}
-.ico.play[aria-pressed="true"] img{display:none}
-.ico.play[aria-pressed="true"] .pauseglyph{display:block}
+.ico.play img{width:21px;height:21px}
 .ico.off{opacity:.45}
 
 /* repeat (rightmost) */
 .ico.rep{position:relative}
-.ico.rep .repglyph{display:block;color:var(--deep)}
+.ico.rep img{display:block;width:21px;height:21px}
 .ico.rep[aria-pressed="true"]{
   background:var(--soft);border-color:var(--ink);
   box-shadow:inset 0 0 0 1px var(--white);
 }
 .ico.rep[aria-pressed="false"]{opacity:.4}
-.ico.rep[aria-pressed="false"] .repglyph{color:#6EA5A4}
 .rep1{
   display:none;position:absolute;right:0;bottom:-1px;
   font-family:var(--px);font-size:6px;line-height:1;letter-spacing:0;
@@ -415,20 +411,20 @@ button{font:inherit;color:inherit}
   .brand{position:absolute;left:38px;top:6px;justify-content:flex-start;gap:16px;padding:0}
   .brand h1{font-size:22px}
   .brand p{font-size:8px}
-  .dk{height:40px}
+  .dk{width:65px;height:41px}
   .deskicons{position:absolute;right:38px;top:44px;margin:0}
-  .dicon img{height:52px}
+  .dicon img{height:66px}
   .dicon span{font-size:7px}
 
   .win{position:absolute;width:var(--w);left:var(--x);top:var(--y);margin:0}
   #win-doran{--x:38px;--y:96px;--w:300px}
-  #win-chat{--x:374px;--y:56px;--w:380px}
-  #win-lineup{--x:38px;--y:442px;--w:300px}
-  #win-music{--x:374px;--y:604px;--w:560px}
+  #win-chat{--x:470px;--y:56px;--w:380px}
+  #win-lineup{--x:38px;--y:422px;--w:410px}
+  #win-music{--x:470px;--y:590px;--w:560px}
   #win-gallery{--x:250px;--y:60px;--w:580px;z-index:30}
   #win-gallery[hidden]{display:none}
 
-  #win-lineup .lineup{padding-top:8px;min-height:0;gap:0;--chip:50px}
+  #win-lineup .lineup{padding-top:8px;min-height:0;gap:0;--chip:70px}
 
   .msgs{max-height:238px;min-height:196px}
   .foot{position:absolute;left:40px;bottom:6px;right:40px;font-size:7px}
