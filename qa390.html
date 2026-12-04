@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>390x844 preview</title>
+<style>
+  html,body{margin:0;padding:0;background:#2b3a3d}
+  .frame{width:390px;height:844px;border:0;display:block;background:#E2FFFD}
+</style>
+</head>
+<body>
+<iframe class="frame" id="f" title="preview"></iframe>
+<script>
+  var f = document.getElementById('f');
+  window.__errs = [];
+  var hooked = false;
+  function bust() { f.src = './index.html?preview=' + Date.now() + Math.random(); }
+  f.addEventListener('load', function () {
+    if (!hooked) {
+      hooked = true;
+      try {
+        f.contentWindow.addEventListener('error', function (e) {
+          window.__errs.push('error: ' + (e.message || e.type));
+        });
+        f.contentWindow.addEventListener('unhandledrejection', function (e) {
+          window.__errs.push('rejection: ' + e.reason);
+        });
+      } catch (err) {
+        window.__errs.push('hook failed: ' + err.message);
+      }
+      bust();
+    }
+  });
+  bust();
+</script>
+</body>
+</html>
