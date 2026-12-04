@@ -882,7 +882,7 @@ function drawCharm(p, im, k) {
   if (lowLuck) {
     box(c, PAL.ink, 200, 588, 82, 26);
     box(c, PAL.pink, 203, 591, 76, 20);
-    txt(c, '주의', '14px ' + F_K, PAL.white, 241, 601);
+    txt(c, '주의', '16px ' + F_K, PAL.white, 241, 602);
   }
   txt(c, k.pct + '%', '26px ' + F_X, lowLuck ? PAL.pink : PAL.ink, 632, 604, 'right');
   box(c, PAL.ink, 88, 620, 544, 32);
