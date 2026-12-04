@@ -2121,14 +2121,14 @@ function gmDrawTexts(c) {
   c.save();
   c.textAlign = 'center';
   c.textBaseline = 'alphabetic';
-  c.font = '8px "Press Start 2P", monospace';
+  c.font = '10px "Press Start 2P", monospace';
   gm.pops.forEach((p) => {
     const k = Math.min(1, p.t / p.life);
     const y = Math.round(p.y - k * 28);
     const a = k > 0.68 ? (1 - k) / 0.32 : 1;
     c.globalAlpha = Math.max(0, Math.min(1, a));
     c.fillStyle = '#1B2E33';
-    c.fillText(p.text, Math.round(p.x) + 1, y + 2);
+    c.fillText(p.text, Math.round(p.x) + 2, y + 2);
     c.fillStyle = p.color;
     c.fillText(p.text, Math.round(p.x), y);
   });
