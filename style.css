@@ -609,7 +609,7 @@ button{font:inherit;color:inherit}
   border:2px solid var(--ink);box-shadow:0 0 0 2px var(--mid);
   display:grid;place-items:center;
 }
-#photo-img,#gacha-img{
+#photo-img,#gacha-img,#brag-img{
   display:block;width:100%;height:auto;
   max-height:min(58vh,560px);
   object-fit:contain;
@@ -626,7 +626,7 @@ button{font:inherit;color:inherit}
 .pho-acts{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:10px 0 2px}
 .pho-acts .btn{font-size:10px;padding:8px 12px}
 @media (max-height:700px){
-  #photo-img,#gacha-img{max-height:min(52vh,460px)}
+  #photo-img,#gacha-img,#brag-img{max-height:min(52vh,460px)}
   .pho-hint{margin-top:7px}
 }
 
@@ -739,6 +739,21 @@ button{font:inherit;color:inherit}
 .gm-best-badge[hidden]{display:none}
 @keyframes gmbest{0%,100%{opacity:1}50%{opacity:.45}}
 .gm-quote{margin:0;max-width:252px;font-size:11.5px;line-height:1.55;color:#3F7C7B;word-break:keep-all}
+
+/* 🔄 다시 하기 · 📸 자랑하기 — the two end buttons share one crisp row so they
+   stay inside the 320px board on a 390px phone and on desktop */
+.gm-end-acts{
+  display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;
+  gap:8px;margin-top:2px;
+}
+.gm-end-acts .btn{
+  margin-top:0;white-space:nowrap;
+  display:flex;align-items:center;justify-content:center;
+  padding:9px 10px;
+}
+#gm-brag{background:var(--pink)}
+#gm-brag:hover{background:#F9D2DE}
+#gm-brag:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
 
 /* ◀ ▶ backup buttons */
 .gm-ctrl{

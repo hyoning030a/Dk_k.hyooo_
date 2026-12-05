@@ -214,7 +214,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=40', chip: 'assets/roster_doran.png?v=40',
+    big: 'assets/big_doran.png?v=41', chip: 'assets/roster_doran.png?v=41',
     quotes: [
       '오늘도 탑처럼 든든하게 버텨줘',
       '천천히 가도 괜찮아, 네 페이스대로',
@@ -239,7 +239,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=40', chip: 'assets/roster_kanavi.png?v=40',
+    big: 'assets/big_kanavi.png?v=41', chip: 'assets/roster_kanavi.png?v=41',
     quotes: [
       '정글처럼 넓은 마음으로 힘내',
       '네가 가는 곳마다 길이 열릴 거야',
@@ -264,7 +264,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=40', chip: 'assets/roster_showmaker.png?v=40',
+    big: 'assets/big_showmaker.png?v=41', chip: 'assets/roster_showmaker.png?v=41',
     quotes: [
       '한가운데서 오늘도 빛나줘',
       '무대 위에서처럼 당당하게!',
@@ -289,7 +289,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=40', chip: 'assets/roster_smash.png?v=40',
+    big: 'assets/big_smash.png?v=41', chip: 'assets/roster_smash.png?v=41',
     quotes: [
       '너의 한 발이 오늘을 바꿀 거야',
       '젊음이 최고의 무기야, 힘내!',
@@ -314,7 +314,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=40', chip: 'assets/roster_delight.png?v=40',
+    big: 'assets/big_delight.png?v=41', chip: 'assets/roster_delight.png?v=41',
     quotes: [
       '기분 좋은 일만 가득하길!',
       '네 곁엔 언제나 응원이 있어',
@@ -1221,18 +1221,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=40';
-const PAUSE_ICON = 'assets/icon_pause.png?v=40';
+const PLAY_ICON = 'assets/icon_play.png?v=41';
+const PAUSE_ICON = 'assets/icon_pause.png?v=41';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=40',
-  2: 'assets/icon_repeat_one.png?v=40',
-  0: 'assets/icon_repeat_off.png?v=40',
+  1: 'assets/icon_repeat_all.png?v=41',
+  2: 'assets/icon_repeat_one.png?v=41',
+  0: 'assets/icon_repeat_off.png?v=41',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=40', on: 'assets/icon_shuffle_on.png?v=40' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=40',    on: 'assets/icon_prev_on.png?v=40' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=40',    on: 'assets/icon_next_on.png?v=40' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=41', on: 'assets/icon_shuffle_on.png?v=41' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=41',    on: 'assets/icon_prev_on.png?v=41' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=41',    on: 'assets/icon_next_on.png?v=41' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
@@ -1853,6 +1853,8 @@ const gm = {
   raf: 0, last: 0, paused: false,
 };
 let gmBackFocus = null;
+let gmWasNewBest = false;   /* the record card's NEW BEST! sticker follows this run */
+let gmEndQuote = '';        /* the same line the game-over overlay shows */
 
 try {
   const saved = Number(localStorage.getItem(GM_BEST_KEY));
@@ -2279,6 +2281,8 @@ function gmLoop(ts) {
 function gmStart() {
   gm.state = 'play';
   gm.score = 0;
+  gmWasNewBest = false;
+  gmEndQuote = '';
   gm.timeLeft = GM_SECONDS;
   gm.items = [];
   gm.pops = [];
@@ -2317,8 +2321,10 @@ function gmEnd() {
   }
   gmFinalEl.textContent = String(gm.score);
   gmNewBestEl.hidden = !isBest;
+  gmWasNewBest = isBest;
   const quotes = PLAYERS[gm.player].quotes;
-  gmQuoteEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+  gmEndQuote = quotes[Math.floor(Math.random() * quotes.length)];
+  gmQuoteEl.textContent = gmEndQuote;
   gmEndOv.hidden = false;
   gmHud();
   gmDraw();
@@ -2360,6 +2366,7 @@ function openGame() {
 
 function closeGame() {
   if (gmModal.hidden) return;
+  if (!bragModal.hidden) closeBrag();
   gm.state = 'ready';
   if (gm.raf) cancelAnimationFrame(gm.raf);
   gm.raf = 0;
@@ -2512,6 +2519,218 @@ gmSoundEl.addEventListener('click', () => {
 
 $('#gm-start').addEventListener('click', gmStart);
 $('#gm-again').addEventListener('click', gmStart);
+
+/* =====================================================================
+   ★ GAME RECORD CARD ★  —  📸 자랑하기 (720×1000 canvas)
+   Same mint retro OS window as the lucky photocard: the 105×105 portrait
+   lands at exactly 3× (315×315) with imageSmoothingEnabled = false, so the
+   saved PNG stays razor sharp on a retina phone.
+   ===================================================================== */
+const GM_RANKS = [
+  { min: 700, title: '★ STAR LEGEND ★' },
+  { min: 500, title: '★ STAR MASTER ★' },
+  { min: 300, title: '★ STAR CHALLENGER ★' },
+  { min: -Infinity, title: '★ STAR ROOKIE ★' },
+];
+function gmRank(score) {
+  for (let i = 0; i < GM_RANKS.length; i++) if (score >= GM_RANKS[i].min) return GM_RANKS[i].title;
+  return GM_RANKS[GM_RANKS.length - 1].title;
+}
+
+/* the card's date is always the Seoul date, whatever the phone's clock zone */
+function seoulStamp() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(new Date());
+    const get = (t) => (parts.find((p) => p.type === t) || {}).value;
+    const y = get('year'); const m = get('month'); const d = get('day');
+    if (y && m && d) return y + '.' + m + '.' + d;
+  } catch (_) { /* very old browser: fall back to the local date */ }
+  return dateStamp();
+}
+
+function drawGameCard(p, im, score, best, isNewBest, quote) {
+  const cv = document.createElement('canvas');
+  cv.width = PC_W;
+  cv.height = PC_H;
+  const c = cv.getContext('2d');
+  c.imageSmoothingEnabled = false;
+
+  /* ---- mint paper with a fine dot grid ---- */
+  box(c, PAL.paper, 0, 0, PC_W, PC_H);
+  c.fillStyle = '#CFEFEE';
+  for (let y = 10; y < PC_H; y += 20) {
+    for (let x = 10; x < PC_W; x += 20) c.fillRect(x, y, 2, 2);
+  }
+
+  /* ---- retro OS window: shadow, then ink → white → mid rings ---- */
+  box(c, 'rgba(27,46,51,0.10)', 36, 36, 672, 952);
+  box(c, PAL.ink, 24, 24, 672, 952);
+  box(c, PAL.white, 32, 32, 656, 936);
+  box(c, PAL.mid, 40, 40, 640, 920);
+  box(c, PAL.body, 48, 48, 624, 904);
+
+  /* ---- title bar ---- */
+  box(c, PAL.ink, 68, 72, 584, 84);
+  box(c, PAL.title, 72, 76, 576, 76);
+  box(c, '#8ACBC9', 72, 152, 576, 8);
+  txt(c, '★ CATCH THE STAR ★', '20px ' + F_X, PAL.ink, 88, 112, 'left');
+
+  /* three window dots, right aligned */
+  [PAL.green, PAL.yellow, PAL.red].forEach((col, i) => {
+    const x = 554 + i * 30;
+    box(c, PAL.ink, x, 99, 22, 22);
+    box(c, PAL.body, x + 4, 103, 14, 14);
+    box(c, col, x + 8, 107, 6, 6);
+  });
+
+  /* ---- RECORD CARD strip ---- */
+  txt(c, 'RECORD CARD', '12px ' + F_X, PAL.deep, 360, 178);
+
+  /* ---- portrait frame: 358² = 22 + 315 + 21, so the face sits on 3× ---- */
+  box(c, PAL.ink, 181, 196, 358, 358);
+  box(c, PAL.white, 187, 202, 346, 346);
+  box(c, PAL.mid, 195, 210, 330, 330);
+  box(c, PAL.soft, 203, 218, 315, 315);
+  if (im && im.naturalWidth) c.drawImage(im, 203, 218, 315, 315);
+
+  /* ---- ★ ENGLISH ID ★ ---- */
+  txt(c, '★ ' + p.id + ' ★', '32px ' + F_X, PAL.ink, 360, 580);
+
+  /* ---- giant SCORE panel + BEST stack ---- */
+  box(c, PAL.ink, 72, 612, 576, 142);
+  box(c, PAL.white, 78, 618, 564, 130);
+  txt(c, 'SCORE', '11px ' + F_X, PAL.deep, 94, 644, 'left');
+  txt(c, 'BEST', '9px ' + F_X, PAL.deep, 606, 644, 'right');
+  txt(c, String(best), '18px ' + F_X, PAL.deep, 606, 674, 'right');
+  txt(c, String(score), '58px ' + F_X, PAL.ink, 360, 710);
+
+  /* ---- NEW BEST! pink sticker on the panel's corner ---- */
+  if (isNewBest) {
+    box(c, PAL.ink, 452, 596, 196, 36);
+    box(c, PAL.pinkSoft, 456, 600, 188, 28);
+    txt(c, '★ NEW BEST! ★', '9px ' + F_X, PAL.ink, 550, 615);
+  }
+
+  /* ---- rank plate ---- */
+  box(c, PAL.ink, 72, 768, 576, 44);
+  box(c, PAL.white, 78, 774, 564, 32);
+  txt(c, gmRank(score), '16px ' + F_X, PAL.pink, 360, 791);
+
+  /* ---- character quote ---- */
+  box(c, PAL.ink, 72, 822, 576, 84);
+  box(c, PAL.mid, 76, 826, 568, 76);
+  box(c, PAL.white, 82, 832, 556, 64);
+  const line = quote || (p.quotes && p.quotes[0]) || '';
+  let qFont = '20px ' + F_K;
+  c.font = qFont;
+  let lines = wrapText(c, line, 500);
+  if (lines.length > 2) {
+    qFont = '17px ' + F_K;
+    c.font = qFont;
+    lines = wrapText(c, line, 500);
+  }
+  lines = lines.slice(0, 2);
+  const lh = 26;
+  const qMid = 864 - (lines.length - 1) * (lh / 2);
+  lines.forEach((ln, i) => txt(c, ln, qFont, PAL.ink, 360, qMid + i * lh));
+
+  /* ---- date · footer ---- */
+  txt(c, seoulStamp(), '14px ' + F_X, PAL.ink, 360, 926);
+  txt(c, 'DKSSD · MINT OS 1.1', '11px ' + F_X, PAL.deep, 360, 946);
+
+  return cv;
+}
+
+/* ---------------------------------------------------- preview + save/share */
+const bragModal = $('#brag-modal');
+const bragImg = $('#brag-img');
+const bragSave = $('#brag-save');
+const bragShare = $('#brag-share');
+const bragBtn = $('#gm-brag');
+let bragBlob = null;
+let bragFile = 'DKSSD_GAME.png';
+let bragFocus = null;
+let bragBusy = false;
+
+function canShareBrag(b) {
+  try {
+    if (!navigator.canShare || !window.File) return false;
+    return navigator.canShare({ files: [new File([b], bragFile, { type: 'image/png' })] });
+  } catch (_) { return false; }
+}
+
+function openBrag() {
+  if (bragBusy || gm.state !== 'over') return;
+  bragBusy = true;
+  const p = PLAYERS[gm.player];
+  const quote = gmEndQuote || (p.quotes && p.quotes[0]) || '';
+  bragFocus = document.activeElement;
+
+  Promise.all([fontsReady(), imgReady(cardImg[gm.player])]).then(() => {
+    const cv = drawGameCard(p, cardImg[gm.player], gm.score, gm.best, gmWasNewBest, quote);
+    bragFile = 'DKSSD_GAME_' + p.id + '_' + seoulStamp() + '.png';
+    bragBlob = null;
+    bragShare.hidden = true;
+
+    cv.toBlob((b) => {
+      bragBlob = b;
+      bragShare.hidden = !canShareBrag(b);
+    }, 'image/png');
+
+    bragImg.src = cv.toDataURL('image/png');
+    bragImg.alt = '게임 기록 자랑 카드 — ' + p.id + ' ' + gm.score + '점';
+
+    bragModal.hidden = false;
+    requestAnimationFrame(() => bragModal.classList.add('on'));
+    try { $('#brag-close').focus({ preventScroll: true }); } catch (_) {}
+    bragBusy = false;
+
+    blip(988, 0.07, 'square', 0.08);
+    setTimeout(() => blip(1319, 0.09, 'square', 0.07), 80);
+  });
+}
+
+function closeBrag() {
+  if (bragModal.hidden) return;
+  bragModal.classList.remove('on');
+  bragModal.hidden = true;
+  const back = bragFocus;
+  bragFocus = null;
+  if (back && back.focus) { try { back.focus({ preventScroll: true }); } catch (_) {} }
+}
+
+bragBtn.addEventListener('click', openBrag);
+$('#brag-close').addEventListener('click', closeBrag);
+bragModal.addEventListener('click', (e) => {
+  if (e.target === bragModal) closeBrag();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !bragModal.hidden) closeBrag();
+});
+
+bragSave.addEventListener('click', () => {
+  if (!bragBlob) return;
+  const url = URL.createObjectURL(bragBlob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = bragFile;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  blip(1046, 0.06, 'square', 0.09);
+});
+
+bragShare.addEventListener('click', () => {
+  if (!bragBlob) return;
+  try {
+    const file = new File([bragBlob], bragFile, { type: 'image/png' });
+    navigator.share({ files: [file], title: '★ CATCH THE STAR ★', text: '내 게임 기록 ' + gm.score + '점! ' + gmRank(gm.score) }).catch(() => {});
+  } catch (_) { /* no share sheet — the save button still works */ }
+});
 $('#sm-game').addEventListener('click', () => {
   closeSM();
   openGame();
