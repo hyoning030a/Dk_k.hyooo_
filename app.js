@@ -209,10 +209,12 @@ function blip(freq = 880, dur = 0.09, type = 'square', vol = 0.14) {
 const PLAYERS = [
   {
     nick: 'Doran', real: '최현준', id: 'Doran',
+    riotId: '어리고싶다#KR1',
+    opgg: 'https://op.gg/lol/summoners/kr/%EC%96%B4%EB%A6%AC%EA%B3%A0%EC%8B%B6%EB%8B%A4-KR1',
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=39', chip: 'assets/roster_doran.png?v=39',
+    big: 'assets/big_doran.png?v=40', chip: 'assets/roster_doran.png?v=40',
     quotes: [
       '오늘도 탑처럼 든든하게 버텨줘',
       '천천히 가도 괜찮아, 네 페이스대로',
@@ -232,10 +234,12 @@ const PLAYERS = [
   },
   {
     nick: 'Kanavi', real: '서진혁', id: 'Kanavi',
+    riotId: 'vinaka#KR1',
+    opgg: 'https://op.gg/lol/summoners/kr/vinaka-KR1',
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=39', chip: 'assets/roster_kanavi.png?v=39',
+    big: 'assets/big_kanavi.png?v=40', chip: 'assets/roster_kanavi.png?v=40',
     quotes: [
       '정글처럼 넓은 마음으로 힘내',
       '네가 가는 곳마다 길이 열릴 거야',
@@ -255,10 +259,12 @@ const PLAYERS = [
   },
   {
     nick: 'ShowMaker', real: '허수', id: 'ShowMaker',
+    riotId: 'DK ShowMaker#KR1',
+    opgg: 'https://op.gg/lol/summoners/kr/DK%20ShowMaker-KR1',
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=39', chip: 'assets/roster_showmaker.png?v=39',
+    big: 'assets/big_showmaker.png?v=40', chip: 'assets/roster_showmaker.png?v=40',
     quotes: [
       '한가운데서 오늘도 빛나줘',
       '무대 위에서처럼 당당하게!',
@@ -278,10 +284,12 @@ const PLAYERS = [
   },
   {
     nick: 'Smash', real: '신금재', id: 'Smash',
+    riotId: 'DK Smash#KR7',
+    opgg: 'https://op.gg/lol/summoners/kr/DK%20Smash-KR7',
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=39', chip: 'assets/roster_smash.png?v=39',
+    big: 'assets/big_smash.png?v=40', chip: 'assets/roster_smash.png?v=40',
     quotes: [
       '너의 한 발이 오늘을 바꿀 거야',
       '젊음이 최고의 무기야, 힘내!',
@@ -301,10 +309,12 @@ const PLAYERS = [
   },
   {
     nick: 'Delight', real: '유환중', id: 'Delight',
+    riotId: '죽각딜#KR02',
+    opgg: 'https://op.gg/lol/summoners/kr/%EC%A3%BD%EA%B0%81%EB%94%9C-KR02',
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=39', chip: 'assets/roster_delight.png?v=39',
+    big: 'assets/big_delight.png?v=40', chip: 'assets/roster_delight.png?v=40',
     quotes: [
       '기분 좋은 일만 가득하길!',
       '네 곁엔 언제나 응원이 있어',
@@ -436,7 +446,10 @@ function fillCard(i) {
   img.src = p.big;
   img.alt = p.nick;
   $('#pcard-real').textContent = p.real;
-  $('#pcard-idv').textContent = p.id;
+  const opgg = $('#pcard-opgg');
+  opgg.href = p.opgg;
+  opgg.setAttribute('aria-label', p.riotId + ' · OP.GG 프로필 새 탭에서 열기');
+  $('#pcard-riot').textContent = p.riotId;
   $('#pcard-bday').textContent = p.bday;
   $('#pcard-pos2').textContent = p.pos + ' (' + p.posEn + ')';
   $('#pcard-debut').textContent = p.debut;
@@ -1208,18 +1221,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=39';
-const PAUSE_ICON = 'assets/icon_pause.png?v=39';
+const PLAY_ICON = 'assets/icon_play.png?v=40';
+const PAUSE_ICON = 'assets/icon_pause.png?v=40';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=39',
-  2: 'assets/icon_repeat_one.png?v=39',
-  0: 'assets/icon_repeat_off.png?v=39',
+  1: 'assets/icon_repeat_all.png?v=40',
+  2: 'assets/icon_repeat_one.png?v=40',
+  0: 'assets/icon_repeat_off.png?v=40',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=39', on: 'assets/icon_shuffle_on.png?v=39' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=39',    on: 'assets/icon_prev_on.png?v=39' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=39',    on: 'assets/icon_next_on.png?v=39' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=40', on: 'assets/icon_shuffle_on.png?v=40' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=40',    on: 'assets/icon_prev_on.png?v=40' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=40',    on: 'assets/icon_next_on.png?v=40' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');

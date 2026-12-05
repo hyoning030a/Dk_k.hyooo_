@@ -568,6 +568,39 @@ button{font:inherit;color:inherit}
 .prow dd{margin:0;flex:1;min-width:0;font-size:14px;line-height:1.35;word-break:keep-all}
 .pcard-foot{margin:10px 0 0;text-align:center;font-family:var(--px);font-size:6.5px;line-height:1.6;letter-spacing:.2px;color:#3F7C7B}
 
+/* ID row → OP.GG link (v40) */
+#pcard-idv{display:flex;align-items:center;min-width:0}
+.opgg-link{
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:7px;
+  max-width:100%;min-width:0;
+  padding:3px 5px 3px 7px;margin:-3px 0;
+  background:var(--white);border:2px solid var(--ink);
+  color:var(--ink);text-decoration:none;
+  box-shadow:2px 2px 0 var(--mid);
+  transition:background .1s steps(2),box-shadow .1s steps(2),transform .1s steps(2);
+}
+.opgg-link:hover{background:var(--soft);box-shadow:2px 2px 0 var(--deep)}
+.opgg-link:focus-visible{background:var(--soft);box-shadow:2px 2px 0 var(--deep);outline:3px solid var(--deep);outline-offset:2px}
+.opgg-link:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--mid)}
+.opgg-riot{
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:13px;line-height:1.25;letter-spacing:.1px;
+}
+.opgg-badge{
+  flex:none;display:inline-flex;align-items:center;gap:3px;
+  padding:4px 5px 3px;
+  background:#2F6F6E;color:var(--white);
+  border:2px solid var(--ink);
+  font-family:var(--px);font-size:6.5px;line-height:1;letter-spacing:.2px;
+  transition:background .1s steps(2);
+}
+.opgg-link:hover .opgg-badge,.opgg-link:focus-visible .opgg-badge{background:var(--ink)}
+.opgg-arrow{font-family:var(--kr);font-size:9px;line-height:1;transform:translateY(-.5px)}
+@media (max-width:360px){
+  .opgg-riot{font-size:12px}
+  .opgg-link{gap:5px;padding-left:5px}
+}
+
 /* ---------- ★ LUCKY PHOTOCARD ★ ---------- */
 .pmodal.photo{width:min(420px,100%)}
 .photobody{padding:12px 12px 10px}
