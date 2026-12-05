@@ -630,6 +630,43 @@ button{font:inherit;color:inherit}
   .pho-hint{margin-top:7px}
 }
 
+/* ---------- ★ LUCKY CHARM ★ — clean keyring preview (v42) ----------
+   the user asked for the gacha popup to show the saved PNG itself, without a
+   second window frame and a second ★ LUCKY CHARM ★ header on top of it */
+.pmodal.gacha{width:min(430px,100%);background:none;border:0;padding:0;box-shadow:none}
+.gacha-card{position:relative}
+#gacha-modal #gacha-img{
+  display:block;width:100%;height:auto;
+  max-height:min(62vh,600px);
+  object-fit:contain;
+  border:3px solid var(--ink);
+  box-shadow:5px 5px 0 rgba(27,46,51,.28);
+  background:var(--page);
+}
+.gacha-x{
+  position:absolute;top:-13px;right:-13px;
+  width:34px;height:34px;display:grid;place-items:center;
+  font-family:var(--px);font-size:14px;line-height:1;color:var(--ink);
+  background:var(--white);border:3px solid var(--ink);
+  box-shadow:3px 3px 0 rgba(27,46,51,.30);
+  padding:0;cursor:pointer;touch-action:manipulation;
+}
+.gacha-x:hover{background:var(--soft)}
+.gacha-x:active{transform:translate(1px,1px);box-shadow:2px 2px 0 rgba(27,46,51,.30)}
+.gacha-x:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.pmodal.gacha .pho-hint{
+  width:fit-content;max-width:100%;margin:12px auto 0;padding:5px 11px;
+  background:rgba(27,46,51,.58);color:#EAFCFB;text-shadow:none;
+}
+.pmodal.gacha .pho-acts{margin-top:11px}
+@media (max-height:760px){
+  #gacha-modal #gacha-img{max-height:min(58vh,520px)}
+}
+.vhidden{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+}
+
 /* ---------- ★ GAME ★ — ★ CATCH THE STAR ★ ---------- */
 /* one column for everything in the game window (picker · HUD · canvas ·
    arrows) so every left/right edge lines up on phones and on desktop */

@@ -214,7 +214,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=41', chip: 'assets/roster_doran.png?v=41',
+    big: 'assets/big_doran.png?v=42', chip: 'assets/roster_doran.png?v=42',
     quotes: [
       '오늘도 탑처럼 든든하게 버텨줘',
       '천천히 가도 괜찮아, 네 페이스대로',
@@ -239,7 +239,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=41', chip: 'assets/roster_kanavi.png?v=41',
+    big: 'assets/big_kanavi.png?v=42', chip: 'assets/roster_kanavi.png?v=42',
     quotes: [
       '정글처럼 넓은 마음으로 힘내',
       '네가 가는 곳마다 길이 열릴 거야',
@@ -264,7 +264,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=41', chip: 'assets/roster_showmaker.png?v=41',
+    big: 'assets/big_showmaker.png?v=42', chip: 'assets/roster_showmaker.png?v=42',
     quotes: [
       '한가운데서 오늘도 빛나줘',
       '무대 위에서처럼 당당하게!',
@@ -289,7 +289,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=41', chip: 'assets/roster_smash.png?v=41',
+    big: 'assets/big_smash.png?v=42', chip: 'assets/roster_smash.png?v=42',
     quotes: [
       '너의 한 발이 오늘을 바꿀 거야',
       '젊음이 최고의 무기야, 힘내!',
@@ -314,7 +314,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=41', chip: 'assets/roster_delight.png?v=41',
+    big: 'assets/big_delight.png?v=42', chip: 'assets/roster_delight.png?v=42',
     quotes: [
       '기분 좋은 일만 가득하길!',
       '네 곁엔 언제나 응원이 있어',
@@ -584,6 +584,62 @@ function dateStamp(d) {
   return t.getFullYear() + '.' + String(t.getMonth() + 1).padStart(2, '0') + '.' + String(t.getDate()).padStart(2, '0');
 }
 
+/* ---------------------------------------------- pixel shape helpers (v42)
+   Rounded acrylic corners and metal rings are built out of whole 4px blocks
+   so the keyring keeps the retro pixel edge instead of a smooth vector curve. */
+function pxRoundPath(x, y, w, h, r, s) {
+  const st = s || 4;
+  const p = new Path2D();
+  for (let j = 0; j < r; j += st) {
+    const dy = r - (j + st / 2);
+    const dx = Math.round((r - Math.sqrt(Math.max(0, r * r - dy * dy))) / st) * st;
+    p.rect(x + dx, y + j, w - dx * 2, st);
+    p.rect(x + dx, y + h - j - st, w - dx * 2, st);
+  }
+  p.rect(x, y + r, w, h - r * 2);
+  return p;
+}
+function pxRound(c, x, y, w, h, r, col, s) {
+  c.fillStyle = col;
+  c.fill(pxRoundPath(x, y, w, h, r, s));
+}
+function pxCircle(c, cx, cy, r, col, s) {
+  const st = s || 4;
+  c.fillStyle = col;
+  for (let j = -r; j < r; j += st) {
+    const dy = Math.min(Math.abs(j + st / 2), r);
+    const dx = Math.round(Math.sqrt(Math.max(0, r * r - dy * dy)) / st) * st;
+    if (dx > 0) c.fillRect(cx - dx, cy + j, dx * 2, st);
+  }
+}
+/* ink outline → shaded metal band → hole with a soft inner shadow */
+function pxRing(c, cx, cy, rOut, rIn, hole, band, hi) {
+  const st = rOut < 20 ? 2 : 4;
+  pxCircle(c, cx, cy, rOut + 3, PAL.ink, st);
+  pxCircle(c, cx, cy, rOut, '#9FB4B8', st);
+  pxCircle(c, cx, cy, rOut - 4, band, st);
+  pxCircle(c, cx, cy + 2, rIn, 'rgba(27,46,51,0.20)', st);
+  pxCircle(c, cx, cy, rIn, hole, st);
+  if (hi) {
+    const rr = (rOut + rIn) / 2;
+    [196, 218, 240].forEach((deg) => {
+      const a = (deg * Math.PI) / 180;
+      c.fillStyle = hi;
+      c.fillRect(Math.round(cx + Math.cos(a) * rr) - 2, Math.round(cy + Math.sin(a) * rr) - 2, 5, 5);
+    });
+  }
+}
+/* a band whose two ends are cut into a ribbon V-notch, row by row */
+function ribbonBand(c, x, y, w, h, col, notch, s) {
+  const st = s || 4;
+  c.fillStyle = col;
+  for (let j = 0; j < h; j += st) {
+    const d = Math.abs(j + st / 2 - h / 2) / (h / 2);
+    const cut = Math.round(((1 - d) * notch) / st) * st;
+    if (w - cut * 2 > 0) c.fillRect(x + cut, y + j, w - cut * 2, st);
+  }
+}
+
 function drawPhotocard(p, im, korName, quote) {
   const cv = document.createElement('canvas');
   cv.width = PC_W;
@@ -822,7 +878,14 @@ const CHARM_LOW = [                                      /* 1 ~ 39% */
 ];
 const CHARM_TIERS = { high: CHARM_HIGH, mid: CHARM_MID, low: CHARM_LOW };
 const charmTier = (pct) => (pct >= 75 ? 'high' : (pct >= 40 ? 'mid' : 'low'));
-const charmLast = { p: -1, item: -1, color: -1, line: { high: -1, mid: -1, low: -1 } };
+/* the short lucky title printed on the keyring's ribbon banner */
+const CHARM_TITLE = {
+  high: ['행운만땅', '승리요정', '인기폭발', '티켓성공', '꿀잠보장', '무적멘탈', '오늘대박', '기적소환'],
+  mid:  ['무난무난', '순항중', '잔잔행운', '소소행복', '반짝반짝', '평온주의'],
+  low:  ['주의요망', '액땜완료'],
+};
+const charmLast = { p: -1, item: -1, color: -1, line: { high: -1, mid: -1, low: -1 },
+                    title: { high: -1, mid: -1, low: -1 } };
 let charmPick = null;
 
 function rollCharm() {
@@ -833,6 +896,8 @@ function rollCharm() {
   const tier = charmTier(pct);
   const pool = CHARM_TIERS[tier];
   charmLast.line[tier] = pickIdx(pool.length, charmLast.line[tier]);
+  const titles = CHARM_TITLE[tier];
+  charmLast.title[tier] = pickIdx(titles.length, charmLast.title[tier]);
   const col = CHARM_COLORS[charmLast.color];
   charmPick = {
     i: charmLast.p,
@@ -843,6 +908,7 @@ function rollCharm() {
     color: col.name,
     hex: col.hex,
     msg: pool[charmLast.line[tier]],
+    title: titles[charmLast.title[tier]],
   };
   return charmPick;
 }
@@ -854,105 +920,179 @@ function drawCharm(p, im, k) {
   const c = cv.getContext('2d');
   c.imageSmoothingEnabled = false;
 
-  /* ---- mint paper with a fine dot grid ---- */
-  box(c, PAL.paper, 0, 0, PC_W, PC_H);
-  c.fillStyle = '#CFEFEE';
-  for (let y = 10; y < PC_H; y += 20) {
-    for (let x = 10; x < PC_W; x += 20) c.fillRect(x, y, 2, 2);
-  }
+  const INK = PAL.ink;
+  const FACE = '#F2FEFD';
+  const PAPER = '#E2FFFD';
+  const HOLE = '#CFEDEC';
+  const BLUSH = '#F4B8CB';
+  const BLUSH_S = '#F8D4DF';
+  const BLUSH_D = '#E7A2B8';
+  const SILVER = '#D3E0E2';
+  const SILVER_D = '#9FB4B8';
+  const SILVER_L = '#F7FEFF';
 
-  /* ---- retro OS window ---- */
-  box(c, 'rgba(27,46,51,0.10)', 36, 36, 672, 952);
-  box(c, PAL.ink, 24, 24, 672, 952);
-  box(c, PAL.white, 32, 32, 656, 936);
-  box(c, PAL.mid, 40, 40, 640, 920);
-  box(c, PAL.body, 48, 48, 624, 904);
-
-  /* ---- title bar ---- */
-  box(c, PAL.ink, 68, 72, 584, 96);
-  box(c, PAL.title, 72, 76, 576, 88);
-  box(c, '#8ACBC9', 72, 156, 576, 8);
-  /* no window buttons on the card's own title bar — just the centred title */
-  txt(c, '★ LUCKY CHARM ★', '20px ' + F_X, PAL.ink, 360, 120);
-
-  /* ---- portrait frame: 358² = 21 + 315 + 22, so the face sits on 3× ---- */
-  box(c, PAL.ink, 181, 182, 358, 358);
-  box(c, PAL.white, 187, 188, 346, 346);
-  box(c, PAL.mid, 195, 196, 330, 330);
-  box(c, PAL.soft, 203, 204, 315, 315);
-  if (im && im.naturalWidth) c.drawImage(im, 203, 204, 315, 315);
-
-  /* ---- ★ ENGLISH ID ★ ---- */
-  txt(c, '★ ' + p.id + ' ★', '30px ' + F_X, PAL.ink, 360, 566);
-
-  /* ---- luck index: label, percentage, pixel stat bar ----
-     < 40% turns the whole gauge coral-pink and adds a 주의 tag, so a
-     caution card reads at a glance; 40% and up keeps the normal mint
-     teal, and the tier shows through the quote itself. */
   const lowLuck = k.pct < 40;
   const gaugeCol = lowLuck ? PAL.pink : PAL.title;
-  txt(c, '행운 지수', '23px ' + F_K, PAL.deep, 88, 604, 'left');
+  const tier = k.tier || charmTier(k.pct);
+  const titlePool = CHARM_TITLE[tier] || CHARM_TITLE.mid;
+  const title = k.title || titlePool[0];
+
+  /* ---- soft mint paper with a fine dot grid ---- */
+  box(c, PAPER, 0, 0, PC_W, PC_H);
+  c.fillStyle = '#CFEFEE';
+  for (let y = 8; y < PC_H; y += 22) {
+    for (let x = 8; x < PC_W; x += 22) c.fillRect(x, y, 2, 2);
+  }
+
+  /* ---- metal swivel clasp at the very top ---- */
+  pxRound(c, 331, 16, 58, 94, 26, INK, 4);
+  pxRound(c, 337, 22, 46, 82, 22, SILVER, 4);
+  pxRound(c, 348, 40, 24, 28, 10, INK, 4);
+  pxRound(c, 352, 44, 16, 20, 7, PAPER, 4);
+  box(c, SILVER_L, 340, 28, 6, 34);
+  box(c, SILVER_D, 377, 34, 4, 54);
+  box(c, SILVER_D, 342, 96, 38, 4);
+
+  /* ---- acrylic body: drop shadow, ink outline, mint edge, blush keyline, face ---- */
+  pxRound(c, 70, 132, 600, 862, 28, 'rgba(27,46,51,0.10)', 4);
+  pxRound(c, 60, 120, 600, 864, 28, INK, 4);
+  pxRound(c, 66, 126, 588, 852, 24, '#B3E7E5', 4);
+  pxRound(c, 74, 134, 572, 836, 20, BLUSH, 4);
+  pxRound(c, 78, 138, 564, 828, 18, FACE, 4);
+  /* glossy acrylic top edge + a highlight down the mint edge */
+  box(c, '#FFFFFF', 100, 144, 520, 4);
+  box(c, 'rgba(113,181,180,0.14)', 100, 148, 520, 3);
+  box(c, '#F2FFFE', 68, 162, 4, 200);
+  box(c, 'rgba(255,255,255,0.55)', 100, 822, 4, 120);
+
+  /* ---- rounded tab hole punched through the acrylic ---- */
+  pxRound(c, 336, 122, 48, 54, 16, INK, 2);
+  pxRound(c, 340, 126, 40, 46, 13, HOLE, 2);
+  box(c, '#B7E0DF', 340, 126, 40, 3);
+
+  /* ---- jump ring threaded through the tab hole ---- */
+  pxRing(c, 360, 150, 36, 20, HOLE, SILVER, SILVER_L);
+  box(c, 'rgba(27,46,51,0.10)', 330, 186, 60, 4);
+
+  /* ---- + ★ ♥ ★ + sparkles along the top border ---- */
+  const sparkFont = '18px ' + F_X;
+  c.font = sparkFont;
+  const sPlus = Math.round(c.measureText('+ ').width);
+  const sStar = Math.round(c.measureText('★ ').width);
+  const hU = 3;
+  const heartW = 7 * hU;
+  const gap = 12;
+  const totalW = sPlus + sStar + heartW + sStar + sPlus + gap * 4;
+  let sx = Math.round((PC_W - totalW) / 2);
+  txt(c, '+ ', sparkFont, PAL.deep, sx, 208, 'left');
+  sx += sPlus + gap;
+  txt(c, '★ ', sparkFont, PAL.deep, sx, 208, 'left');
+  sx += sStar + gap;
+  pixelHeart(c, sx, 194, hU, BLUSH);
+  sx += heartW + gap;
+  txt(c, '★ ', sparkFont, PAL.deep, sx, 208, 'left');
+  sx += sStar + gap;
+  txt(c, '+', sparkFont, PAL.deep, sx, 208, 'left');
+
+  /* ---- pixel ribbon banner with the charm's lucky title ---- */
+  ribbonBand(c, 80, 222, 68, 54, INK, 18, 4);
+  ribbonBand(c, 84, 226, 62, 46, BLUSH_D, 14, 4);
+  ribbonBand(c, 572, 222, 68, 54, INK, 18, 4);
+  ribbonBand(c, 574, 226, 62, 46, BLUSH_D, 14, 4);
+  pxRound(c, 114, 216, 492, 80, 10, INK, 4);
+  pxRound(c, 120, 222, 480, 68, 8, BLUSH_S, 4);
+  box(c, BLUSH, 120, 278, 480, 6);
+  txt(c, title, '36px ' + F_K, INK, 360, 258);
+  /* stitch marks at both ends of the banner */
+  [[136, 246], [584, 246], [144, 270], [574, 270]].forEach(([mx, my]) => {
+    box(c, BLUSH, mx, my, 8, 3);
+  });
+
+  /* ---- inner cutout window: silver frame showing the paper behind ---- */
+  pxRound(c, 132, 306, 456, 430, 18, INK, 4);
+  pxRound(c, 138, 312, 444, 418, 14, SILVER, 4);
+  pxRound(c, 144, 318, 432, 406, 10, PAPER, 4);
+  c.fillStyle = '#CFEFEE';
+  for (let y = 326; y < 718; y += 22) {
+    for (let x = 154; x < 566; x += 22) c.fillRect(x, y, 2, 2);
+  }
+  /* inner shadow so the window reads as a hole */
+  box(c, '#C4E8E7', 144, 318, 432, 4);
+  box(c, '#D4EEED', 144, 322, 4, 398);
+
+  /* tiny silver ring the character hangs from */
+  pxRing(c, 360, 338, 13, 6, PAPER, SILVER, SILVER_L);
+
+  /* the crisp 3× pixel character */
+  if (im && im.naturalWidth) c.drawImage(im, 203, 356, 315, 315);
+  box(c, 'rgba(27,46,51,0.09)', 258, 672, 204, 5);
+
+  /* ★ ENGLISH ID ★ */
+  let idFont = '30px ' + F_X;
+  c.font = idFont;
+  if (c.measureText('★ ' + p.id + ' ★').width > 420) idFont = '22px ' + F_X;
+  txt(c, '★ ' + p.id + ' ★', idFont, INK, 360, 700);
+
+  /* ---- lower amulet panel ---- */
+  pxRound(c, 100, 746, 520, 192, 14, INK, 4);
+  pxRound(c, 106, 752, 508, 180, 10, '#FFFFFF', 4);
+  box(c, BLUSH_S, 116, 762, 488, 3);
+  box(c, BLUSH_S, 116, 926, 488, 3);
+
+  /* luck index + pixel gauge */
+  txt(c, '행운 지수', '20px ' + F_K, PAL.deep, 122, 778, 'left');
   if (lowLuck) {
-    box(c, PAL.ink, 200, 588, 82, 26);
-    box(c, PAL.pink, 203, 591, 76, 20);
-    txt(c, '주의', '16px ' + F_K, PAL.white, 241, 602);
+    box(c, INK, 218, 764, 62, 26);
+    box(c, PAL.pink, 221, 767, 56, 20);
+    txt(c, '주의', '14px ' + F_K, PAL.white, 249, 778);
   }
-  txt(c, k.pct + '%', '26px ' + F_X, lowLuck ? PAL.pink : PAL.ink, 632, 604, 'right');
-  box(c, PAL.ink, 88, 620, 544, 32);
-  box(c, PAL.white, 94, 626, 532, 20);
-  const fillW = Math.round(532 * k.pct / 100);
-  box(c, gaugeCol, 94, 626, fillW, 20);
-  for (let x = 94 + 14; x < 624; x += 14) {
-    box(c, x < 94 + fillW ? PAL.white : PAL.mid, x, 626, 2, 20);
+  txt(c, k.pct + '%', '20px ' + F_X, lowLuck ? PAL.pink : INK, 598, 778, 'right');
+  box(c, INK, 122, 792, 476, 24);
+  box(c, '#FFFFFF', 127, 797, 466, 14);
+  const fillW = Math.round(466 * k.pct / 100);
+  box(c, gaugeCol, 127, 797, fillW, 14);
+  for (let x = 127 + 12; x < 593; x += 12) {
+    box(c, x < 127 + fillW ? '#EAFBFA' : '#DCEFED', x, 797, 2, 14);
   }
 
-  /* ---- lucky item ---- */
-  txt(c, 'LUCKY ITEM', '12px ' + F_X, PAL.deep, 88, 690, 'left');
-  txt(c, k.item, '24px ' + F_K, PAL.ink, 632, 690, 'right');
+  /* lucky item */
+  txt(c, 'LUCKY ITEM', '10px ' + F_X, PAL.deep, 122, 836, 'left');
+  txt(c, k.item, '20px ' + F_K, INK, 598, 836, 'right');
 
-  /* ---- lucky colour (+ a real colour chip) ---- */
-  txt(c, 'LUCKY COLOR', '12px ' + F_X, PAL.deep, 88, 728, 'left');
-  const kFont = '24px ' + F_K;
-  c.font = kFont;
+  /* lucky colour (+ a real colour chip) */
+  txt(c, 'LUCKY COLOR', '10px ' + F_X, PAL.deep, 122, 864, 'left');
+  const colFont = '20px ' + F_K;
+  c.font = colFont;
   const cw = Math.round(c.measureText(k.color).width);
-  box(c, PAL.ink, 632 - cw - 24, 720, 16, 16);
-  box(c, k.hex, 632 - cw - 21, 723, 10, 10);
-  txt(c, k.color, kFont, PAL.ink, 632, 728, 'right');
+  box(c, INK, 598 - cw - 24, 856, 16, 16);
+  box(c, k.hex, 598 - cw - 21, 859, 10, 10);
+  txt(c, k.color, colFont, INK, 598, 864, 'right');
 
-  /* ---- luck line in a white pixel box ---- */
-  box(c, PAL.ink, 72, 752, 576, 100);
-  box(c, PAL.mid, 76, 756, 568, 92);
-  box(c, PAL.white, 82, 762, 556, 80);
-  let qFont = '26px ' + F_K;
+  /* dashed divider */
+  for (let x = 122; x < 596; x += 14) box(c, '#D8EEEC', x, 876, 7, 3);
+
+  /* luck / caution quote */
+  let qFont = '18px ' + F_K;
   c.font = qFont;
-  let lines = wrapText(c, k.msg, 508);
+  let lines = wrapText(c, k.msg, 336);
   if (lines.length > 2) {
-    qFont = '22px ' + F_K;
+    qFont = '16px ' + F_K;
     c.font = qFont;
-    lines = wrapText(c, k.msg, 508);
+    lines = wrapText(c, k.msg, 336);
   }
   lines = lines.slice(0, 2);
-  const lh = 34;
-  const qMid = 802 - (lines.length - 1) * (lh / 2);
-  lines.forEach((ln, i) => txt(c, ln, qFont, PAL.ink, 360, qMid + i * lh));
+  const lh = 22;
+  const qMid = 898 - (lines.length - 1) * (lh / 2);
+  lines.forEach((ln, i) => txt(c, ln, qFont, INK, 360, qMid + i * lh));
 
-  /* ---- perforated edge, date · DKSSD · made for ---- */
-  c.fillStyle = PAL.mid;
-  for (let x = 96; x <= 618; x += 16) c.fillRect(x, 862, 6, 4);
-  txt(c, dateStamp(), '20px ' + F_X, PAL.ink, 360, 886);
-  txt(c, 'DKSSD · LUCKY CHARM', '14px ' + F_X, PAL.deep, 360, 912);
+  /* cute pixel heart charms in the panel's bottom corners */
+  pixelHeart(c, 118, 902, 3, INK);
+  pixelHeart(c, 116, 900, 3, BLUSH);
+  pixelHeart(c, 582, 902, 3, INK);
+  pixelHeart(c, 580, 900, 3, BLUSH);
 
-  const madeFont = '12px ' + F_X;
-  c.font = madeFont;
-  const wA = c.measureText('made with').width;
-  const wB = c.measureText('for @K.hyooo_').width;
-  const hU = 3;
-  const gap = 8;
-  const total = wA + gap + 7 * hU + gap + wB;
-  const mx = Math.round((PC_W - total) / 2);
-  txt(c, 'made with', madeFont, PAL.deep, mx, 936, 'left');
-  pixelHeart(c, mx + wA + gap, 936 - 9, hU, PAL.pinkSoft);
-  txt(c, 'for @K.hyooo_', madeFont, PAL.deep, mx + wA + gap + 7 * hU + gap, 936, 'left');
+  /* ---- date · DKSSD ---- */
+  txt(c, dateStamp() + ' · DKSSD', '13px ' + F_X, PAL.deep, 360, 956);
 
   return cv;
 }
@@ -987,7 +1127,7 @@ function paintCharm() {
       gachaShare.hidden = !canShareCharm(b);
     }, 'image/png');
     gachaImg.src = cv.toDataURL('image/png');
-    gachaImg.alt = '오늘의 럭키 부적 포카 — ' + p.id + ' · 행운 지수 ' + k.pct + '%';
+    gachaImg.alt = '오늘의 럭키 부적 키링 — ' + (k.title || '') + ' · ' + p.id + ' · 행운 지수 ' + k.pct + '%';
   });
 }
 
@@ -1221,18 +1361,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=41';
-const PAUSE_ICON = 'assets/icon_pause.png?v=41';
+const PLAY_ICON = 'assets/icon_play.png?v=42';
+const PAUSE_ICON = 'assets/icon_pause.png?v=42';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=41',
-  2: 'assets/icon_repeat_one.png?v=41',
-  0: 'assets/icon_repeat_off.png?v=41',
+  1: 'assets/icon_repeat_all.png?v=42',
+  2: 'assets/icon_repeat_one.png?v=42',
+  0: 'assets/icon_repeat_off.png?v=42',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=41', on: 'assets/icon_shuffle_on.png?v=41' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=41',    on: 'assets/icon_prev_on.png?v=41' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=41',    on: 'assets/icon_next_on.png?v=41' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=42', on: 'assets/icon_shuffle_on.png?v=42' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=42',    on: 'assets/icon_prev_on.png?v=42' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=42',    on: 'assets/icon_next_on.png?v=42' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
@@ -2575,15 +2715,8 @@ function drawGameCard(p, im, score, best, isNewBest, quote) {
   box(c, PAL.ink, 68, 72, 584, 84);
   box(c, PAL.title, 72, 76, 576, 76);
   box(c, '#8ACBC9', 72, 152, 576, 8);
-  txt(c, '★ CATCH THE STAR ★', '20px ' + F_X, PAL.ink, 88, 112, 'left');
-
-  /* three window dots, right aligned */
-  [PAL.green, PAL.yellow, PAL.red].forEach((col, i) => {
-    const x = 554 + i * 30;
-    box(c, PAL.ink, x, 99, 22, 22);
-    box(c, PAL.body, x + 4, 103, 14, 14);
-    box(c, col, x + 8, 107, 6, 6);
-  });
+  /* no window buttons on the card's own title bar — just the centred title */
+  txt(c, '★ CATCH THE STAR ★', '20px ' + F_X, PAL.ink, 360, 112);
 
   /* ---- RECORD CARD strip ---- */
   txt(c, 'RECORD CARD', '12px ' + F_X, PAL.deep, 360, 178);
