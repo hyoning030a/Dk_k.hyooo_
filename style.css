@@ -635,7 +635,8 @@ button{font:inherit;color:inherit}
    second window frame and a second ★ LUCKY CHARM ★ header on top of it */
 .pmodal.gacha{width:min(430px,100%);background:none;border:0;padding:0;box-shadow:none}
 .gacha-card{position:relative}
-#gacha-modal #gacha-img{
+#gacha-modal #gacha-img,
+#brag-modal #brag-img{
   display:block;width:100%;height:auto;
   max-height:min(62vh,600px);
   object-fit:contain;
@@ -660,7 +661,8 @@ button{font:inherit;color:inherit}
 }
 .pmodal.gacha .pho-acts{margin-top:11px}
 @media (max-height:760px){
-  #gacha-modal #gacha-img{max-height:min(58vh,520px)}
+  #gacha-modal #gacha-img,
+  #brag-modal #brag-img{max-height:min(58vh,520px)}
 }
 .vhidden{
   position:absolute;width:1px;height:1px;margin:-1px;padding:0;
