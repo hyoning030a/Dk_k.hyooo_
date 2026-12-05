@@ -630,7 +630,7 @@ button{font:inherit;color:inherit}
   .pho-hint{margin-top:7px}
 }
 
-/* ---------- ★ LUCKY CHARM ★ — clean keyring preview (v42) ----------
+/* ---------- ★ LUCKY CHARM ★ — clean keyring preview (v43) ----------
    the user asked for the gacha popup to show the saved PNG itself, without a
    second window frame and a second ★ LUCKY CHARM ★ header on top of it */
 .pmodal.gacha{width:min(430px,100%);background:none;border:0;padding:0;box-shadow:none}

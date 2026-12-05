@@ -214,7 +214,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=42', chip: 'assets/roster_doran.png?v=42',
+    big: 'assets/big_doran.png?v=43', chip: 'assets/roster_doran.png?v=43',
     quotes: [
       '오늘도 탑처럼 든든하게 버텨줘',
       '천천히 가도 괜찮아, 네 페이스대로',
@@ -239,7 +239,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=42', chip: 'assets/roster_kanavi.png?v=42',
+    big: 'assets/big_kanavi.png?v=43', chip: 'assets/roster_kanavi.png?v=43',
     quotes: [
       '정글처럼 넓은 마음으로 힘내',
       '네가 가는 곳마다 길이 열릴 거야',
@@ -264,7 +264,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=42', chip: 'assets/roster_showmaker.png?v=42',
+    big: 'assets/big_showmaker.png?v=43', chip: 'assets/roster_showmaker.png?v=43',
     quotes: [
       '한가운데서 오늘도 빛나줘',
       '무대 위에서처럼 당당하게!',
@@ -289,7 +289,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=42', chip: 'assets/roster_smash.png?v=42',
+    big: 'assets/big_smash.png?v=43', chip: 'assets/roster_smash.png?v=43',
     quotes: [
       '너의 한 발이 오늘을 바꿀 거야',
       '젊음이 최고의 무기야, 힘내!',
@@ -314,7 +314,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=42', chip: 'assets/roster_delight.png?v=42',
+    big: 'assets/big_delight.png?v=43', chip: 'assets/roster_delight.png?v=43',
     quotes: [
       '기분 좋은 일만 가득하길!',
       '네 곁엔 언제나 응원이 있어',
@@ -584,60 +584,144 @@ function dateStamp(d) {
   return t.getFullYear() + '.' + String(t.getMonth() + 1).padStart(2, '0') + '.' + String(t.getDate()).padStart(2, '0');
 }
 
-/* ---------------------------------------------- pixel shape helpers (v42)
-   Rounded acrylic corners and metal rings are built out of whole 4px blocks
-   so the keyring keeps the retro pixel edge instead of a smooth vector curve. */
-function pxRoundPath(x, y, w, h, r, s) {
-  const st = s || 4;
-  const p = new Path2D();
-  for (let j = 0; j < r; j += st) {
-    const dy = r - (j + st / 2);
-    const dx = Math.round((r - Math.sqrt(Math.max(0, r * r - dy * dy))) / st) * st;
-    p.rect(x + dx, y + j, w - dx * 2, st);
-    p.rect(x + dx, y + h - j - st, w - dx * 2, st);
-  }
-  p.rect(x, y + r, w, h - r * 2);
-  return p;
-}
-function pxRound(c, x, y, w, h, r, col, s) {
+/* ---------------------------------------------- PX = 3 pixel-grid helpers (v43)
+   The whole charm is ONE integer pixel grid: every art block is PX×PX (PX = 3)
+   — exactly the pixel size of the 105×105 portrait drawn at 3× (315×315). Every
+   helper below takes *grid units* (1 unit = 3 device px) and only ever fills
+   whole units, so the clasp, rings, frame, ribbon and hearts stay crisp with a
+   single 3px outline — no 1px/2px/4px mixels and no sub-grid arcs. */
+const PX = 3;                                   /* one art pixel = 3 device px */
+const GU = (n) => Math.round(n) * PX;           /* grid unit → device px */
+const STAR7 = [
+  '...X...',
+  '..XXX..',
+  'XXXXXXX',
+  '.XXXXX.',
+  '..XXX..',
+  '.XX.XX.',
+  '.X...X.',
+];
+const PLUS5 = [
+  '..X..',
+  '..X..',
+  'XXXXX',
+  '..X..',
+  '..X..',
+];
+
+function kBox(c, col, x, y, w, h) {
+  if (w <= 0 || h <= 0) return;
   c.fillStyle = col;
-  c.fill(pxRoundPath(x, y, w, h, r, s));
+  c.fillRect(GU(x), GU(y), GU(w), GU(h));
 }
-function pxCircle(c, cx, cy, r, col, s) {
-  const st = s || 4;
-  c.fillStyle = col;
-  for (let j = -r; j < r; j += st) {
-    const dy = Math.min(Math.abs(j + st / 2), r);
-    const dx = Math.round(Math.sqrt(Math.max(0, r * r - dy * dy)) / st) * st;
-    if (dx > 0) c.fillRect(cx - dx, cy + j, dx * 2, st);
+/* rounded rect: the corner steps one whole unit per row, never a half step */
+function kRoundSpans(w, h, r) {
+  const out = [];
+  for (let j = 0; j < h; j++) {
+    let inset = 0;
+    if (j < r) {
+      const dy = r - j - 0.5;
+      inset = r - Math.round(Math.sqrt(Math.max(0, r * r - dy * dy)));
+    } else if (j >= h - r) {
+      const dy = r - (h - j - 0.5);
+      inset = r - Math.round(Math.sqrt(Math.max(0, r * r - dy * dy)));
+    }
+    out.push([inset, w - inset]);
+  }
+  return out;
+}
+/* circle spans, one unit rows, diameter 2r */
+function kCircleSpans(r) {
+  const out = [];
+  for (let j = -r; j < r; j++) {
+    const dx = Math.round(Math.sqrt(Math.max(0, r * r - (j + 0.5) * (j + 0.5))));
+    out.push([r - dx, r + dx]);
+  }
+  return out;
+}
+/* shrink a row-span silhouette by n whole units (proper pixel erosion, so the
+   inset follows the outline instead of drifting off it at the corners) */
+function kErode(spans, n) {
+  let cur = spans.map((s) => [s[0], s[1]]);
+  for (let k = 0; k < n; k++) {
+    const next = cur.map(() => null);
+    for (let j = 1; j < cur.length - 1; j++) {
+      const a = cur[j - 1];
+      const b = cur[j];
+      const d = cur[j + 1];
+      if (!a || !b || !d) continue;
+      const lo = Math.max(a[0], b[0], d[0]) + 1;
+      const hi = Math.min(a[1], b[1], d[1]) - 1;
+      if (hi > lo) next[j] = [lo, hi];
+    }
+    cur = next;
+  }
+  return cur;
+}
+/* Paint nested colours from one silhouette, each a single unit further in.
+   Eroding the same outline is what keeps a 1-unit border exactly 1 unit wide
+   the whole way round — no 2px spots, no spill, no broken corner steps. */
+function kLayers(c, spans, x0, y0, cols, from) {
+  const st = from || 0;
+  const cache = [spans];
+  for (let k = 0; k < cols.length; k++) {
+    const i = st + k;
+    if (!cache[i]) cache[i] = kErode(spans, i);
+    const rows = cache[i];
+    const col = cols[k];
+    for (let j = 0; j < rows.length; j++) {
+      const r = rows[j];
+      if (!r) continue;
+      const w = r[1] - r[0];
+      if (w <= 0) continue;
+      c.fillStyle = typeof col === 'function' ? col(y0 + j) : col;
+      c.fillRect(GU(x0 + r[0]), GU(y0 + j), GU(w), PX);
+    }
   }
 }
-/* ink outline → shaded metal band → hole with a soft inner shadow */
-function pxRing(c, cx, cy, rOut, rIn, hole, band, hi) {
-  const st = rOut < 20 ? 2 : 4;
-  pxCircle(c, cx, cy, rOut + 3, PAL.ink, st);
-  pxCircle(c, cx, cy, rOut, '#9FB4B8', st);
-  pxCircle(c, cx, cy, rOut - 4, band, st);
-  pxCircle(c, cx, cy + 2, rIn, 'rgba(27,46,51,0.20)', st);
-  pxCircle(c, cx, cy, rIn, hole, st);
-  if (hi) {
-    const rr = (rOut + rIn) / 2;
-    [196, 218, 240].forEach((deg) => {
-      const a = (deg * Math.PI) / 180;
-      c.fillStyle = hi;
-      c.fillRect(Math.round(cx + Math.cos(a) * rr) - 2, Math.round(cy + Math.sin(a) * rr) - 2, 5, 5);
-    });
+function kRound(c, x, y, w, h, r, col) {
+  kLayers(c, kRoundSpans(w, h, r), x, y, [col]);
+}
+/* metal ring: ink edge → band (lit top-left, shaded bottom-right) → ink inner
+   edge → hole. Every part is one grid unit thick so it reads as pixel metal. */
+function kRing(c, cx, cy, rOut, rIn, band, light, shade, hole) {
+  const x0 = cx - rOut;
+  const y0 = cy - rOut;
+  const spans = kCircleSpans(rOut);
+  kLayers(c, spans, x0, y0, [PAL.ink, band]);
+  const inner = kErode(spans, 1);
+  for (let j = 0; j < inner.length; j++) {
+    const r = inner[j];
+    if (!r) continue;
+    if (y0 + j < cy) kBox(c, light, x0 + r[0], y0 + j, 1, 1);
+    else kBox(c, shade, x0 + r[1] - 1, y0 + j, 1, 1);
+  }
+  kLayers(c, spans, x0, y0, [PAL.ink, hole], rOut - rIn - 1);
+}
+/* ribbon band with V-notched ends (a notch of 0 leaves that end square) */
+function kRibbon(c, xL, xR, y, h, notchL, notchR, body, light, shade) {
+  const cut = (j, n) => (n ? Math.round(n * (1 - Math.abs(2 * j - (h - 1)) / (h - 1))) : 0);
+  for (let j = 0; j < h; j++) {
+    const a = xL + cut(j, notchL);
+    const b = xR - cut(j, notchR);
+    kBox(c, PAL.ink, a, y + j, b - a, 1);
+  }
+  for (let j = 1; j < h - 1; j++) {
+    const a = xL + cut(j, notchL) + 1;
+    const b = xR - cut(j, notchR) - 1;
+    const col = j === 1 ? light : (j === h - 2 ? shade : body);
+    kBox(c, col, a, y + j, b - a, 1);
   }
 }
-/* a band whose two ends are cut into a ribbon V-notch, row by row */
-function ribbonBand(c, x, y, w, h, col, notch, s) {
-  const st = s || 4;
-  c.fillStyle = col;
-  for (let j = 0; j < h; j += st) {
-    const d = Math.abs(j + st / 2 - h / 2) / (h / 2);
-    const cut = Math.round(((1 - d) * notch) / st) * st;
-    if (w - cut * 2 > 0) c.fillRect(x + cut, y + j, w - cut * 2, st);
-  }
+/* a tiny sprite: every 'X' is one grid unit */
+function kSprite(c, rows, x, y, col, shade) {
+  rows.forEach((row, ry) => {
+    for (let rx = 0; rx < row.length; rx++) {
+      const ch = row[rx];
+      if (ch === '.') continue;
+      kBox(c, ch === 'o' && shade ? shade : col, x + rx, y + ry, 1, 1);
+    }
+  });
 }
 
 function drawPhotocard(p, im, korName, quote) {
@@ -920,160 +1004,125 @@ function drawCharm(p, im, k) {
   const c = cv.getContext('2d');
   c.imageSmoothingEnabled = false;
 
-  const INK = PAL.ink;
-  const FACE = '#F2FEFD';
+  const INK = PAL.ink;            /* #1B2E33 — the single 3px outline colour */
   const PAPER = '#E2FFFD';
+  const DOT = '#AAD8D6';
+  const MINT = '#71B5B4';
+  const MINT_L = '#B3E7E5';
+  const MINT_XL = '#EDFFFF';
+  const MINT_D = '#4E8C8B';
+  const TEAL = '#C9EFED';
+  const GOLD = '#F1D888';
   const HOLE = '#CFEDEC';
-  const BLUSH = '#F4B8CB';
-  const BLUSH_S = '#F8D4DF';
-  const BLUSH_D = '#E7A2B8';
-  const SILVER = '#D3E0E2';
-  const SILVER_D = '#9FB4B8';
-  const SILVER_L = '#F7FEFF';
+  const LOW = '#E59393';
 
   const lowLuck = k.pct < 40;
-  const gaugeCol = lowLuck ? PAL.pink : PAL.title;
   const tier = k.tier || charmTier(k.pct);
   const titlePool = CHARM_TITLE[tier] || CHARM_TITLE.mid;
   const title = k.title || titlePool[0];
 
-  /* ---- soft mint paper with a fine dot grid ---- */
-  box(c, PAPER, 0, 0, PC_W, PC_H);
-  c.fillStyle = '#CFEFEE';
-  for (let y = 8; y < PC_H; y += 22) {
-    for (let x = 8; x < PC_W; x += 22) c.fillRect(x, y, 2, 2);
-  }
+  /* ---- paper #E2FFFD with a #AAD8D6 dot grid (one dot = one grid unit) ---- */
+  c.fillStyle = PAPER;
+  c.fillRect(0, 0, PC_W, PC_H);
+  for (let y = 4; y < 333; y += 8)
+    for (let x = 4; x < 240; x += 8) kBox(c, DOT, x, y, 1, 1);
 
-  /* ---- metal swivel clasp at the very top ---- */
-  pxRound(c, 331, 16, 58, 94, 26, INK, 4);
-  pxRound(c, 337, 22, 46, 82, 22, SILVER, 4);
-  pxRound(c, 348, 40, 24, 28, 10, INK, 4);
-  pxRound(c, 352, 44, 16, 20, 7, PAPER, 4);
-  box(c, SILVER_L, 340, 28, 6, 34);
-  box(c, SILVER_D, 377, 34, 4, 54);
-  box(c, SILVER_D, 342, 96, 38, 4);
+  /* ======================= acrylic body (drawn first) ==================== */
+  kLayers(c, kRoundSpans(202, 296, 9), 19, 34, [INK, MINT, MINT_L, TEAL, MINT_XL]);
 
-  /* ---- acrylic body: drop shadow, ink outline, mint edge, blush keyline, face ---- */
-  pxRound(c, 70, 132, 600, 862, 28, 'rgba(27,46,51,0.10)', 4);
-  pxRound(c, 60, 120, 600, 864, 28, INK, 4);
-  pxRound(c, 66, 126, 588, 852, 24, '#B3E7E5', 4);
-  pxRound(c, 74, 134, 572, 836, 20, BLUSH, 4);
-  pxRound(c, 78, 138, 564, 828, 18, FACE, 4);
-  /* glossy acrylic top edge + a highlight down the mint edge */
-  box(c, '#FFFFFF', 100, 144, 520, 4);
-  box(c, 'rgba(113,181,180,0.14)', 100, 148, 520, 3);
-  box(c, '#F2FFFE', 68, 162, 4, 200);
-  box(c, 'rgba(255,255,255,0.55)', 100, 822, 4, 120);
+  /* ---- tab hole punched just under the top rim ---- */
+  kLayers(c, kRoundSpans(16, 11, 5), 112, 46, [INK, DOT]);
+  kBox(c, MINT_D, 114, 47, 12, 1);             /* hole's inner top shadow */
 
-  /* ---- rounded tab hole punched through the acrylic ---- */
-  pxRound(c, 336, 122, 48, 54, 16, INK, 2);
-  pxRound(c, 340, 126, 40, 46, 13, HOLE, 2);
-  box(c, '#B7E0DF', 340, 126, 40, 3);
+  /* ============================ jump ring =============================== */
+  kRing(c, 120, 40, 11, 7, TEAL, MINT_XL, MINT, (y) => (y < 34 ? PAPER : MINT_XL));
 
-  /* ---- jump ring threaded through the tab hole ---- */
-  pxRing(c, 360, 150, 36, 20, HOLE, SILVER, SILVER_L);
-  box(c, 'rgba(27,46,51,0.10)', 330, 186, 60, 4);
+  /* ========================= swivel clasp =============================== */
+  kBox(c, INK, 116, 20, 8, 12);                /* neck of the swivel */
+  kBox(c, MINT_XL, 117, 21, 6, 10);
+  kBox(c, TEAL, 122, 21, 1, 9);
+  kBox(c, INK, 116, 31, 8, 1);
+  kLayers(c, kRoundSpans(26, 22, 10), 107, 2, [INK, MINT_XL]);   /* swivel eye */
+  kBox(c, TEAL, 111, 20, 18, 1);                                /* eye shading */
+  kBox(c, '#FFFFFF', 110, 6, 8, 1);
+  kLayers(c, kRoundSpans(14, 10, 5), 113, 8, [INK, PAPER]);     /* eye hole */
 
-  /* ---- + ★ ♥ ★ + sparkles along the top border ---- */
-  const sparkFont = '18px ' + F_X;
-  c.font = sparkFont;
-  const sPlus = Math.round(c.measureText('+ ').width);
-  const sStar = Math.round(c.measureText('★ ').width);
-  const hU = 3;
-  const heartW = 7 * hU;
-  const gap = 12;
-  const totalW = sPlus + sStar + heartW + sStar + sPlus + gap * 4;
-  let sx = Math.round((PC_W - totalW) / 2);
-  txt(c, '+ ', sparkFont, PAL.deep, sx, 208, 'left');
-  sx += sPlus + gap;
-  txt(c, '★ ', sparkFont, PAL.deep, sx, 208, 'left');
-  sx += sStar + gap;
-  pixelHeart(c, sx, 194, hU, BLUSH);
-  sx += heartW + gap;
-  txt(c, '★ ', sparkFont, PAL.deep, sx, 208, 'left');
-  sx += sStar + gap;
-  txt(c, '+', sparkFont, PAL.deep, sx, 208, 'left');
+  /* ---- + ★ ♥ ★ + sparkles (pure grid sprites, no font glyphs) ---- */
+  let sx = 92;
+  const spY = 64;
+  kSprite(c, PLUS5, sx, spY + 1, MINT); sx += 11;
+  kSprite(c, STAR7, sx, spY, GOLD); sx += 13;
+  kSprite(c, HEART, sx, spY + 1, MINT_D); sx += 13;
+  kSprite(c, STAR7, sx, spY, GOLD); sx += 13;
+  kSprite(c, PLUS5, sx, spY + 1, MINT);
 
-  /* ---- pixel ribbon banner with the charm's lucky title ---- */
-  ribbonBand(c, 80, 222, 68, 54, INK, 18, 4);
-  ribbonBand(c, 84, 226, 62, 46, BLUSH_D, 14, 4);
-  ribbonBand(c, 572, 222, 68, 54, INK, 18, 4);
-  ribbonBand(c, 574, 226, 62, 46, BLUSH_D, 14, 4);
-  pxRound(c, 114, 216, 492, 80, 10, INK, 4);
-  pxRound(c, 120, 222, 480, 68, 8, BLUSH_S, 4);
-  box(c, BLUSH, 120, 278, 480, 6);
-  txt(c, title, '36px ' + F_K, INK, 360, 258);
-  /* stitch marks at both ends of the banner */
-  [[136, 246], [584, 246], [144, 270], [574, 270]].forEach(([mx, my]) => {
-    box(c, BLUSH, mx, my, 8, 3);
-  });
+  /* ---- ribbon banner (tails tucked behind, V-notched ends) ---- */
+  kRibbon(c, 12, 50, 82, 22, 6, 0, MINT, MINT_L, MINT_D);
+  kRibbon(c, 190, 228, 82, 22, 0, 6, MINT, MINT_L, MINT_D);
+  kRibbon(c, 38, 202, 80, 26, 0, 0, MINT_L, '#F7FFFE', MINT);
+  txt(c, title, '34px ' + F_K, INK, GU(120), GU(93));
 
   /* ---- inner cutout window: silver frame showing the paper behind ---- */
-  pxRound(c, 132, 306, 456, 430, 18, INK, 4);
-  pxRound(c, 138, 312, 444, 418, 14, SILVER, 4);
-  pxRound(c, 144, 318, 432, 406, 10, PAPER, 4);
-  c.fillStyle = '#CFEFEE';
-  for (let y = 326; y < 718; y += 22) {
-    for (let x = 154; x < 566; x += 22) c.fillRect(x, y, 2, 2);
-  }
-  /* inner shadow so the window reads as a hole */
-  box(c, '#C4E8E7', 144, 318, 432, 4);
-  box(c, '#D4EEED', 144, 322, 4, 398);
+  kLayers(c, kRoundSpans(156, 124, 7), 42, 110, [INK, TEAL, MINT_XL, PAPER]);
+  for (let y = 114; y < 231; y += 8)
+    for (let x = 52; x < 195; x += 8) kBox(c, DOT, x, y, 1, 1);
+  kBox(c, '#C4E8E7', 45, 113, 150, 1);         /* inner shadow so it reads as a hole */
+  kBox(c, '#D4EEED', 45, 114, 1, 116);
 
   /* tiny silver ring the character hangs from */
-  pxRing(c, 360, 338, 13, 6, PAPER, SILVER, SILVER_L);
+  kRing(c, 120, 117, 5, 3, TEAL, MINT_XL, MINT, PAPER);
 
-  /* the crisp 3× pixel character */
-  if (im && im.naturalWidth) c.drawImage(im, 203, 356, 315, 315);
-  box(c, 'rgba(27,46,51,0.09)', 258, 672, 204, 5);
+  /* the crisp 3× pixel character — its pixels are exactly PX (3px) */
+  if (im && im.naturalWidth) c.drawImage(im, GU(67), GU(120), GU(105), GU(105));
+  kBox(c, 'rgba(27,46,51,0.10)', 90, 227, 60, 1);
 
   /* ★ ENGLISH ID ★ */
   let idFont = '30px ' + F_X;
   c.font = idFont;
-  if (c.measureText('★ ' + p.id + ' ★').width > 420) idFont = '22px ' + F_X;
-  txt(c, '★ ' + p.id + ' ★', idFont, INK, 360, 700);
+  if (c.measureText('★ ' + p.id + ' ★').width > 480) idFont = '22px ' + F_X;
+  txt(c, '★ ' + p.id + ' ★', idFont, INK, GU(120), GU(243));
 
-  /* ---- lower amulet panel ---- */
-  pxRound(c, 100, 746, 520, 192, 14, INK, 4);
-  pxRound(c, 106, 752, 508, 180, 10, '#FFFFFF', 4);
-  box(c, BLUSH_S, 116, 762, 488, 3);
-  box(c, BLUSH_S, 116, 926, 488, 3);
+  /* ========================= lower amulet panel ========================= */
+  kLayers(c, kRoundSpans(172, 66, 6), 34, 250, [INK, '#FFFFFF']);
+  kBox(c, TEAL, 37, 254, 166, 1);
+  kBox(c, TEAL, 37, 313, 166, 1);
 
   /* luck index + pixel gauge */
-  txt(c, '행운 지수', '20px ' + F_K, PAL.deep, 122, 778, 'left');
+  txt(c, '행운 지수', '20px ' + F_K, MINT_D, GU(37), GU(259), 'left');
   if (lowLuck) {
-    box(c, INK, 218, 764, 62, 26);
-    box(c, PAL.pink, 221, 767, 56, 20);
-    txt(c, '주의', '14px ' + F_K, PAL.white, 249, 778);
+    kBox(c, INK, 73, 254, 21, 9);
+    kBox(c, LOW, 74, 255, 19, 7);
+    txt(c, '주의', '14px ' + F_K, '#FFFFFF', GU(73) + 31, GU(254) + 13);
   }
-  txt(c, k.pct + '%', '20px ' + F_X, lowLuck ? PAL.pink : INK, 598, 778, 'right');
-  box(c, INK, 122, 792, 476, 24);
-  box(c, '#FFFFFF', 127, 797, 466, 14);
-  const fillW = Math.round(466 * k.pct / 100);
-  box(c, gaugeCol, 127, 797, fillW, 14);
-  for (let x = 127 + 12; x < 593; x += 12) {
-    box(c, x < 127 + fillW ? '#EAFBFA' : '#DCEFED', x, 797, 2, 14);
+  txt(c, k.pct + '%', '20px ' + F_X, lowLuck ? LOW : INK, GU(203), GU(259), 'right');
+  kBox(c, INK, 38, 265, 164, 8);
+  kBox(c, '#FFFFFF', 39, 266, 162, 6);
+  const fillU = Math.round(162 * k.pct / 100);
+  kBox(c, lowLuck ? MINT_D : MINT, 39, 266, fillU, 6);
+  for (let u = 0; u < 162; u += 12) {
+    kBox(c, u < fillU ? '#EAFBFA' : '#DCEFED', 39 + u, 266, 1, 6);
   }
 
   /* lucky item */
-  txt(c, 'LUCKY ITEM', '10px ' + F_X, PAL.deep, 122, 836, 'left');
-  txt(c, k.item, '20px ' + F_K, INK, 598, 836, 'right');
+  txt(c, 'LUCKY ITEM', '10px ' + F_X, MINT_D, GU(37), GU(278), 'left');
+  txt(c, k.item, '20px ' + F_K, INK, GU(203), GU(278), 'right');
 
   /* lucky colour (+ a real colour chip) */
-  txt(c, 'LUCKY COLOR', '10px ' + F_X, PAL.deep, 122, 864, 'left');
+  txt(c, 'LUCKY COLOR', '10px ' + F_X, MINT_D, GU(37), GU(286), 'left');
   const colFont = '20px ' + F_K;
   c.font = colFont;
   const cw = Math.round(c.measureText(k.color).width);
-  box(c, INK, 598 - cw - 24, 856, 16, 16);
-  box(c, k.hex, 598 - cw - 21, 859, 10, 10);
-  txt(c, k.color, colFont, INK, 598, 864, 'right');
+  const chipU = 203 - Math.ceil(cw / 3) - 8;
+  kBox(c, INK, chipU, 283, 6, 6);
+  kBox(c, k.hex, chipU + 1, 284, 4, 4);
+  txt(c, k.color, colFont, INK, GU(203), GU(286), 'right');
 
   /* dashed divider */
-  for (let x = 122; x < 596; x += 14) box(c, '#D8EEEC', x, 876, 7, 3);
+  for (let x = 37; x < 203; x += 5) kBox(c, MINT_L, x, 290, 3, 1);
 
   /* luck / caution quote — keep it on one line when it can be, so the
      wrap never leaves a single lonely 글자 on the second line */
-  const qTry = [[18, 336], [17, 384], [16, 420], [15, 432]];
+  const qTry = [[18, 378], [17, 414], [16, 420], [15, 420]];
   let qFont = '18px ' + F_K;
   let lines = [k.msg];
   for (const [size, maxW] of qTry) {
@@ -1085,17 +1134,15 @@ function drawCharm(p, im, k) {
     if (ls.length === 2 && Math.min(ls[0].length, ls[1].length) >= 6) break;
   }
   const lh = 22;
-  const qMid = (lines.length > 1 ? 894 : 900);
-  lines.forEach((ln, i) => txt(c, ln, qFont, INK, 360, qMid + i * lh));
+  const qMid = lines.length > 1 ? 888 : 899;
+  lines.forEach((ln, i) => txt(c, ln, qFont, INK, GU(120), qMid + i * lh));
 
-  /* cute pixel heart charms in the panel's bottom corners */
-  pixelHeart(c, 118, 902, 3, INK);
-  pixelHeart(c, 116, 900, 3, BLUSH);
-  pixelHeart(c, 582, 902, 3, INK);
-  pixelHeart(c, 580, 900, 3, BLUSH);
+  /* cute mint pixel hearts in the panel's bottom corners */
+  kSprite(c, HEART, 40, 305, MINT, MINT_D);
+  kSprite(c, HEART, 193, 305, MINT, MINT_D);
 
   /* ---- date · DKSSD ---- */
-  txt(c, dateStamp() + ' · DKSSD', '13px ' + F_X, PAL.deep, 360, 956);
+  txt(c, dateStamp() + ' · DKSSD', '13px ' + F_X, MINT_D, GU(120), GU(322));
 
   return cv;
 }
@@ -1364,18 +1411,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=42';
-const PAUSE_ICON = 'assets/icon_pause.png?v=42';
+const PLAY_ICON = 'assets/icon_play.png?v=43';
+const PAUSE_ICON = 'assets/icon_pause.png?v=43';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=42',
-  2: 'assets/icon_repeat_one.png?v=42',
-  0: 'assets/icon_repeat_off.png?v=42',
+  1: 'assets/icon_repeat_all.png?v=43',
+  2: 'assets/icon_repeat_one.png?v=43',
+  0: 'assets/icon_repeat_off.png?v=43',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=42', on: 'assets/icon_shuffle_on.png?v=42' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=42',    on: 'assets/icon_prev_on.png?v=42' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=42',    on: 'assets/icon_next_on.png?v=42' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=43', on: 'assets/icon_shuffle_on.png?v=43' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=43',    on: 'assets/icon_prev_on.png?v=43' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=43',    on: 'assets/icon_next_on.png?v=43' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
