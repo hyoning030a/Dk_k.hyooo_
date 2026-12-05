@@ -214,7 +214,7 @@ const PLAYERS = [
     names: ['도란', '최현준'],
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
     debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
-    big: 'assets/big_doran.png?v=44', chip: 'assets/roster_doran.png?v=44',
+    big: 'assets/big_doran.png?v=45', chip: 'assets/roster_doran.png?v=45',
     quotes: [
       '오늘도 탑처럼 든든하게 버텨줘',
       '천천히 가도 괜찮아, 네 페이스대로',
@@ -239,7 +239,7 @@ const PLAYERS = [
     names: ['카나비', '서진혁'],
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
     debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
-    big: 'assets/big_kanavi.png?v=44', chip: 'assets/roster_kanavi.png?v=44',
+    big: 'assets/big_kanavi.png?v=45', chip: 'assets/roster_kanavi.png?v=45',
     quotes: [
       '정글처럼 넓은 마음으로 힘내',
       '네가 가는 곳마다 길이 열릴 거야',
@@ -264,7 +264,7 @@ const PLAYERS = [
     names: ['쇼메이커', '허수'],
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
     debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
-    big: 'assets/big_showmaker.png?v=44', chip: 'assets/roster_showmaker.png?v=44',
+    big: 'assets/big_showmaker.png?v=45', chip: 'assets/roster_showmaker.png?v=45',
     quotes: [
       '한가운데서 오늘도 빛나줘',
       '무대 위에서처럼 당당하게!',
@@ -289,7 +289,7 @@ const PLAYERS = [
     names: ['스매쉬', '신금재'],
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
     debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
-    big: 'assets/big_smash.png?v=44', chip: 'assets/roster_smash.png?v=44',
+    big: 'assets/big_smash.png?v=45', chip: 'assets/roster_smash.png?v=45',
     quotes: [
       '너의 한 발이 오늘을 바꿀 거야',
       '젊음이 최고의 무기야, 힘내!',
@@ -314,7 +314,7 @@ const PLAYERS = [
     names: ['딜라이트', '유환중'],
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
     debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
-    big: 'assets/big_delight.png?v=44', chip: 'assets/roster_delight.png?v=44',
+    big: 'assets/big_delight.png?v=45', chip: 'assets/roster_delight.png?v=45',
     quotes: [
       '기분 좋은 일만 가득하길!',
       '네 곁엔 언제나 응원이 있어',
@@ -614,21 +614,23 @@ function kBox(c, col, x, y, w, h) {
   c.fillStyle = col;
   c.fillRect(GU(x), GU(y), GU(w), GU(h));
 }
-/* rounded rect: the corner steps one whole unit per row, never a half step */
+/* rounded rect: the corner steps one whole unit per row, and never two — a
+   quarter circle read at 3px would jump 2 or 3 units on one row, and that jump
+   is what left a 2-dot L-shaped lump in the 45° corner. Clamping the profile so
+   each row moves in by at most one unit gives the classic crisp pixel corner:
+   a single diagonal dot per row, nothing doubled. */
 function kRoundSpans(w, h, r) {
-  const out = [];
-  for (let j = 0; j < h; j++) {
-    let inset = 0;
-    if (j < r) {
-      const dy = r - j - 0.5;
-      inset = r - Math.round(Math.sqrt(Math.max(0, r * r - dy * dy)));
-    } else if (j >= h - r) {
-      const dy = r - (h - j - 0.5);
-      inset = r - Math.round(Math.sqrt(Math.max(0, r * r - dy * dy)));
-    }
-    out.push([inset, w - inset]);
+  r = Math.max(0, Math.min(r, Math.floor(Math.min(w, h) / 2)));
+  const inset = new Array(h).fill(0);
+  for (let j = 0; j < r; j++) {
+    const dy = r - j - 0.5;
+    const v = Math.max(0, r - Math.round(Math.sqrt(Math.max(0, r * r - dy * dy))));
+    inset[j] = v;
+    inset[h - 1 - j] = v;
   }
-  return out;
+  for (let j = r - 2; j >= 0; j--) inset[j] = Math.min(inset[j], inset[j + 1] + 1);
+  for (let j = h - r + 1; j < h; j++) inset[j] = Math.min(inset[j], inset[j - 1] + 1);
+  return inset.map((v) => [v, w - v]);
 }
 /* circle spans, one unit rows, diameter 2r */
 function kCircleSpans(r) {
@@ -682,6 +684,23 @@ function kLayers(c, spans, x0, y0, cols, from) {
 function kRound(c, x, y, w, h, r, col) {
   kLayers(c, kRoundSpans(w, h, r), x, y, [col]);
 }
+/* stacked colours inside one rounded-rect silhouette: every colour sits exactly
+   one unit further in on every row (inset + k, rows k … h-1-k). Eroding the
+   silhouette instead waits for the row above to catch up, which leaves the ink
+   two dots wide wherever the corner steps — the fat corner. */
+function kInsetLayers(c, spans, x0, y0, cols) {
+  const h = spans.length;
+  for (let k = 0; k < cols.length; k++) {
+    for (let j = k; j < h - k; j++) {
+      const s = spans[j];
+      if (!s) continue;
+      const lo = s[0] + k, hi = s[1] - k;
+      if (hi <= lo) continue;
+      c.fillStyle = cols[k];
+      c.fillRect(GU(x0 + lo), GU(y0 + j), GU(hi - lo), PX);
+    }
+  }
+}
 /* ink exactly one unit thick: a cell is outline only when one of its four
    neighbours is outside the silhouette. Painting ink as "silhouette minus an
    eroded copy" fattens the rim wherever the edge steps in by two or more, and
@@ -714,37 +733,58 @@ function kDilate(spans) {
   }
   return out;
 }
-/* a shading collar that hugs a hole at a constant one-unit width: the hole
-   grown by one dot with the hole cut back out. Eroding repeatedly instead
-   widens the collar to two or three dots where the circle steps, which is what
-   made the metal look heavy. */
-function kCollar(c, hole, outer, x0, y0, col, yFrom, yTo) {
-  const dil = kDilate(hole);
-  for (let j = 0; j < hole.length; j++) {
-    const d = dil[j], o = outer[j];
-    if (!d || !o) continue;
+/* one flat step of a metal ramp — light comes from the upper-left, so t = +1 on
+   the lit shoulder and −1 on the shadowed one. Each step is a whole 3px dot, so
+   the curve keeps its pixel-art edge instead of a smooth airbrush. */
+const METAL = { hi: '#FFFFFF', lit: '#EDFFFF', mid: '#C9EFED', deep: '#B3E7E5', sh: '#71B5B4', sh2: '#4E8C8B' };
+const METAL_SOFT = { hi: '#EDFFFF', lit: '#C9EFED', mid: '#C9EFED', deep: '#B3E7E5', sh: '#71B5B4', sh2: '#71B5B4' };
+function kMetalTone(t, tones) {
+  if (t > 0.86) return tones.hi;
+  if (t > 0.55) return tones.lit;
+  if (t > 0.25) return tones.mid;
+  if (t > 0.00) return tones.deep;
+  if (t > -0.30) return tones.sh;
+  return tones.sh2;
+}
+/* Paint a metal body (a plate or a ring band) with the ramp: outer spans, minus
+   an optional hole, coloured by direction from the centre. Never paints the ink
+   rim — kEdge does that afterwards, one dot thick. */
+function kMetalFill(c, outer, x0, y0, hole, hx, hy, cx, cy, rx, ry, tones, yFrom, yTo) {
+  const lo_y = yFrom === undefined ? -1e9 : yFrom;
+  const hi_y = yTo === undefined ? 1e9 : yTo;
+  for (let j = 0; j < outer.length; j++) {
+    const s = outer[j];
+    if (!s) continue;
     const y = y0 + j;
-    if (y < yFrom || y >= yTo) continue;
-    const lo = Math.max(d[0], o[0]), hi = Math.min(d[1], o[1]);
-    if (hi <= lo) continue;
-    const inner = hole[j];
-    if (!inner) { kBox(c, col, x0 + lo, y, hi - lo, 1); continue; }
-    if (inner[0] > lo) kBox(c, col, x0 + lo, y, inner[0] - lo, 1);
-    if (inner[1] < hi) kBox(c, col, x0 + inner[1], y, hi - inner[1], 1);
+    if (y < lo_y || y > hi_y) continue;
+    let segs = [[s[0], s[1]]];
+    if (hole) {
+      const hj = y - hy;
+      const hrow = hj >= 0 && hj < hole.length ? hole[hj] : null;
+      if (hrow) {
+        const a = hrow[0] + hx - x0, b = hrow[1] + hx - x0;
+        segs = [[s[0], Math.min(a, s[1])], [Math.max(b, s[0]), s[1]]];
+      }
+    }
+    for (const [a, b] of segs) {
+      for (let x = a; x < b; x++) {
+        const nx = (x0 + x + 0.5 - cx) / rx;
+        const ny = (y + 0.5 - cy) / ry;
+        kBox(c, kMetalTone(-(nx + ny) * 0.7071, tones), x0 + x, y, 1, 1);
+      }
+    }
   }
 }
-/* metal ring: a one-dot ink rim, a flat band, a one-dot lit collar over the
-   hole and a shadowed one under it, then the hole itself. Every part is exactly
-   one grid unit, so the left and right sides read the same and nothing bulges. */
-function kRing(c, cx, cy, rOut, rIn, band, light, shade, hole) {
+/* metal ring: the band is shaded with the ramp (bright upper-left shoulder,
+   teal shadow on the lower-right and along the inner curve), then the hole and
+   a single-dot ink rim. Every part is one grid unit, so nothing bulges. */
+function kRing(c, cx, cy, rOut, rIn, tones, hole) {
   const x0 = cx - rOut;
   const y0 = cy - rOut;
   const spans = kCircleSpans(rOut);
   const holeAt = Math.max(1, rOut - rIn - 1);
   const holeSp = kErode(spans, holeAt);
-  kLayers(c, spans, x0, y0, [band]);            /* the whole loop is metal */
-  kCollar(c, holeSp, spans, x0, y0, shade, cy, y0 + rOut * 2);
-  kCollar(c, holeSp, spans, x0, y0, light, y0, cy - 1);
+  kMetalFill(c, spans, x0, y0, holeSp, x0, y0, cx, cy, rOut, rOut, tones);
   kLayers(c, spans, x0, y0, [hole], holeAt);    /* the hole shows through */
   kEdge(c, spans, x0, y0, PAL.ink);            /* one-dot rim, drawn last */
 }
@@ -1078,7 +1118,7 @@ function drawCharm(p, im, k) {
     for (let x = 4; x < 240; x += 8) kBox(c, DOT, x, y, 1, 1);
 
   /* ======================= acrylic body (drawn first) ==================== */
-  kLayers(c, kRoundSpans(202, 296, 9), 19, 34, [INK, MINT, MINT_L, TEAL, MINT_XL]);
+  kInsetLayers(c, kRoundSpans(202, 296, 9), 19, 34, [INK, MINT, MINT_L, TEAL, MINT_XL]);
 
   /* ---- tab hole punched just under the top rim ---- */
   const tabSp = kRoundSpans(16, 11, 5);
@@ -1087,29 +1127,31 @@ function drawCharm(p, im, k) {
   kBox(c, MINT_D, 114, 47, 12, 1);             /* hole's inner top shadow */
 
   /* ============================ jump ring =============================== */
-  kRing(c, 120, 40, 11, 6, MINT_L, TEAL, MINT, (y) => (y < 34 ? PAPER : MINT_XL));
+  kRing(c, 120, 40, 11, 6, METAL, (y) => (y < 34 ? PAPER : MINT_XL));
 
   /* ========================= swivel clasp =============================== */
-  /* The eye is painted from its spans, never from "fill then erode" layers: the
-     rim and the light/shade are each one unit (3px), so the left and right sides
-     match dot for dot and nothing doubles into a fat 2-unit edge. */
+  /* The eye is one piece of machined metal: a ramp-shaded plate with the hole
+     cut out of it, then a single-dot ink rim all the way round. */
   const eyeSp = kRoundSpans(26, 22, 10);
   const holeSp = kRoundSpans(14, 10, 5);
-  kLayers(c, eyeSp, 107, 2, [MINT_XL]);         /* pale acrylic band */
-  const bandLo = (j) => 107 + eyeSp[j][0] + 1;                    /* first dot inside the rim */
-  const bandW = (j) => eyeSp[j][1] - eyeSp[j][0] - 2;             /* …to the last one */
-  kBox(c, '#FFFFFF', bandLo(1), 3, bandW(1), 1);                  /* light along the top band */
-  kBox(c, TEAL, bandLo(20), 22, bandW(20), 1);                    /* shade along the bottom band */
+  kMetalFill(c, eyeSp, 107, 2, holeSp, 113, 8, 120, 13, 13, 11, METAL);
   kLayers(c, holeSp, 113, 8, [PAPER]);          /* paper shows through */
   kEdge(c, holeSp, 113, 8, INK);                /* hole rim, one dot */
   kEdge(c, eyeSp, 107, 2, INK);                 /* eye rim, one dot */
+  /* one dot of catch-light where the plate turns away — the metal twinkle */
+  kBox(c, '#FFFFFF', 126, 7, 1, 1);
 
-  /* neck of the swivel — a single dot on each side, light on the left */
+  /* neck of the swivel — a lit left edge, a mid body, a shadowed right edge */
   kBox(c, INK, 116, 21, 1, 11);
   kBox(c, INK, 123, 21, 1, 11);
   kBox(c, INK, 116, 31, 8, 1);
-  kBox(c, MINT_XL, 117, 21, 5, 10);
-  kBox(c, TEAL, 122, 21, 1, 10);
+  kBox(c, '#FFFFFF', 117, 21, 1, 10);
+  kBox(c, MINT_XL, 118, 21, 2, 10);
+  kBox(c, TEAL, 120, 21, 1, 10);
+  kBox(c, MINT_L, 121, 21, 1, 10);
+  kBox(c, MINT, 122, 21, 1, 10);
+  /* the clasp sits in front of the loop, so it drops one dot of shadow on it */
+  kBox(c, MINT_D, 117, 32, 6, 1);
 
   /* ---- + ★ ♥ ★ + sparkles (pure grid sprites, no font glyphs) ---- */
   let sx = 92;
@@ -1127,14 +1169,14 @@ function drawCharm(p, im, k) {
   txt(c, title, '34px ' + F_K, INK, GU(120), GU(93));
 
   /* ---- inner cutout window: silver frame showing the paper behind ---- */
-  kLayers(c, kRoundSpans(156, 124, 7), 42, 110, [INK, TEAL, MINT_XL, PAPER]);
+  kInsetLayers(c, kRoundSpans(156, 124, 7), 42, 110, [INK, TEAL, MINT_XL, PAPER]);
   for (let y = 114; y < 231; y += 8)
     for (let x = 52; x < 195; x += 8) kBox(c, DOT, x, y, 1, 1);
   kBox(c, '#C4E8E7', 45, 113, 150, 1);         /* inner shadow so it reads as a hole */
   kBox(c, '#D4EEED', 45, 114, 1, 116);
 
   /* tiny silver ring the character hangs from */
-  kRing(c, 120, 117, 5, 3, TEAL, MINT_XL, MINT, PAPER);
+  kRing(c, 120, 117, 5, 3, METAL_SOFT, PAPER);
 
   /* the crisp 3× pixel character — its pixels are exactly PX (3px) */
   if (im && im.naturalWidth) c.drawImage(im, GU(67), GU(120), GU(105), GU(105));
@@ -1147,42 +1189,44 @@ function drawCharm(p, im, k) {
   txt(c, '★ ' + p.id + ' ★', idFont, INK, GU(120), GU(243));
 
   /* ========================= lower amulet panel ========================= */
-  kLayers(c, kRoundSpans(172, 66, 6), 34, 250, [INK, '#FFFFFF']);
-  kBox(c, TEAL, 37, 254, 166, 1);
+  /* 172×66 panel with real inner padding: every label and the gauge now sit six
+     units in from the border instead of hugging it (v44 had them three off). */
+  kInsetLayers(c, kRoundSpans(172, 66, 6), 34, 250, [INK, '#FFFFFF']);
+  kBox(c, TEAL, 37, 253, 166, 1);
   kBox(c, TEAL, 37, 313, 166, 1);
 
   /* luck index + pixel gauge */
-  txt(c, '행운 지수', '20px ' + F_K, MINT_D, GU(37), GU(259), 'left');
+  txt(c, '행운 지수', '20px ' + F_K, MINT_D, GU(40), GU(262), 'left');
   if (lowLuck) {
-    kBox(c, INK, 73, 254, 21, 9);
-    kBox(c, LOW, 74, 255, 19, 7);
-    txt(c, '주의', '14px ' + F_K, '#FFFFFF', GU(73) + 31, GU(254) + 13);
+    kBox(c, INK, 75, 257, 21, 9);
+    kBox(c, LOW, 76, 258, 19, 7);
+    txt(c, '주의', '14px ' + F_K, '#FFFFFF', GU(75) + 31, GU(257) + 13);
   }
-  txt(c, k.pct + '%', '20px ' + F_X, lowLuck ? LOW : INK, GU(203), GU(259), 'right');
-  kBox(c, INK, 38, 265, 164, 8);
-  kBox(c, '#FFFFFF', 39, 266, 162, 6);
-  const fillU = Math.round(162 * k.pct / 100);
-  kBox(c, lowLuck ? MINT_D : MINT, 39, 266, fillU, 6);
-  for (let u = 0; u < 162; u += 12) {
-    kBox(c, u < fillU ? '#EAFBFA' : '#DCEFED', 39 + u, 266, 1, 6);
+  txt(c, k.pct + '%', '20px ' + F_X, lowLuck ? LOW : INK, GU(200), GU(262), 'right');
+  kBox(c, INK, 41, 268, 158, 8);
+  kBox(c, '#FFFFFF', 42, 269, 156, 6);
+  const fillU = Math.round(156 * k.pct / 100);
+  kBox(c, lowLuck ? MINT_D : MINT, 42, 269, fillU, 6);
+  for (let u = 0; u < 156; u += 12) {
+    kBox(c, u < fillU ? '#EAFBFA' : '#DCEFED', 42 + u, 269, 1, 6);
   }
 
   /* lucky item */
-  txt(c, 'LUCKY ITEM', '10px ' + F_X, MINT_D, GU(37), GU(278), 'left');
-  txt(c, k.item, '20px ' + F_K, INK, GU(203), GU(278), 'right');
+  txt(c, 'LUCKY ITEM', '10px ' + F_X, MINT_D, GU(40), GU(282), 'left');
+  txt(c, k.item, '20px ' + F_K, INK, GU(200), GU(282), 'right');
 
   /* lucky colour (+ a real colour chip) */
-  txt(c, 'LUCKY COLOR', '10px ' + F_X, MINT_D, GU(37), GU(286), 'left');
+  txt(c, 'LUCKY COLOR', '10px ' + F_X, MINT_D, GU(40), GU(290), 'left');
   const colFont = '20px ' + F_K;
   c.font = colFont;
   const cw = Math.round(c.measureText(k.color).width);
-  const chipU = 203 - Math.ceil(cw / 3) - 8;
-  kBox(c, INK, chipU, 283, 6, 6);
-  kBox(c, k.hex, chipU + 1, 284, 4, 4);
-  txt(c, k.color, colFont, INK, GU(203), GU(286), 'right');
+  const chipU = 200 - Math.ceil(cw / 3) - 8;
+  kBox(c, INK, chipU, 287, 6, 6);
+  kBox(c, k.hex, chipU + 1, 288, 4, 4);
+  txt(c, k.color, colFont, INK, GU(200), GU(290), 'right');
 
   /* dashed divider */
-  for (let x = 37; x < 203; x += 5) kBox(c, MINT_L, x, 290, 3, 1);
+  for (let x = 40; x < 201; x += 5) kBox(c, MINT_L, x, 294, 3, 1);
 
   /* luck / caution quote — keep it on one line when it can be, so the
      wrap never leaves a single lonely 글자 on the second line */
@@ -1198,7 +1242,7 @@ function drawCharm(p, im, k) {
     if (ls.length === 2 && Math.min(ls[0].length, ls[1].length) >= 6) break;
   }
   const lh = 22;
-  const qMid = lines.length > 1 ? 888 : 899;
+  const qMid = lines.length > 1 ? 892 : 904;
   lines.forEach((ln, i) => txt(c, ln, qFont, INK, GU(120), qMid + i * lh));
 
   /* cute mint pixel hearts in the panel's bottom corners */
@@ -1206,7 +1250,7 @@ function drawCharm(p, im, k) {
   kSprite(c, HEART, 193, 305, MINT, MINT_D);
 
   /* ---- date · DKSSD ---- */
-  txt(c, dateStamp() + ' · DKSSD', '13px ' + F_X, MINT_D, GU(120), GU(322));
+  txt(c, dateStamp() + ' · DKSSD', '13px ' + F_X, MINT_D, GU(120), GU(324));
 
   return cv;
 }
@@ -1475,18 +1519,18 @@ const tname = $('#tname');
 const tnum = $('#tnum');
 const playBtn = $('#btn-play');
 const playImg = $('#play-img');
-const PLAY_ICON = 'assets/icon_play.png?v=44';
-const PAUSE_ICON = 'assets/icon_pause.png?v=44';
+const PLAY_ICON = 'assets/icon_play.png?v=45';
+const PAUSE_ICON = 'assets/icon_pause.png?v=45';
 /* repeat: three 21×21 images, no badge, no box */
 const REPEAT_ICON = {
-  1: 'assets/icon_repeat_all.png?v=44',
-  2: 'assets/icon_repeat_one.png?v=44',
-  0: 'assets/icon_repeat_off.png?v=44',
+  1: 'assets/icon_repeat_all.png?v=45',
+  2: 'assets/icon_repeat_one.png?v=45',
+  0: 'assets/icon_repeat_off.png?v=45',
 };
 /* shuffle / prev / next: OFF and a dedicated *_on.png for ON & pressed */
-const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=44', on: 'assets/icon_shuffle_on.png?v=44' };
-const PREV_ICON    = { off: 'assets/icon_prev.png?v=44',    on: 'assets/icon_prev_on.png?v=44' };
-const NEXT_ICON    = { off: 'assets/icon_next.png?v=44',    on: 'assets/icon_next_on.png?v=44' };
+const SHUFFLE_ICON = { off: 'assets/icon_shuffle.png?v=45', on: 'assets/icon_shuffle_on.png?v=45' };
+const PREV_ICON    = { off: 'assets/icon_prev.png?v=45',    on: 'assets/icon_prev_on.png?v=45' };
+const NEXT_ICON    = { off: 'assets/icon_next.png?v=45',    on: 'assets/icon_next_on.png?v=45' };
 const noteBtn = $('#note-btn');
 const repeatBtn = $('#btn-repeat');
 const repImg = $('#rep-img');
