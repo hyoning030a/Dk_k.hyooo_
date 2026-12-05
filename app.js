@@ -1071,18 +1071,21 @@ function drawCharm(p, im, k) {
   /* dashed divider */
   for (let x = 122; x < 596; x += 14) box(c, '#D8EEEC', x, 876, 7, 3);
 
-  /* luck / caution quote */
+  /* luck / caution quote — keep it on one line when it can be, so the
+     wrap never leaves a single lonely 글자 on the second line */
+  const qTry = [[18, 336], [17, 384], [16, 420], [15, 432]];
   let qFont = '18px ' + F_K;
-  c.font = qFont;
-  let lines = wrapText(c, k.msg, 336);
-  if (lines.length > 2) {
-    qFont = '16px ' + F_K;
+  let lines = [k.msg];
+  for (const [size, maxW] of qTry) {
+    qFont = size + 'px ' + F_K;
     c.font = qFont;
-    lines = wrapText(c, k.msg, 336);
+    const ls = wrapText(c, k.msg, maxW);
+    lines = ls.slice(0, 2);
+    if (ls.length <= 1) break;
+    if (ls.length === 2 && Math.min(ls[0].length, ls[1].length) >= 6) break;
   }
-  lines = lines.slice(0, 2);
   const lh = 22;
-  const qMid = 898 - (lines.length - 1) * (lh / 2);
+  const qMid = (lines.length > 1 ? 894 : 900);
   lines.forEach((ln, i) => txt(c, ln, qFont, INK, 360, qMid + i * lh));
 
   /* cute pixel heart charms in the panel's bottom corners */
